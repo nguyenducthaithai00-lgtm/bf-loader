@@ -15,7 +15,7 @@ local function _get_key()
     return nil
 end
 
-if _get_key() ~= "quangvodevlor" then
+if _get_key() ~= "kzadmin" then
     if type(warn) == "function" then
         warn("[Chuoi Hub] Invalid key.")
     elseif type(print) == "function" then
