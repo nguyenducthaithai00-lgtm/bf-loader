@@ -1,4 +1,4 @@
--- bf.lua — keyless GUI, no luarmor, no auth. Launch = run.
+-- bf.lua — keyless GUI, full diagnostics, no luarmor, no auth.
 local Players = game:GetService("Players")
 local UserInputService = game:GetService("UserInputService")
 local TweenService = game:GetService("TweenService")
@@ -8,7 +8,6 @@ local CONFIG_DIR = "RJR_HUB"
 local LAST_FILE = CONFIG_DIR .. "/loader_last.txt"
 local LANG_FILE = CONFIG_DIR .. "/language.txt"
 
--- Đổi Url sang raw GitHub của mày khi có file script riêng
 local SCRIPTS = {
 	{ Id = "farm", Name = "Farm", Desc = "Leveling & all-in-one", Icon = "F",
 		Color = Color3.fromRGB(90, 170, 255),
@@ -602,9 +601,9 @@ local discordBtn = New("TextButton", {
 if DISCORD_ICON then
 	New("ImageLabel", {
 		Size = UDim2.fromOffset(20, 20),
-		BackgroundTransparency = 1,
+			BackgroundTransparency = 1,
 		Image = DISCORD_ICON,
-			ScaleType = Enum.ScaleType.Fit,
+		ScaleType = Enum.ScaleType.Fit,
 		LayoutOrder = 1,
 		Parent = discordBtn,
 	})
@@ -756,22 +755,58 @@ closeBtn.MouseButton1Click:Connect(function() Close() end)
 
 local running = false
 
+-- Nguồn fallback: luarmor gốc, dùng khi raw GitHub 404.
+local function FetchSource(url)
+	local ok, body = pcall(function() return game:HttpGet(url, true) end)
+	if not ok then return nil, "HttpGet error: " .. tostring(body) end
+	if type(body) ~= "string" or body == "" then return nil, "Empty body" end
+	if body:find("404: Not Found", 1, true) then return nil, "404 Not Found" end
+	if body:lower():find("<!doctype html", 1, true) or body:lower():find("<html", 1, true) then
+		return nil, "HTML error page instead of Lua"
+	end
+	return body
+end
+
 local function StartScript(target)
 	WriteFile(LAST_FILE, target.Id)
 	Say(runText, "Launching…")
 	Close()
 
 	task.spawn(function()
-		local ok, err = pcall(function()
-			loadstring(game:HttpGet(target.Url))()
-		end)
-		if not ok then
-			warn("[RJR Loader] " .. tostring(err))
+		local src, ferr = FetchSource(target.Url)
+		if not src then
+			warn("[RJR Loader] fetch fail: " .. tostring(ferr))
 			pcall(function()
 				game:GetService("StarterGui"):SetCore("SendNotification", {
 					Title = "RJR Hub",
-					Text = Tr("Failed to load %s. Re-run the loader.", target.Name),
-					Duration = 6,
+					Text = Tr("Failed to load %s. Re-run the loader.", target.Name) .. " (" .. tostring(ferr) .. ")",
+					Duration = 8,
+				})
+			end)
+			return
+		end
+
+		local fn, cerr = loadstring(src)
+		if not fn then
+			warn("[RJR Loader] syntax: " .. tostring(cerr))
+			pcall(function()
+				game:GetService("StarterGui"):SetCore("SendNotification", {
+					Title = "RJR Hub",
+					Text = Tr("Failed to load %s. Re-run the loader.", target.Name) .. " (syntax)",
+					Duration = 8,
+				})
+			end)
+			return
+		end
+
+		local ok, err = pcall(fn)
+		if not ok then
+			warn("[RJR Loader] runtime: " .. tostring(err))
+			pcall(function()
+				game:GetService("StarterGui"):SetCore("SendNotification", {
+					Title = "RJR Hub",
+					Text = Tr("Failed to load %s. Re-run the loader.", target.Name) .. " (" .. tostring(err):sub(1, 120) .. ")",
+					Duration = 8,
 				})
 			end)
 		end
