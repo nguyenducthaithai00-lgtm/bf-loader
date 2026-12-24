@@ -1,5 +1,5 @@
--- bf.lua — v5, không key. Có fallback luarmor khi GitHub 404.
--- Sửa 1 chỗ duy nhất: SCRIPTS.Url
+-- bf.lua — bản sạch key, không GET_KEY_URL, không LoadSavedKey, không ApplyKey,
+-- không CheckKey, không KeyFormatOk, không Get Key, không GetLuarmorApi, không fallback luarmor.
 local Players = game:GetService("Players")
 local UserInputService = game:GetService("UserInputService")
 local TweenService = game:GetService("TweenService")
@@ -9,33 +9,26 @@ local CONFIG_DIR = "RJR_HUB"
 local LAST_FILE = CONFIG_DIR .. "/loader_last.txt"
 local LANG_FILE = CONFIG_DIR .. "/language.txt"
 
--- CHÚ Ý: 2 link trên (github raw + luarmor) chạy song song.
--- Nếu github 404 -> tự động thử link luarmor gốc.
+-- Chỉ còn link raw GitHub của mày. Muốn thêm script thì thêm vào bảng này.
 local SCRIPTS = {
 	{ Id = "farm", Name = "Farm", Desc = "Leveling & all-in-one", Icon = "F",
 		Color = Color3.fromRGB(90, 170, 255),
-		Url = "https://raw.githubusercontent.com/nguyenducthaithai00-lgtm/bf-loader/main/farm.lua",
-		Fallback = "https://api.luarmor.net/files/v4/loaders/0c798bef01ff2bf1db2c33d1bfe675df.lua" },
+		Url = "https://raw.githubusercontent.com/nguyenducthaithai00-lgtm/bf-loader/main/farm.lua" },
 	{ Id = "dungeon", Name = "Dungeon", Desc = "Auto dungeon", Icon = "D",
 		Color = Color3.fromRGB(170, 125, 255),
-		Url = "https://raw.githubusercontent.com/nguyenducthaithai00-lgtm/bf-loader/main/dungeon.lua",
-		Fallback = "https://api.luarmor.net/files/v4/loaders/00822ba253933e672aff8de95faca76e.lua" },
+		Url = "https://raw.githubusercontent.com/nguyenducthaithai00-lgtm/bf-loader/main/dungeon.lua" },
 	{ Id = "kaitun", Name = "Kaitun 3000", Desc = "Kaitun to level 3000", Icon = "K",
 		Color = Color3.fromRGB(255, 175, 95),
-		Url = "https://raw.githubusercontent.com/nguyenducthaithai00-lgtm/bf-loader/main/kaitun.lua",
-		Fallback = "https://api.luarmor.net/files/v4/loaders/b4b08f554aa8f27eee7b28363698a439.lua" },
+		Url = "https://raw.githubusercontent.com/nguyenducthaithai00-lgtm/bf-loader/main/kaitun.lua" },
 	{ Id = "kaitunv4", Name = "Kaitun V4", Desc = "Kaitun V4 team farm", Icon = "V",
 		Color = Color3.fromRGB(80, 215, 200),
-		Url = "https://raw.githubusercontent.com/nguyenducthaithai00-lgtm/bf-loader/main/kaitunv4.lua",
-		Fallback = "https://api.luarmor.net/files/v4/loaders/f2e422bd0a87d4b6dd20e4928ddfed4d.lua" },
+		Url = "https://raw.githubusercontent.com/nguyenducthaithai00-lgtm/bf-loader/main/kaitunv4.lua" },
 	{ Id = "godmax", Name = "Kaitun GodMax", Desc = "Kaitun to Godhuman", Icon = "G",
 		Color = Color3.fromRGB(255, 215, 110),
-		Url = "https://raw.githubusercontent.com/nguyenducthaithai00-lgtm/bf-loader/main/godmax.lua",
-		Fallback = "https://api.luarmor.net/files/v4/loaders/580ebfe220a14288d26b374b1134ea80.lua" },
+		Url = "https://raw.githubusercontent.com/nguyenducthaithai00-lgtm/bf-loader/main/godmax.lua" },
 	{ Id = "hopboss", Name = "Hop Boss", Desc = "Server hop boss hunt", Icon = "H",
 		Color = Color3.fromRGB(255, 105, 150),
-		Url = "https://raw.githubusercontent.com/nguyenducthaithai00-lgtm/bf-loader/main/hopboss.lua",
-		Fallback = "https://api.luarmor.net/files/v4/loaders/96ec0064df14108352b7e0928142b611.lua" },
+		Url = "https://raw.githubusercontent.com/nguyenducthaithai00-lgtm/bf-loader/main/hopboss.lua" },
 }
 
 local env = (type(getgenv) == "function" and getgenv()) or _G
@@ -613,7 +606,7 @@ if DISCORD_ICON then
 		BackgroundTransparency = 1,
 		Image = DISCORD_ICON,
 		ScaleType = Enum.ScaleType.Fit,
-		LayoutOrder = 1,
+			LayoutOrder = 1,
 		Parent = discordBtn,
 	})
 end
@@ -775,49 +768,45 @@ local function FetchSource(url)
 	return body
 end
 
-local function LoadRemote(target)
-	local tried = {}
-	for _, url in ipairs({ target.Url, target.Fallback }) do
-		if url and url ~= "" then
-			local src, err = FetchSource(url)
-			if src then
-				local fn, cerr = loadstring(src)
-				if fn then return fn end
-				table.insert(tried, url:match("([^/]+)$") .. ": syntax " .. tostring(cerr))
-			else
-				table.insert(tried, url:match("([^/]+)$") .. ": " .. tostring(err))
-			end
-		end
-	end
-	return nil, table.concat(tried, " | ")
-end
-
 local function StartScript(target)
 	WriteFile(LAST_FILE, target.Id)
 	Say(runText, "Launching…")
 	Close()
 
 	task.spawn(function()
-		local fn, err = LoadRemote(target)
-		if not fn then
-			warn("[RJR Loader] " .. tostring(err))
+		local src, ferr = FetchSource(target.Url)
+		if not src then
+			warn("[RJR Loader] fetch fail: " .. tostring(ferr))
 			pcall(function()
 				game:GetService("StarterGui"):SetCore("SendNotification", {
 					Title = "RJR Hub",
-					Text = Tr("Failed to load %s. Re-run the loader.", target.Name) .. " — " .. tostring(err):sub(1, 160),
+					Text = Tr("Failed to load %s. Re-run the loader.", target.Name) .. " (" .. tostring(ferr) .. ")",
 					Duration = 8,
 				})
 			end)
 			return
 		end
 
-		local ok, rerr = pcall(fn)
-		if not ok then
-			warn("[RJR Loader] runtime: " .. tostring(rerr))
+		local fn, cerr = loadstring(src)
+		if not fn then
+			warn("[RJR Loader] syntax: " .. tostring(cerr))
 			pcall(function()
 				game:GetService("StarterGui"):SetCore("SendNotification", {
 					Title = "RJR Hub",
-					Text = Tr("Failed to load %s. Re-run the loader.", target.Name) .. " — " .. tostring(rerr):sub(1, 160),
+					Text = Tr("Failed to load %s. Re-run the loader.", target.Name) .. " (syntax)",
+					Duration = 8,
+				})
+			end)
+			return
+		end
+
+		local ok, err = pcall(fn)
+		if not ok then
+			warn("[RJR Loader] runtime: " .. tostring(err))
+			pcall(function()
+				game:GetService("StarterGui"):SetCore("SendNotification", {
+					Title = "RJR Hub",
+					Text = Tr("Failed to load %s. Re-run the loader.", target.Name) .. " (" .. tostring(err):sub(1, 120) .. ")",
 					Duration = 8,
 				})
 			end)
