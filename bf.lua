@@ -1,4 +1,4 @@
--- RJR Hub loader — no key, no luarmor, no gate. GUI ships straight to the script.
+-- bf.lua — keyless GUI. Loads the listed scripts directly.
 local Players = game:GetService("Players")
 local UserInputService = game:GetService("UserInputService")
 local TweenService = game:GetService("TweenService")
