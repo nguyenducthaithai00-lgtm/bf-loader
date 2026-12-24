@@ -1,4 +1,4 @@
--- bf.lua — keyless GUI. Loads the listed scripts directly.
+-- bf.lua — keyless GUI, no luarmor, no auth. Launch = run.
 local Players = game:GetService("Players")
 local UserInputService = game:GetService("UserInputService")
 local TweenService = game:GetService("TweenService")
@@ -8,25 +8,26 @@ local CONFIG_DIR = "RJR_HUB"
 local LAST_FILE = CONFIG_DIR .. "/loader_last.txt"
 local LANG_FILE = CONFIG_DIR .. "/language.txt"
 
+-- Đổi Url sang raw GitHub của mày khi có file script riêng
 local SCRIPTS = {
 	{ Id = "farm", Name = "Farm", Desc = "Leveling & all-in-one", Icon = "F",
 		Color = Color3.fromRGB(90, 170, 255),
-		Url = "https://api.luarmor.net/files/v4/loaders/0c798bef01ff2bf1db2c33d1bfe675df.lua" },
+		Url = "https://raw.githubusercontent.com/nguyenducthaithai00-lgtm/bf-loader/main/farm.lua" },
 	{ Id = "dungeon", Name = "Dungeon", Desc = "Auto dungeon", Icon = "D",
 		Color = Color3.fromRGB(170, 125, 255),
-		Url = "https://api.luarmor.net/files/v4/loaders/00822ba253933e672aff8de95faca76e.lua" },
+		Url = "https://raw.githubusercontent.com/nguyenducthaithai00-lgtm/bf-loader/main/dungeon.lua" },
 	{ Id = "kaitun", Name = "Kaitun 3000", Desc = "Kaitun to level 3000", Icon = "K",
 		Color = Color3.fromRGB(255, 175, 95),
-		Url = "https://api.luarmor.net/files/v4/loaders/b4b08f554aa8f27eee7b28363698a439.lua" },
+		Url = "https://raw.githubusercontent.com/nguyenducthaithai00-lgtm/bf-loader/main/kaitun.lua" },
 	{ Id = "kaitunv4", Name = "Kaitun V4", Desc = "Kaitun V4 team farm", Icon = "V",
 		Color = Color3.fromRGB(80, 215, 200),
-		Url = "https://api.luarmor.net/files/v4/loaders/f2e422bd0a87d4b6dd20e4928ddfed4d.lua" },
+		Url = "https://raw.githubusercontent.com/nguyenducthaithai00-lgtm/bf-loader/main/kaitunv4.lua" },
 	{ Id = "godmax", Name = "Kaitun GodMax", Desc = "Kaitun to Godhuman", Icon = "G",
 		Color = Color3.fromRGB(255, 215, 110),
-		Url = "https://api.luarmor.net/files/v4/loaders/580ebfe220a14288d26b374b1134ea80.lua" },
+		Url = "https://raw.githubusercontent.com/nguyenducthaithai00-lgtm/bf-loader/main/godmax.lua" },
 	{ Id = "hopboss", Name = "Hop Boss", Desc = "Server hop boss hunt", Icon = "H",
 		Color = Color3.fromRGB(255, 105, 150),
-		Url = "https://api.luarmor.net/files/v4/loaders/96ec0064df14108352b7e0928142b611.lua" },
+		Url = "https://raw.githubusercontent.com/nguyenducthaithai00-lgtm/bf-loader/main/hopboss.lua" },
 }
 
 local env = (type(getgenv) == "function" and getgenv()) or _G
@@ -603,7 +604,7 @@ if DISCORD_ICON then
 		Size = UDim2.fromOffset(20, 20),
 		BackgroundTransparency = 1,
 		Image = DISCORD_ICON,
-		ScaleType = Enum.ScaleType.Fit,
+			ScaleType = Enum.ScaleType.Fit,
 		LayoutOrder = 1,
 		Parent = discordBtn,
 	})
