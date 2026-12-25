@@ -1,43 +1,43 @@
--- realkid_bundle_local.lua
--- Bản gộp RealKid Hub: bỏ reporter HTTP, không gọi IP ngoài.
--- Chọn script, tải thẳng từ CDN hoặc file local.
+-- bf.lua
+-- RealKid Local — chạy thẳng BloxFruits / Kaitun / Kaitun V4 / Kaitun Dungeon.
+-- Bỏ hẳn Kaitun Leviathan, Halloween, Hop, Egg.
+-- Không key, không server ngoài.
 
 local Players = game:GetService("Players")
 local UserInputService = game:GetService("UserInputService")
 local TweenService = game:GetService("TweenService")
 local Lighting = game:GetService("Lighting")
+local StarterGui = game:GetService("StarterGui")
 
-local genv = (type(getgenv) == "function" and getgenv()) or _G
-if genv.__RealKidBundleGui then
-    pcall(function() genv.__RealKidBundleGui:Destroy() end)
-    genv.__RealKidBundleGui = nil
+local env = (type(getgenv) == "function" and getgenv()) or _G
+if env.__BF_LOCAL_GUI then
+    pcall(function() env.__BF_LOCAL_GUI:Destroy() end)
+    env.__BF_LOCAL_GUI = nil
 end
 
--- Endpoint hiện tại của RealKid (CDN công khai)
 local CDN = "https://cdnrealkidhub.pages.dev/"
 
 local SCRIPTS = {
-    { Id = "bloxfruits",  Name = "BloxFruits",           Desc = "Menu chính Blox Fruits",     File = "BloxFruits.lua" },
-    { Id = "kaitun",      Name = "Kaitun",               Desc = "Kaitun cơ bản",              File = "kaitun.lua" },
-    { Id = "kaitunv4",    Name = "Kaitun V4",            Desc = "Kaitun V4",                  File = "kaitunv4.lua" },
-    { Id = "dungeon",     Name = "Kaitun Dungeon",       Desc = "Kaitun dungeon",             File = "kaitundungeon.lua" },
-    { Id = "levi",        Name = "Kaitun Leviathan",     Desc = "Kaitun leviathan",           File = "kaitunlevi.lua" },
-    { Id = "halloween",   Name = "Kaitun Halloween",     Desc = "Event Halloween",            File = "RealKidHalloween.lua" },
-    { Id = "hop",         Name = "Hop",                  Desc = "Server hop",                 File = "RealKidHop.lua" },
-    { Id = "egg",         Name = "RealKid Egg",          Desc = "Script cho game Egg",        File = "RealKidEgg.lua" },
+    { Id = "bloxfruits", Name = "BloxFruits",       Desc = "Menu chính Blox Fruits", File = "BloxFruits.lua",      Tag = "BF", Color = Color3.fromRGB(90, 170, 255) },
+    { Id = "kaitun",     Name = "Kaitun",           Desc = "Kaitun cơ bản",          File = "kaitun.lua",          Tag = "KT", Color = Color3.fromRGB(170, 125, 255) },
+    { Id = "kaitunv4",   Name = "Kaitun V4",        Desc = "Kaitun V4 team farm",    File = "kaitunv4.lua",        Tag = "V4", Color = Color3.fromRGB(80, 215, 200) },
+    { Id = "dungeon",    Name = "Kaitun Dungeon",   Desc = "Kaitun dungeon",         File = "kaitundungeon.lua",   Tag = "DG", Color = Color3.fromRGB(255, 175, 95) },
 }
 
 local C = {
-    Panel = Color3.fromRGB(19, 21, 27),
-    Banner = Color3.fromRGB(8, 9, 12),
-    Text = Color3.fromRGB(236, 239, 245),
-    Sub = Color3.fromRGB(146, 152, 168),
-    Dim = Color3.fromRGB(104, 110, 126),
-    Mark = Color3.fromRGB(196, 206, 232),
-    Ink = Color3.fromRGB(16, 18, 24),
-    Good = Color3.fromRGB(52, 211, 153),
-    Bad = Color3.fromRGB(248, 113, 113),
-    White = Color3.new(1, 1, 1),
+    bg      = Color3.fromRGB(12, 14, 18),
+    side    = Color3.fromRGB(18, 21, 27),
+    card    = Color3.fromRGB(24, 28, 36),
+    cardOn  = Color3.fromRGB(34, 40, 52),
+    line    = Color3.fromRGB(40, 46, 58),
+    text    = Color3.fromRGB(237, 241, 247),
+    sub     = Color3.fromRGB(140, 148, 164),
+    dim     = Color3.fromRGB(94, 102, 118),
+    accent  = Color3.fromRGB(88, 166, 255),
+    good    = Color3.fromRGB(56, 211, 159),
+    bad     = Color3.fromRGB(248, 113, 113),
+    ink     = Color3.fromRGB(12, 14, 18),
+    white   = Color3.new(1, 1, 1),
 }
 
 local function New(class, props, children)
@@ -54,15 +54,21 @@ local function Tween(o, t, props, style, dir)
 end
 
 local function Corner(r) return New("UICorner", { CornerRadius = UDim.new(0, r) }) end
-local function Stroke(color, transparency)
-    return New("UIStroke", { Color = color or C.White, Transparency = transparency or 0.9, Thickness = 1, ApplyStrokeMode = Enum.ApplyStrokeMode.Border })
+local function Stroke(color, trans)
+    return New("UIStroke", { Color = color or C.white, Transparency = trans or 0.9, Thickness = 1, ApplyStrokeMode = Enum.ApplyStrokeMode.Border })
 end
-local function Text(props)
-    props.BackgroundTransparency = 1
-    props.TextColor3 = props.TextColor3 or C.Text
-    props.TextXAlignment = props.TextXAlignment or Enum.TextXAlignment.Left
-    props.Font = Enum.Font.GothamMedium
-    return New("TextLabel", props)
+local function Label(props)
+    local defaults = {
+        BackgroundTransparency = 1,
+        Font = Enum.Font.Gotham,
+        TextColor3 = C.text,
+        TextSize = 13,
+        TextXAlignment = Enum.TextXAlignment.Left,
+        TextYAlignment = Enum.TextYAlignment.Center,
+        Text = "",
+    }
+    for k, v in pairs(props or {}) do defaults[k] = v end
+    return New("TextLabel", defaults)
 end
 
 local function GuiParent()
@@ -75,160 +81,275 @@ local function GuiParent()
     return Players.LocalPlayer:WaitForChild("PlayerGui")
 end
 
-local W, PAD = 380, 14
-local BANNER_H = 74
-local LIST_LABEL_Y = PAD + BANNER_H + 14
-local LIST_Y = LIST_LABEL_Y + 20
-local ROW_H, ROW_GAP = 44, 4
-local LIST_H = #SCRIPTS * ROW_H + (#SCRIPTS - 1) * ROW_GAP
-local STATUS_Y = LIST_Y + LIST_H + 12
-local RUN_Y = STATUS_Y + 36
-local H = RUN_Y + 42 + 34
-
-local gui = New("ScreenGui", { Name = "RealKidBundle", ResetOnSpawn = false, IgnoreGuiInset = true, DisplayOrder = 999 })
+local gui = New("ScreenGui", {
+    Name = "BF_Local_UI",
+    ResetOnSpawn = false,
+    IgnoreGuiInset = true,
+    ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
+    DisplayOrder = 1000,
+})
 if syn and syn.protect_gui then pcall(syn.protect_gui, gui) end
 gui.Parent = GuiParent()
-genv.__RealKidBundleGui = gui
+env.__BF_LOCAL_GUI = gui
 
 local blur = New("BlurEffect", { Size = 0, Parent = Lighting })
-local dim = New("Frame", { Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(0, 0, 0), BackgroundTransparency = 1, BorderSizePixel = 0, Parent = gui })
-local holder = New("Frame", {
+local dim = New("Frame", {
+    Size = UDim2.fromScale(1, 1),
+    BackgroundColor3 = Color3.new(0, 0, 0),
+    BackgroundTransparency = 1,
+    BorderSizePixel = 0,
+    Parent = gui,
+})
+
+local W, H = 400, 372
+local root = New("Frame", {
     AnchorPoint = Vector2.new(0.5, 0.5),
     Position = UDim2.fromScale(0.5, 0.5),
     Size = UDim2.fromOffset(W, H),
-    BackgroundTransparency = 1,
+    BackgroundColor3 = C.bg,
+    BorderSizePixel = 0,
     Parent = gui,
-})
-local fitScale = New("UIScale", { Parent = holder })
-local function Refit()
+}, { Corner(18), Stroke(C.white, 0.92) })
+
+local fit = New("UIScale", { Parent = root })
+local function refit()
     local cam = workspace.CurrentCamera
     if not cam then return end
     local vp = cam.ViewportSize
-    fitScale.Scale = math.min(1, (vp.X - 24) / W, (vp.Y - 24) / H)
+    fit.Scale = math.min(1, (vp.X - 24) / W, (vp.Y - 24) / H)
 end
-Refit()
+refit()
 if workspace.CurrentCamera then
-    workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(Refit)
+    workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(refit)
 end
 
-local panel = New("Frame", { Size = UDim2.fromScale(1, 1), BackgroundColor3 = C.Panel, BorderSizePixel = 0, Parent = holder }, { Corner(18), Stroke(C.White, 0.9) })
-local banner = New("Frame", {
-    Size = UDim2.new(1, -PAD * 2, 0, BANNER_H),
-    Position = UDim2.fromOffset(PAD, PAD),
-    BackgroundColor3 = C.Banner,
+local header = New("Frame", {
+    Size = UDim2.new(1, 0, 0, 52),
+    BackgroundColor3 = C.side,
     BorderSizePixel = 0,
-    Parent = panel,
-}, { Corner(12), Stroke(C.White, 0.92) })
-Text({ Size = UDim2.fromScale(1, 1), Text = "REALKID", TextSize = 32, TextColor3 = C.White, TextXAlignment = Enum.TextXAlignment.Center, Parent = banner }).Font = Enum.Font.GothamBlack
+    Parent = root,
+}, { Corner(18) })
+Label({
+    Text = "BF LOCAL",
+    Font = Enum.Font.GothamBlack,
+    TextSize = 18,
+    Size = UDim2.fromOffset(200, 24),
+    Position = UDim2.fromOffset(16, 8),
+    TextColor3 = C.text,
+    Parent = header,
+})
+Label({
+    Text = "Chọn script · không key · không server ngoài",
+    TextSize = 11,
+    Size = UDim2.fromOffset(300, 16),
+    Position = UDim2.fromOffset(16, 30),
+    TextColor3 = C.sub,
+    Parent = header,
+})
 
 local closeBtn = New("TextButton", {
-    AnchorPoint = Vector2.new(1, 0), Size = UDim2.fromOffset(26, 26),
-    Position = UDim2.new(1, -8, 0, 8), BackgroundColor3 = Color3.new(0, 0, 0), BackgroundTransparency = 0.5,
-    Text = "X", TextColor3 = C.Sub, Font = Enum.Font.GothamBold, TextSize = 12, AutoButtonColor = false,
-    Parent = banner,
+    AnchorPoint = Vector2.new(1, 0),
+    Size = UDim2.fromOffset(28, 28),
+    Position = UDim2.new(1, -12, 0, 12),
+    BackgroundColor3 = C.card,
+    Text = "X",
+    TextColor3 = C.sub,
+    Font = Enum.Font.GothamBold,
+    TextSize = 13,
+    AutoButtonColor = false,
+    Parent = header,
 }, { Corner(999) })
+closeBtn.MouseEnter:Connect(function() Tween(closeBtn, 0.15, { BackgroundColor3 = C.cardOn, TextColor3 = C.white }) end)
+closeBtn.MouseLeave:Connect(function() Tween(closeBtn, 0.15, { BackgroundColor3 = C.card, TextColor3 = C.sub }) end)
 
 local dragging, dragStart, startPos
-banner.InputBegan:Connect(function(input)
+header.InputBegan:Connect(function(input)
     if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
-        dragging, dragStart, startPos = true, input.Position, holder.Position
+        dragging, dragStart, startPos = true, input.Position, root.Position
     end
 end)
 UserInputService.InputChanged:Connect(function(input)
     if dragging and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
-        local d = (input.Position - dragStart) / fitScale.Scale
-        holder.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + d.X, startPos.Y.Scale, startPos.Y.Offset + d.Y)
+        local d = input.Position - dragStart
+        root.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + d.X, startPos.Y.Scale, startPos.Y.Offset + d.Y)
     end
 end)
 UserInputService.InputEnded:Connect(function(input)
     if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then dragging = false end
 end)
 
-Text({ Size = UDim2.fromOffset(200, 14), Position = UDim2.fromOffset(PAD + 4, LIST_LABEL_Y), Text = "Chọn script", TextSize = 12, TextColor3 = C.Dim, Parent = panel })
-Text({ AnchorPoint = Vector2.new(1, 0), Size = UDim2.fromOffset(160, 14), Position = UDim2.new(1, -PAD - 4, 0, LIST_LABEL_Y), Text = "Blox Fruits", TextSize = 12, TextColor3 = C.Dim, TextXAlignment = Enum.TextXAlignment.Right, Parent = panel })
+local listFrame = New("ScrollingFrame", {
+    Size = UDim2.new(1, -24, 1, -156),
+    Position = UDim2.fromOffset(12, 62),
+    BackgroundTransparency = 1,
+    BorderSizePixel = 0,
+    CanvasSize = UDim2.new(0, 0, 0, 0),
+    ScrollBarThickness = 4,
+    ScrollBarImageColor3 = C.line,
+    AutomaticCanvasSize = Enum.AutomaticSize.Y,
+    Parent = root,
+})
+New("UIListLayout", {
+    FillDirection = Enum.FillDirection.Vertical,
+    SortOrder = Enum.SortOrder.LayoutOrder,
+    Padding = UDim.new(0, 6),
+    Parent = listFrame,
+})
 
-local rows, selected = {}, nil
-local function Paint(row, on, hover, t)
-    Tween(row.Btn, t, { BackgroundTransparency = on and 0.92 or (hover and 0.96 or 1) })
-    Tween(row.Stroke, t, { Transparency = on and 0.86 or 1 })
-    Tween(row.Name, t, { TextColor3 = on and C.White or C.Text })
+local selected = "bloxfruits"
+if env.config or env.Config then
+    selected = "kaitunv4"
+elseif env.Configs then
+    selected = "kaitun"
+elseif type(rawget(env, "RealKidKaitunDungeonRunning")) ~= "nil" then
+    selected = "dungeon"
 end
-local function Select(id, silent)
-    selected = id
-    for sid, row in pairs(rows) do Paint(row, sid == id, false, silent and 0 or 0.2) end
+
+local rows = {}
+local function paint(id)
+    for _, s in ipairs(SCRIPTS) do
+        local r = rows[s.Id]
+        local on = s.Id == id
+        Tween(r.btn, 0.18, { BackgroundColor3 = on and C.cardOn or C.card })
+        Tween(r.stroke, 0.18, { Color = on and s.Color or C.line, Transparency = on and 0.35 or 0.9 })
+        Tween(r.name, 0.18, { TextColor3 = on and C.white or C.text })
+        Tween(r.dot, 0.18, { BackgroundTransparency = on and 0 or 1 })
+    end
 end
 
 for i, s in ipairs(SCRIPTS) do
-    local y = LIST_Y + (i - 1) * (ROW_H + ROW_GAP)
     local btn = New("TextButton", {
-        Size = UDim2.new(1, -PAD * 2, 0, ROW_H),
-        Position = UDim2.fromOffset(PAD, y),
-        BackgroundColor3 = C.White,
-        BackgroundTransparency = 1,
+        Size = UDim2.new(1, 0, 0, 52),
+        BackgroundColor3 = C.card,
+        BorderSizePixel = 0,
         Text = "",
         AutoButtonColor = false,
-        Parent = panel,
+        LayoutOrder = i,
+        Parent = listFrame,
+    }, { Corner(12) })
+    local stroke = Stroke(C.line, 0.9); stroke.Parent = btn
+
+    local badge = New("Frame", {
+        Size = UDim2.fromOffset(34, 34),
+        Position = UDim2.fromOffset(10, 9),
+        BackgroundColor3 = s.Color,
+        BackgroundTransparency = 0.15,
+        BorderSizePixel = 0,
+        Parent = btn,
     }, { Corner(10) })
-    local stroke = Stroke(C.White, 1); stroke.Parent = btn
-    local name = Text({ Size = UDim2.new(1, -30, 0, 18), Position = UDim2.fromOffset(14, 5), Text = s.Name, TextSize = 15, Parent = btn })
-    Text({ Size = UDim2.new(1, -30, 0, 14), Position = UDim2.fromOffset(14, 24), Text = s.Desc, TextSize = 12, TextColor3 = C.Sub, Parent = btn })
-    rows[s.Id] = { Btn = btn, Stroke = stroke, Name = name }
-    btn.MouseButton1Click:Connect(function() Select(s.Id) end)
-    btn.MouseEnter:Connect(function() if selected ~= s.Id then Paint(rows[s.Id], false, true, 0.12) end end)
-    btn.MouseLeave:Connect(function() if selected ~= s.Id then Paint(rows[s.Id], false, false, 0.2) end end)
+    Label({
+        Size = UDim2.fromScale(1, 1),
+        Text = s.Tag,
+        Font = Enum.Font.GothamBold,
+        TextSize = 12,
+        TextColor3 = C.white,
+        TextXAlignment = Enum.TextXAlignment.Center,
+        Parent = badge,
+    })
+
+    local name = Label({
+        Size = UDim2.new(1, -100, 0, 18),
+        Position = UDim2.fromOffset(54, 8),
+        Text = s.Name,
+        TextSize = 14,
+        Font = Enum.Font.GothamSemiBold,
+        Parent = btn,
+    })
+    Label({
+        Size = UDim2.new(1, -100, 0, 14),
+        Position = UDim2.fromOffset(54, 28),
+        Text = s.Desc,
+        TextSize = 11,
+        TextColor3 = C.sub,
+        Parent = btn,
+    })
+
+    local dot = New("Frame", {
+        AnchorPoint = Vector2.new(0.5, 0.5),
+        Size = UDim2.fromOffset(8, 8),
+        Position = UDim2.new(1, -20, 0.5, 0),
+        BackgroundColor3 = s.Color,
+        BackgroundTransparency = 1,
+        BorderSizePixel = 0,
+        Parent = btn,
+    }, { Corner(999) })
+
+    rows[s.Id] = { btn = btn, stroke = stroke, name = name, dot = dot }
+    btn.MouseButton1Click:Connect(function()
+        selected = s.Id
+        paint(selected)
+    end)
+    btn.MouseEnter:Connect(function()
+        if selected ~= s.Id then Tween(btn, 0.12, { BackgroundColor3 = C.cardOn }) end
+    end)
+    btn.MouseLeave:Connect(function()
+        if selected ~= s.Id then Tween(btn, 0.15, { BackgroundColor3 = C.card }) end
+    end)
 end
+paint(selected)
 
-local status = Text({
-    Size = UDim2.new(1, -PAD * 2, 0, 26),
-    Position = UDim2.fromOffset(PAD, STATUS_Y),
-    Text = "",
-    TextSize = 12,
-    TextColor3 = C.Sub,
-    TextXAlignment = Enum.TextXAlignment.Center,
-    TextWrapped = true,
-    Parent = panel,
+local bottom = New("Frame", {
+    Size = UDim2.new(1, -24, 0, 76),
+    Position = UDim2.new(0, 12, 1, -88),
+    BackgroundTransparency = 1,
+    Parent = root,
 })
-
+local status = Label({
+    Size = UDim2.new(1, 0, 0, 22),
+    Position = UDim2.fromOffset(0, 0),
+    Text = "Sẵn sàng",
+    TextSize = 12,
+    TextColor3 = C.sub,
+    TextXAlignment = Enum.TextXAlignment.Center,
+    Parent = bottom,
+})
 local runBtn = New("TextButton", {
-    Size = UDim2.new(1, -PAD * 2, 0, 42),
-    Position = UDim2.fromOffset(PAD, RUN_Y),
-    BackgroundColor3 = C.Text,
+    Size = UDim2.new(1, 0, 0, 46),
+    Position = UDim2.fromOffset(0, 26),
+    BackgroundColor3 = C.accent,
     Text = "Khởi chạy",
-    TextColor3 = C.Ink,
+    TextColor3 = C.ink,
     Font = Enum.Font.GothamBold,
     TextSize = 16,
     AutoButtonColor = false,
-    Parent = panel,
-}, { Corner(10) })
+    Parent = bottom,
+}, { Corner(12) })
+runBtn.MouseEnter:Connect(function() Tween(runBtn, 0.15, { BackgroundColor3 = C.white }) end)
+runBtn.MouseLeave:Connect(function() Tween(runBtn, 0.18, { BackgroundColor3 = C.accent }) end)
 
-local function Close()
-    pcall(function() blur:Destroy() end)
-    pcall(function() gui:Destroy() end)
-    genv.__RealKidBundleGui = nil
+local function closeUI()
+    Tween(dim, 0.25, { BackgroundTransparency = 1 })
+    Tween(blur, 0.25, { Size = 0 })
+    task.delay(0.3, function()
+        pcall(function() blur:Destroy() end)
+        pcall(function() gui:Destroy() end)
+        env.__BF_LOCAL_GUI = nil
+    end)
 end
+closeBtn.MouseButton1Click:Connect(closeUI)
 
-closeBtn.MouseButton1Click:Connect(Close)
-
-local function Launch()
+local function launch()
     local target
-    for _, s in ipairs(SCRIPTS) do if s.Id == selected then target = s end end
-    if not target then
-        status.Text = "Hãy chọn script trước"
-        status.TextColor3 = C.Bad
-        return
+    for _, s in ipairs(SCRIPTS) do
+        if s.Id == selected then target = s end
     end
-    Close()
+    if not target then return end
+    status.Text = "Đang tải " .. target.Name .. "..."
+    status.TextColor3 = C.accent
+    closeUI()
+
     task.spawn(function()
         local url = CDN .. target.File
         local ok, err = pcall(function()
             local body = game:HttpGet(url)
+            if type(body) ~= "string" or #body == 0 then error("file rỗng") end
             loadstring(body)()
         end)
         if not ok then
-            warn("[RealKidBundle] " .. tostring(err))
+            warn("[BF Local] " .. tostring(err))
             pcall(function()
-                game:GetService("StarterGui"):SetCore("SendNotification", {
-                    Title = "RealKid",
+                StarterGui:SetCore("SendNotification", {
+                    Title = "BF Local",
                     Text = "Không tải được " .. target.Name,
                     Duration = 5,
                 })
@@ -236,9 +357,7 @@ local function Launch()
         end
     end)
 end
+runBtn.MouseButton1Click:Connect(launch)
 
-runBtn.MouseButton1Click:Connect(Launch)
-Select(SCRIPTS[1].Id, true)
-
-Tween(blur, 0.35, { Size = 12 })
+Tween(blur, 0.35, { Size = 14 })
 Tween(dim, 0.35, { BackgroundTransparency = 0.5 })
