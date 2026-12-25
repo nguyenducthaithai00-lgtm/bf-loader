@@ -58,6 +58,10 @@ local function Label(props)
 end
 
 local function GuiParent()
+    if type(gethui) == "function" then
+        local ok, h = pcall(gethui)
+        if ok and h then return h end
+    end
     local ok, core = pcall(function() return game:GetService("CoreGui") end)
     if ok and core then return core end
     return Players.LocalPlayer:WaitForChild("PlayerGui")
@@ -65,28 +69,41 @@ end
 
 local okBuild, buildErr = pcall(function()
     local gui = New("ScreenGui", { Name = "BF_Local_UI", ResetOnSpawn = false, IgnoreGuiInset = true, ZIndexBehavior = Enum.ZIndexBehavior.Sibling, DisplayOrder = 1000 })
+    if syn and syn.protect_gui then pcall(syn.protect_gui, gui) end
     gui.Parent = GuiParent()
     if not gui.Parent then gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui") end
     env.__BF_LOCAL_GUI = gui
 
     local blur = New("BlurEffect", { Size = 0, Parent = Lighting })
-    local dim = New("Frame", { Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(0, 0, 0), BackgroundTransparency = 0.5, BorderSizePixel = 0, Parent = gui })
+    local dim = New("Frame", { Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(0, 0, 0), BackgroundTransparency = 0.5, BorderSizePixel = 0, ZIndex = 1, Parent = gui })
 
     local W, H = 400, 372
-    local root = New("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(W, H), BackgroundColor3 = C.bg, BorderSizePixel = 0, Parent = gui }, { Corner(18), Stroke(C.white, 0.92) })
+    local root = New("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(W, H), BackgroundColor3 = C.bg, BorderSizePixel = 0, ZIndex = 2, Parent = gui }, { Corner(18), Stroke(C.white, 0.92) })
 
-    local header = New("Frame", { Size = UDim2.new(1, 0, 0, 52), BackgroundColor3 = C.side, BorderSizePixel = 0, Parent = root }, { Corner(18) })
-    Label({ Text = "BF LOCAL", Font = Enum.Font.GothamBlack, TextSize = 18, Size = UDim2.fromOffset(200, 24), Position = UDim2.fromOffset(16, 8), Parent = header })
-    Label({ Text = "Chọn script · không key", TextSize = 11, Size = UDim2.fromOffset(300, 16), Position = UDim2.fromOffset(16, 30), TextColor3 = C.sub, Parent = header })
+    local fit = New("UIScale", { Parent = root })
+    local function refit()
+        local cam = workspace.CurrentCamera
+        if not cam then return end
+        local vp = cam.ViewportSize
+        fit.Scale = math.min(1, (vp.X - 24) / W, (vp.Y - 24) / H)
+    end
+    refit()
+    if workspace.CurrentCamera then
+        workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(refit)
+    end
 
-    local closeBtn = New("TextButton", { AnchorPoint = Vector2.new(1, 0), Size = UDim2.fromOffset(28, 28), Position = UDim2.new(1, -12, 0, 12), BackgroundColor3 = C.card, Text = "X", TextColor3 = C.sub, Font = Enum.Font.GothamBold, TextSize = 13, AutoButtonColor = false, Parent = header }, { Corner(999) })
+    local header = New("Frame", { Size = UDim2.new(1, 0, 0, 52), BackgroundColor3 = C.side, BorderSizePixel = 0, ZIndex = 3, Parent = root }, { Corner(18) })
+    Label({ Text = "BF LOCAL", Font = Enum.Font.GothamBlack, TextSize = 18, Size = UDim2.fromOffset(200, 24), Position = UDim2.fromOffset(16, 8), ZIndex = 4, Parent = header })
+    Label({ Text = "Chọn script · không key", TextSize = 11, Size = UDim2.fromOffset(300, 16), Position = UDim2.fromOffset(16, 30), TextColor3 = C.sub, ZIndex = 4, Parent = header })
+
+    local closeBtn = New("TextButton", { AnchorPoint = Vector2.new(1, 0), Size = UDim2.fromOffset(28, 28), Position = UDim2.new(1, -12, 0, 12), BackgroundColor3 = C.card, Text = "X", TextColor3 = C.sub, Font = Enum.Font.GothamBold, TextSize = 13, AutoButtonColor = false, ZIndex = 5, Parent = header }, { Corner(999) })
     closeBtn.MouseButton1Click:Connect(function()
         pcall(function() gui:Destroy() end)
         pcall(function() blur:Destroy() end)
         env.__BF_LOCAL_GUI = nil
     end)
 
-    local listFrame = New("ScrollingFrame", { Size = UDim2.new(1, -24, 1, -156), Position = UDim2.fromOffset(12, 62), BackgroundTransparency = 1, BorderSizePixel = 0, ScrollBarThickness = 4, AutomaticCanvasSize = Enum.AutomaticSize.Y, Parent = root })
+    local listFrame = New("ScrollingFrame", { Size = UDim2.new(1, -24, 1, -156), Position = UDim2.fromOffset(12, 62), BackgroundTransparency = 1, BorderSizePixel = 0, ScrollBarThickness = 4, AutomaticCanvasSize = Enum.AutomaticSize.Y, ZIndex = 3, Parent = root })
     New("UIListLayout", { FillDirection = Enum.FillDirection.Vertical, SortOrder = Enum.SortOrder.LayoutOrder, Padding = UDim.new(0, 6), Parent = listFrame })
 
     local selected = "bloxfruits"
@@ -103,21 +120,21 @@ local okBuild, buildErr = pcall(function()
     end
 
     for i, s in ipairs(SCRIPTS) do
-        local btn = New("TextButton", { Size = UDim2.new(1, 0, 0, 52), BackgroundColor3 = C.card, BorderSizePixel = 0, Text = "", AutoButtonColor = false, LayoutOrder = i, Parent = listFrame }, { Corner(12) })
+        local btn = New("TextButton", { Size = UDim2.new(1, 0, 0, 52), BackgroundColor3 = C.card, BorderSizePixel = 0, Text = "", AutoButtonColor = false, LayoutOrder = i, ZIndex = 4, Parent = listFrame }, { Corner(12) })
         local stroke = Stroke(C.line, 0.9); stroke.Parent = btn
-        local badge = New("Frame", { Size = UDim2.fromOffset(34, 34), Position = UDim2.fromOffset(10, 9), BackgroundColor3 = s.Color, BackgroundTransparency = 0.15, BorderSizePixel = 0, Parent = btn }, { Corner(10) })
-        Label({ Size = UDim2.fromScale(1, 1), Text = s.Tag, Font = Enum.Font.GothamBold, TextSize = 12, TextColor3 = C.white, TextXAlignment = Enum.TextXAlignment.Center, Parent = badge })
-        local name = Label({ Size = UDim2.new(1, -100, 0, 18), Position = UDim2.fromOffset(54, 8), Text = s.Name, TextSize = 14, Font = Enum.Font.GothamSemiBold, Parent = btn })
-        Label({ Size = UDim2.new(1, -100, 0, 14), Position = UDim2.fromOffset(54, 28), Text = s.Desc, TextSize = 11, TextColor3 = C.sub, Parent = btn })
-        local dot = New("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(8, 8), Position = UDim2.new(1, -20, 0.5, 0), BackgroundColor3 = s.Color, BackgroundTransparency = 1, BorderSizePixel = 0, Parent = btn }, { Corner(999) })
+        local badge = New("Frame", { Size = UDim2.fromOffset(34, 34), Position = UDim2.fromOffset(10, 9), BackgroundColor3 = s.Color, BackgroundTransparency = 0.15, BorderSizePixel = 0, ZIndex = 5, Parent = btn }, { Corner(10) })
+        Label({ Size = UDim2.fromScale(1, 1), Text = s.Tag, Font = Enum.Font.GothamBold, TextSize = 12, TextColor3 = C.white, TextXAlignment = Enum.TextXAlignment.Center, ZIndex = 6, Parent = badge })
+        local name = Label({ Size = UDim2.new(1, -100, 0, 18), Position = UDim2.fromOffset(54, 8), Text = s.Name, TextSize = 14, Font = Enum.Font.GothamSemiBold, ZIndex = 5, Parent = btn })
+        Label({ Size = UDim2.new(1, -100, 0, 14), Position = UDim2.fromOffset(54, 28), Text = s.Desc, TextSize = 11, TextColor3 = C.sub, ZIndex = 5, Parent = btn })
+        local dot = New("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(8, 8), Position = UDim2.new(1, -20, 0.5, 0), BackgroundColor3 = s.Color, BackgroundTransparency = 1, BorderSizePixel = 0, ZIndex = 5, Parent = btn }, { Corner(999) })
         rows[s.Id] = { btn = btn, stroke = stroke, name = name, dot = dot }
         btn.MouseButton1Click:Connect(function() selected = s.Id; paint(selected) end)
     end
     paint(selected)
 
-    local bottom = New("Frame", { Size = UDim2.new(1, -24, 0, 76), Position = UDim2.new(0, 12, 1, -88), BackgroundTransparency = 1, Parent = root })
-    local status = Label({ Size = UDim2.new(1, 0, 0, 22), Text = "Sẵn sàng", TextSize = 12, TextColor3 = C.sub, TextXAlignment = Enum.TextXAlignment.Center, Parent = bottom })
-    local runBtn = New("TextButton", { Size = UDim2.new(1, 0, 0, 46), Position = UDim2.fromOffset(0, 26), BackgroundColor3 = C.accent, Text = "Khởi chạy", TextColor3 = C.ink, Font = Enum.Font.GothamBold, TextSize = 16, AutoButtonColor = false, Parent = bottom }, { Corner(12) })
+    local bottom = New("Frame", { Size = UDim2.new(1, -24, 0, 76), Position = UDim2.new(0, 12, 1, -88), BackgroundTransparency = 1, ZIndex = 3, Parent = root })
+    local status = Label({ Size = UDim2.new(1, 0, 0, 22), Text = "Sẵn sàng", TextSize = 12, TextColor3 = C.sub, TextXAlignment = Enum.TextXAlignment.Center, ZIndex = 4, Parent = bottom })
+    local runBtn = New("TextButton", { Size = UDim2.new(1, 0, 0, 46), Position = UDim2.fromOffset(0, 26), BackgroundColor3 = C.accent, Text = "Khởi chạy", TextColor3 = C.ink, Font = Enum.Font.GothamBold, TextSize = 16, AutoButtonColor = false, ZIndex = 4, Parent = bottom }, { Corner(12) })
 
     runBtn.MouseButton1Click:Connect(function()
         local target
