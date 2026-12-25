@@ -1,620 +1,2427 @@
--- rk_hub_completed.lua
--- Bản hoàn chỉnh từ các phần đọc được trong Readability pass của RealKid
-local Players = game:GetService("Players")
-local UserInputService = game:GetService("UserInputService")
-local RunService = game:GetService("RunService")
-local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local VirtualUser = game:GetService("VirtualUser")
-local HttpService = game:GetService("HttpService")
-local TeleportService = game:GetService("TeleportService")
-local CollectionService = game:GetService("CollectionService")
+-- Deobfuscated by 2zvh | discord.gg/syncrypt
 
-local LP = Players.LocalPlayer
-local env = (type(getgenv) == "function" and getgenv()) or _G
-if env._RK_COMPLETED then
-	pcall(function() env._RK_COMPLETED:Destroy() end)
-	env._RK_COMPLETED = nil
+if ({
+    [2753915549] = true,
+    [85211729168715] = true,
+    [4442272183] = true,
+    [79091703265657] = true,
+    [7449423635] = true,
+    [100117331123089] = true,
+})[game.PlaceId] then
+    local url = "https://realkidapi.online/api.php"
+    local HttpService = game:GetService("HttpService")
+    local Workspace = game:GetService("Workspace")
+    local ReplicatedStorage = game:GetService("ReplicatedStorage")
+    local Lighting = game:GetService("Lighting")
+    local Players = game:GetService("Players")
+    local request_ = request
+    local request_2
+
+    if request_ then
+        request_2 = request_
+    else
+        request_ = http_request
+
+        if request_ then
+            request_2 = request_
+        elseif syn then
+            request_ = syn.request
+
+            if request_ then
+                request_2 = request_
+            elseif fluxus then
+                request_2 = fluxus.request or http and http.request
+            else
+                request_2 = http and http.request
+            end
+        elseif fluxus then
+            request_2 = fluxus.request or http and http.request
+        else
+            request_2 = http and http.request
+        end
+    end
+
+    local localPlayer = Players.LocalPlayer
+
+    if not localPlayer.Character then
+        localPlayer.CharacterAdded:Wait()
+    end
+
+    local realKidWebhookJob = tostring(game.JobId or "")
+    local realKidWebhookToken = HttpService:GenerateGUID(false)
+    local v = getgenv
+    local genv
+
+    if v then
+        genv = getgenv()
+
+        if genv then
+            if genv.__RealKidWebhookJob == realKidWebhookJob and genv.__RealKidWebhookActive then
+                return
+            end
+            genv.__RealKidWebhookJob = realKidWebhookJob
+            genv.__RealKidWebhookActive = true
+            genv.__RealKidWebhookToken = realKidWebhookToken
+        end
+    else
+        genv = v
+    end
+
+    local function fn()
+        local flag = game.JobId == realKidWebhookJob
+
+        if flag then
+            local flag2 = not genv
+
+            if genv then
+                flag = genv.__RealKidWebhookToken == realKidWebhookToken
+            else
+                flag = flag2
+                local v2 = flag2
+            end
+        end
+
+        return flag
+    end
+
+    local str = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_"
+    local flag = game.PlaceId == 2753915549 or game.PlaceId == 85211729168715
+    local flag2 = game.PlaceId == 7449423635 or game.PlaceId == 100117331123089
+
+    local function fn2(arg)
+        local tbl = {}
+        local n = -2
+        local n2 = #arg + 0
+        local n3 = 3
+        local v2 = n
+
+        if n + n3 <= n2 then
+            local n4 = n + n3
+            local flag3 = true
+            local n5 = v2 + n3
+            local v3, v4, v5 = arg:byte(n5, n5 + 2)
+            local v6, v7, n6, v8, v9
+
+            if v4 then
+                local v10 = n4
+                local v11 = n2
+                local v12 = n3
+                local v13 = flag3
+                v6 = v3
+                v7 = v5
+                n6 = v4
+                v8 = v11
+                v9 = v13
+            else
+                local v10 = n4
+                local v11 = n2
+                local v12 = n3
+                local v13 = flag3
+                v6 = v3
+                v7 = v5
+                n6 = 0
+                v8 = v11
+                v9 = v13
+            end
+
+            local v10, v11, v12, n7, startAt1, v13, v14, v15, n8, v16, v17, n9, v18, n10, v19, n11, v20, v21, v22, n12, n13, v23, v24, n14, n15, v25
+
+            if v7 then
+                if 2 > #arg then
+                    v10 = v6
+                    v11 = n6
+                    v12 = v7
+                    n7 = 1
+                    startAt1 = 0
+                elseif 3 > #arg then
+                    v13 = v6
+                    v14 = n6
+                    v15 = v7
+                    n8 = 1
+                    startAt1 = 5
+                else
+                    local v26 = v7
+                    v16 = n6
+                    v17 = v26
+                    n9 = 1
+                    v18 = v8
+                    n10 = 3
+                    v19 = v9
+                    n11 = 0
+                    startAt1 = 4
+                end
+            else
+                v20 = v9
+
+                if 2 > #arg then
+                    v21 = v6
+                    v22 = n6
+                    n12 = 0
+                    n13 = 1
+                    startAt1 = 3
+                elseif 3 > #arg then
+                    v23 = v6
+                    v24 = n6
+                    n14 = 0
+                    n15 = 1
+                    startAt1 = 2
+                else
+                    v25 = n6
+                    n9 = 1
+                    v18 = v8
+                    n10 = 3
+                    v19 = v20
+                    n11 = 0
+                    startAt1 = 1
+                end
+            end
+
+            local n16
+
+            while true do
+                local exitTo
+
+                if startAt1 == 1 then
+                    exitTo = 1
+                elseif startAt1 == 2 then
+                    v6 = v23
+                    v25 = v24
+                    n9 = n15
+                    v18 = v8
+                    n10 = 3
+                    v19 = v20
+                    n11 = 1
+                    exitTo = 1
+                elseif startAt1 == 3 then
+                    v6 = v21
+                    v25 = v22
+                    n9 = n13
+                    v18 = v8
+                    n10 = 3
+                    v19 = v20
+                    n11 = 2
+                    exitTo = 1
+                else
+                    if startAt1 ~= 4 then
+                        if startAt1 == 5 then
+                            v6 = v13
+                            v16 = v14
+                            v17 = v15
+                            n9 = n8
+                            v18 = v8
+                            n10 = 3
+                            v19 = v9
+                            n11 = 1
+                        else
+                            v6 = v10
+                            v16 = v11
+                            v17 = v12
+                            n9 = n7
+                            v18 = v8
+                            n10 = 3
+                            v19 = v9
+                            n11 = 2
+                        end
+                    end
+
+                    n16 = v6 * 65536 + v16 * 256 + v17
+                    exitTo = 2
+                end
+
+                if exitTo == 1 then
+                    n16 = v6 * 65536 + v25 * 256 + 0
+                end
+
+                local v26 = n16
+                tbl[#tbl + 1] = str:sub(math.floor(v26 / 262144) % 64 + 1, math.floor(v26 / 262144) % 64 + 1)
+                tbl[#tbl + 1] = str:sub(math.floor(v26 / 4096) % 64 + 1, math.floor(v26 / 4096) % 64 + 1)
+                local n17 = #tbl + 1
+                local flag4 = n11 >= 2
+                local v27, str2, v28, v29
+
+                if flag4 then
+                    v27 = n17
+                    local v30 = v18
+                    str2 = "="
+                    local v31 = v30
+                    v28 = n9
+                    v29 = v31
+                else
+                    v27 = n17
+                    str2 = flag4
+                    v28 = n9
+                    v29 = v18
+                end
+
+                local n18 = 2
+                local v30 = v19
+
+                if not str2 then
+                    local v31 = v30
+                    str2 = str:sub(math.floor(v26 / 64) % 64 + 1, math.floor(v26 / 64) % 64 + 1)
+                    n18 = 2
+                    v30 = v31
+                end
+
+                tbl[v27] = str2
+                local n19 = #tbl + 1
+                local flag5 = n11 >= 1
+                local v31, str3
+
+                if flag5 then
+                    v31 = n19
+                    local v32 = v30
+                    str3 = "="
+                    local v33 = v32
+                    n18 = 2
+                    v30 = v33
+                else
+                    v31 = n19
+                    str3 = flag5
+                end
+
+                if not str3 then
+                    local v32 = v30
+                    str3 = str:sub(v26 % 64 + 1, v26 % 64 + 1)
+                    n18 = 2
+                    v30 = v32
+                end
+
+                tbl[v31] = str3
+                local v32 = n11
+                local v33 = v28
+                local v34 = v29
+                local n20 = 3
+                local v35 = v33
+                if not (v33 + n20 <= v34) then
+                    break
+                end
+                local n21 = v33 + n20
+                local flag6 = true
+                local n22 = v35 + n20
+                local v36, v37, v38 = arg:byte(n22, n22 + 2)
+                local v39, v40, n23, v41
+
+                if v37 then
+                    local v42 = v32
+                    local v43 = n21
+                    local v44 = v34
+                    local v45 = n20
+                    local v46 = flag6
+                    v6 = v36
+                    v39 = v38
+                    v40 = v42
+                    n23 = v37
+                    v41 = v43
+                    v8 = v44
+                    v9 = v46
+                else
+                    local v42 = v32
+                    local v43 = n21
+                    local v44 = v34
+                    local v45 = n20
+                    local v46 = flag6
+                    v6 = v36
+                    v39 = v38
+                    v40 = v42
+                    n23 = 0
+                    v41 = v43
+                    v8 = v44
+                    v9 = v46
+                end
+
+                if v39 then
+                    if n22 + 1 > #arg then
+                        v10 = v6
+                        v11 = n23
+                        v12 = v39
+                        n7 = v41
+                        startAt1 = 0
+                        continue
+                    end
+
+                    if n22 + 2 > #arg then
+                        v13 = v6
+                        v14 = n23
+                        v15 = v39
+                        n8 = v41
+                        startAt1 = 5
+                        continue
+                    end
+
+                    local v42 = v39
+                    local v43 = v40
+                    v16 = n23
+                    v17 = v42
+                    n9 = v41
+                    v18 = v8
+                    n10 = 3
+                    v19 = v9
+                    n11 = v43
+                    startAt1 = 4
+                    continue
+                end
+
+                v20 = v9
+
+                if n22 + 1 > #arg then
+                    v21 = v6
+                    v22 = n23
+                    n12 = 0
+                    n13 = v41
+                    startAt1 = 3
+                    continue
+                end
+
+                if n22 + 2 > #arg then
+                    v23 = v6
+                    v24 = n23
+                    n14 = 0
+                    n15 = v41
+                    startAt1 = 2
+                    continue
+                end
+
+                local v42 = v40
+                v25 = n23
+                n9 = v41
+                v18 = v8
+                n10 = 3
+                v19 = v20
+                n11 = v42
+                startAt1 = 1
+            end
+        end
+
+        return table.concat(tbl)
+    end
+
+    local tbl = {
+        1116352408,
+        1899447441,
+        3049323471,
+        3921009573,
+        961987163,
+        1508970993,
+        2453635748,
+        2870763221,
+        3624381080,
+        310598401,
+        607225278,
+        1426881987,
+        1925078388,
+        2162078206,
+        2614888103,
+        3248222580,
+        3835390401,
+        4022224774,
+        264347078,
+        604807628,
+        770255983,
+        1249150122,
+        1555081692,
+        1996064986,
+        2554220882,
+        2821834349,
+        2952996808,
+        3210313671,
+        3336571891,
+        3584528711,
+        113926993,
+        338241895,
+        666307205,
+        773529912,
+        1294757372,
+        1396182291,
+        1695183700,
+        1986661051,
+        2177026350,
+        2456956037,
+        2730485921,
+        2820302411,
+        3259730800,
+        3345764771,
+        3516065817,
+        3600352804,
+        4094571909,
+        275423344,
+        430227734,
+        506948616,
+        659060556,
+        883997877,
+        958139571,
+        1322822218,
+        1537002063,
+        1747873779,
+        1955562222,
+        2024104815,
+        2227730452,
+        2361852424,
+        2428436474,
+        2756734187,
+        3204031479,
+        3329325298,
+    }
+
+    local function fn3(arg)
+        return string.char(bit32.rshift(arg, 24), bit32.band(bit32.rshift(arg, 16), 255), bit32.band(bit32.rshift(arg, 8), 255), bit32.band(arg, 255))
+    end
+
+    local function fn4(arg)
+        local n = #arg * 8
+        local str2 = arg .. "\128" .. string.rep("\0", (55 - #arg) % 64) .. fn3(math.floor(n / 4294967296)) .. fn3(n)
+        local tbl2 = { 1779033703, 3144134277, 1013904242, 2773480762, 1359893119, 2600822924, 528734635, 1541459225 }
+        local n2 = -63
+        local n3 = #str2 + 0
+        local v2, v3, v4, n4, n5
+
+        while true do
+            local v5 = n2
+            if not (n2 + 64 <= n3) then
+                break
+            end
+            local n6 = n2 + 64
+            local n7 = v5 + 64
+            local tbl3 = {}
+            local count = -1
+
+            while true do
+                local v6 = count
+                if not (count + 1 <= 15) then
+                    break
+                end
+                count += 1
+                local n8 = v6 + 1
+                local v7, v8, v9, v10 = str2:byte(n7 + n8 * 4, n7 + n8 * 4 + 3)
+                tbl3[n8] = v7 * 16777216 + v8 * 65536 + v9 * 256 + v10
+            end
+
+            local count2 = 15
+
+            while true do
+                local v6 = count2
+                if not (count2 + 1 <= 63) then
+                    break
+                end
+                count2 += 1
+                local n8 = v6 + 1
+                local v7 = tbl3[n8 - 15]
+                local v8 = tbl3[n8 - 2]
+                tbl3[n8] = (tbl3[n8 - 16] + bit32.bxor(bit32.rrotate(v7, 7), bit32.rrotate(v7, 18), bit32.rshift(v7, 3)) + tbl3[n8 - 7] + bit32.bxor(bit32.rrotate(v8, 17), bit32.rrotate(v8, 19), bit32.rshift(v8, 10))) % 4294967296
+            end
+
+            local value, v6, v7, v8, v9, v10, v11, v12 = unpack(tbl2)
+            local n8 = 0
+            local v13 = v10
+            local v14 = v9
+            local v15 = value
+            local v16 = n6
+            local v17 = n3
+            local n9 = 0
+
+            while true do
+                local v18 = v13
+                local v19 = v14
+                v2 = v16
+                v3 = v17
+                local n10 = (v12 + bit32.bxor(bit32.rrotate(v19, 6), bit32.rrotate(v19, 11), bit32.rrotate(v19, 25)) + bit32.bxor(bit32.band(v19, v18), bit32.band(bit32.bnot(v19), v11)) + tbl[n8 + 1] + tbl3[n8]) % 4294967296
+                local n11 = bit32.bxor(bit32.rrotate(v15, 2), bit32.rrotate(v15, 13), bit32.rrotate(v15, 22)) + bit32.bxor(bit32.band(v15, v6), bit32.band(v15, v7), bit32.band(v6, v7))
+                local n12 = v8 + n10
+                local v20 = v18
+                v4 = v19
+                v8 = v7
+                v7 = v6
+                v6 = v15
+                v12 = v11
+                v11 = v20
+                n4 = n12 % 4294967296
+                n5 = (n10 + n11 % 4294967296) % 4294967296
+                local v21 = n9
+                local v22 = v21
+                if not (v21 + 1 <= 63) then
+                    break
+                end
+                n8 = v22 + 1
+                v13 = v4
+                v14 = n4
+                v15 = n5
+                v16 = v2
+                v17 = v3
+                n9 = v21 + 1
+            end
+
+            local tbl4 = { n5, v6, v7, v8, n4, v4, v11, v12 }
+            local v18 = v2
+            local v19 = v3
+            local count3 = 0
+
+            while true do
+                local v20 = count3
+                if not (count3 + 1 <= 8) then
+                    break
+                end
+                count3 += 1
+                local n10 = v20 + 1
+                tbl2[n10] = (tbl2[n10] + tbl4[n10]) % 4294967296
+            end
+
+            n2 = v18
+            n3 = v19
+        end
+
+        local tbl3 = {}
+        local count = 0
+
+        while true do
+            local v5 = count
+            if not (count + 1 <= 8) then
+                break
+            end
+            local n6 = v5 + 1
+            tbl3[n6] = fn3(tbl2[n6])
+            count += 1
+        end
+
+        return table.concat(tbl3)
+    end
+
+    local str2 = "08245e961cae02364ea99f9f6e9700c84d0020db5577ab3441c18ed9be128503" .. string.rep("\0", 0)
+    local tbl2 = {}
+    local tbl3 = {}
+    local count = 0
+
+    while true do
+        local v2 = count
+        if not (count + 1 <= 64) then
+            break
+        end
+        local n = v2 + 1
+        tbl2[n] = string.char(bit32.bxor(str2:byte(n), 54))
+        tbl3[n] = string.char(bit32.bxor(str2:byte(n), 92))
+        count += 1
+    end
+
+    local str3 = table.concat(tbl2)
+    local str4 = table.concat(tbl3)
+
+    local function fn5(arg)
+        return fn4(str4 .. fn4(str3 .. arg))
+    end
+
+    local function fn6(arg)
+        local str5 = tostring(arg or "")
+        return tostring(#str5) .. ":" .. str5
+    end
+
+    local tbl4 = {}
+    local tbl5 = {}
+    local tbl6 = {}
+
+    local function fn7(arg, arg2)
+        local flag3
+        local flag4 = true
+        local flag5, exitTo2, flag6
+
+        while true do
+            local exitTo
+
+            if flag4 then
+                local str5 = "SecretHint"
+                local flag7 = arg.type == str5
+
+                if flag7 then
+                    local v2 = str5
+                    flag3 = flag7
+                    exitTo = 1
+                else
+                    flag5 = true
+                    exitTo = 2
+                end
+            else
+                if request_2 then
+                    exitTo2 = 1
+                    break
+                end
+
+                if flag3 then
+                    if false then
+                        exitTo = 3
+                    else
+                        warn("[Secret Hint] HTTP request unavailable")
+                        flag5 = false
+                        exitTo = 2
+                    end
+                else
+                    flag5 = false
+                    exitTo = 2
+                end
+            end
+
+            if exitTo == 2 then
+                while true do
+                    if flag5 then
+                        flag3 = tostring(arg.name):sub(1, 13) == "Secret Hint: "
+                        exitTo = 1
+                        break
+                    end
+
+                    if arg2 then
+                        if true then
+                            exitTo = 3
+                            break
+                        end
+                        warn("[Secret Hint] HTTP request unavailable")
+                        flag5 = false
+                        continue
+                    end
+
+                    exitTo = 4
+                    break
+                end
+            end
+
+            if exitTo == 3 then
+                arg2(false)
+                exitTo = 4
+            end
+
+            if exitTo == 4 then
+                flag6 = false
+                exitTo2 = 2
+                break
+            end
+
+            flag4 = false
+        end
+
+        if exitTo2 == 1 then
+            flag6 = true
+        end
+
+        if flag6 then
+            local function fn8()
+                local flag7
+                local v2
+                local v3
+                local flag8 = false
+                local exitTo
+                local v4, ok
+
+                while true do
+                    if flag8 then
+                        exitTo = 1
+                    else
+                        v4 = v3
+                        flag7 = false
+
+                        local function fn9()
+                            arg.player_count = #Players:GetPlayers()
+                            local str5 = tostring(os.time())
+                            local v5 = fn6(str5)
+                            local v6 = str5
+                            local v7 = fn6(arg.jobId)
+                            local v8 = fn6(arg.placeId)
+                            local v9 = fn6(arg.type)
+                            local v10 = fn6(arg.name)
+                            local v11 = fn6
+                            local deleted = arg.deleted
+                            local v12, v13, v14, v15, v16, n
+
+                            if deleted then
+                                v12 = v11
+                                v13 = v10
+                                v14 = v9
+                                v15 = v8
+                                v16 = v7
+                                n = 1
+                            else
+                                n = deleted
+                                v12 = v11
+                                v13 = v10
+                                v14 = v9
+                                v15 = v8
+                                v16 = v7
+                            end
+
+                            local v17 = request_2({
+                                Url = url,
+                                Method = "POST",
+                                Headers = {
+                                    ["Content-Type"] = "application/json",
+                                    ["User-Agent"] = "Roblox/MicrosoftApp",
+                                    ["X-Auth-Time"] = v6,
+                                    ["X-Auth-Token"] = fn2(fn5(v5 .. v16 .. v15 .. v14 .. v13 .. v12(n or 0))):gsub("=", ""),
+                                },
+                                Body = HttpService:JSONEncode(arg),
+                            })
+
+                            local flag9 = type(v17) == "table"
+                            local v18, flag10, status, exitTo, flag11, flag12
+
+                            if flag9 then
+                                v18 = v17
+                                local v19 = tonumber
+                                local statusCode = v18.StatusCode
+
+                                if statusCode then
+                                    flag10 = v19
+                                    status = statusCode
+                                    exitTo = 1
+                                else
+                                    flag10 = v19
+
+                                    if true then
+                                        status = v18.Status
+                                        exitTo = 1
+                                    else
+                                        exitTo = 2
+                                    end
+                                end
+                            else
+                                v18 = flag9
+                                flag11 = v18 ~= nil
+                                local exitTo2
+
+                                if flag11 then
+                                    flag12 = true
+                                    exitTo2 = 1
+                                else
+                                    flag10 = flag11
+
+                                    if flag10 then
+                                        flag12 = false
+                                        exitTo2 = 1
+                                    else
+                                        exitTo2 = 2
+                                    end
+                                end
+
+                                if exitTo2 == 1 then
+                                    while true do
+                                        if flag12 then
+                                            flag10 = v18 >= 200
+                                            if flag10 then
+                                                flag12 = false
+                                                continue
+                                            end
+                                            break
+                                        end
+
+                                        flag10 = v18 < 300
+                                        break
+                                    end
+                                end
+
+                                flag7 = flag10
+
+                                if flag3 then
+                                    if false then
+                                        status = v18.Status
+                                        exitTo = 1
+                                    else
+                                        exitTo = 2
+                                    end
+                                else
+                                    exitTo = 3
+                                end
+                            end
+
+                            if exitTo == 1 then
+                                while true do
+                                    v18 = flag10(status)
+                                    flag11 = v18 ~= nil
+                                    local exitTo3
+
+                                    if flag11 then
+                                        flag12 = true
+                                        exitTo3 = 1
+                                    else
+                                        flag10 = flag11
+
+                                        if flag10 then
+                                            flag12 = false
+                                            exitTo3 = 1
+                                        else
+                                            exitTo3 = 2
+                                        end
+                                    end
+
+                                    if exitTo3 == 1 then
+                                        while true do
+                                            if flag12 then
+                                                flag10 = v18 >= 200
+                                                if flag10 then
+                                                    flag12 = false
+                                                    continue
+                                                end
+                                                break
+                                            end
+
+                                            flag10 = v18 < 300
+                                            break
+                                        end
+                                    end
+
+                                    flag7 = flag10
+
+                                    if flag3 then
+                                        if false then
+                                            status = v18.Status
+                                            continue
+                                        end
+                                        exitTo = 2
+                                        break
+                                    end
+
+                                    exitTo = 3
+                                    break
+                                end
+                            end
+
+                            if exitTo == 2 and not flag7 then
+                                warn("[Secret Hint] HTTP status=" .. tostring(v18))
+                            end
+                        end
+
+                        ok = pcall(fn9)
+
+                        if not ok then
+                            local v5 = v4
+                            v2 = ok
+                            v3 = v5
+                            flag8 = true
+                            continue
+                        end
+                    end
+
+                    break
+                end
+
+                if exitTo == 1 then
+                    if flag3 then
+                        warn("[Secret Hint] HTTP request failed")
+                    end
+                else
+                    local v5 = v4
+                    v2 = ok
+                    v3 = v5
+                end
+
+                local flag9 = true
+                local exitTo2
+
+                while flag9 do
+                    if arg2 then
+                        flag9 = false
+                    else
+                        exitTo2 = 1
+                        break
+                    end
+                end
+
+                if exitTo2 == 1 then
+                    while false do
+                        v3(v2)
+                    end
+                else
+                    v3 = arg2
+
+                    if v2 then
+                        local v5 = v3
+                        v2 = flag7
+                        v3 = v5
+                    end
+
+                    if true then
+                        v3(v2)
+
+                        while false do
+                            v3(v2)
+                        end
+                    end
+                end
+            end
+
+            task.spawn(fn8)
+            return
+        end
+    end
+
+    local fn8
+
+    local function fn9(arg, name, arg2, hint)
+        local str5 = name .. (arg2 or "")
+        tbl6[str5] = { arg, name, arg2, hint }
+        local v2
+
+        if tbl4[str5] then
+            if not hint then
+                return
+            end
+            local v3 = str5
+            if tbl5[v3] then
+                return
+            end
+            v2 = tbl5
+            local v4 = v3
+        else
+            if tbl5[str5] then
+                return
+            end
+            v2 = tbl5
+        end
+
+        v2[str5] = true
+        local v3 = fn7
+        local tbl7 = { type = arg, name = name, jobId = realKidWebhookJob }
+        local placeId = game.PlaceId
+
+        if placeId then
+            tbl7.placeId = placeId
+        else
+            tbl7.placeId = 0
+        end
+
+        tbl7.hint = hint
+
+        local function fn10(arg3)
+            tbl5[str5] = nil
+
+            if arg3 then
+                tbl4[str5] = true
+            end
+
+            if tbl4[str5] and not tbl6[str5] then
+                fn8(name, arg2)
+            end
+        end
+
+        v3(tbl7, fn10)
+    end
+
+    fn8 = function(name, arg)
+        local str5 = name .. (arg or "")
+        tbl6[str5] = nil
+
+        if tbl4[str5] then
+            if tbl5[str5] then
+                return
+            end
+            tbl5[str5] = true
+            local v2 = fn7
+            local tbl7 = { deleted = true, name = name, jobId = realKidWebhookJob }
+            local placeId = game.PlaceId
+
+            if placeId then
+                tbl7.placeId = placeId
+            else
+                tbl7.placeId = 0
+            end
+
+            local function fn10(arg2)
+                tbl5[str5] = nil
+
+                if arg2 then
+                    tbl4[str5] = nil
+                end
+
+                if not tbl4[str5] and tbl6[str5] then
+                    fn9(unpack(tbl6[str5], 1, 4))
+                end
+            end
+
+            v2(tbl7, fn10)
+            return
+        end
+    end
+
+    if flag then
+        task.spawn(function()
+            local tbl7
+
+            while true do
+                local function invokeServer()
+                    return require(ReplicatedStorage.Modules.Net):RemoteFunction("RequestNextRaidHint"):InvokeServer()
+                end
+
+                local ok, result = pcall(invokeServer)
+                local v2
+
+                if ok then
+                    v2 = result
+                else
+                    warn("[Secret Hint] Raid hint RPC failed")
+                    v2 = nil
+                end
+
+                local flag3 = v2 == nil
+
+                if not flag3 then
+                    flag3 = type(v2) == "table" and type(v2.Island) == "string" and v2.Island:find("%S") and type(v2.Boss) == "string" and v2.Boss:find("%S") and type(v2.State) == "string" and v2.State:find("%S") and (v2.State == "Triggered" or tonumber(v2.Seconds) ~= nil)
+                end
+
+                if flag3 then
+                    local serverTimeNow = Workspace:GetServerTimeNow()
+                    local flag4 = v2
+
+                    if flag4 then
+                        flag4 = not tbl7
+
+                        if tbl7 then
+                            flag4 = serverTimeNow < tbl7.SpawnAt
+                        end
+
+                        flag4 = flag4 or serverTimeNow >= tbl7.SpawnAt + 300
+                    end
+
+                    if flag4 then
+                        tbl7 = {
+                            Island = v2.Island,
+                            Boss = v2.Boss,
+                            SpawnAt = (v2.State == "Triggered" or tonumber(v2.Seconds) <= 0) and math.floor(serverTimeNow / 3600) * 3600 or math.floor((serverTimeNow + tonumber(v2.Seconds)) / 3600 + 0.5) * 3600,
+                        }
+                    end
+
+                    local v3
+
+                    if tbl7 and serverTimeNow < tbl7.SpawnAt + 300 then
+                        local n = tbl7.SpawnAt - serverTimeNow
+                        local tbl8 = { Island = tbl7.Island, Boss = tbl7.Boss }
+                        tbl8.State = n <= 0 and "Triggered" or "Dormant"
+                        tbl8.Seconds = math.max(0, n)
+                        v3 = tbl8
+                    else
+                        v3 = v2
+
+                        if v3 then
+                            if v2.State == "Triggered" then
+                                v3 = nil
+                            else
+                                local num = tonumber(v2.Seconds)
+
+                                if num then
+                                    if num <= 0 then
+                                        v3 = nil
+                                    else
+                                        v3 = v2
+                                    end
+                                else
+                                    v3 = v2
+                                end
+                            end
+                        end
+                    end
+
+                    if tbl7 and serverTimeNow >= tbl7.SpawnAt + 300 then
+                        local v4 = v3
+                        tbl7 = nil
+                        v3 = v4
+                    end
+
+                    local num = v3 and tonumber(v3.Seconds)
+                    local v4 = v3
+                    local flag5, v5, v6
+
+                    if v4 then
+                        flag5 = v3.State == "Triggered"
+
+                        if flag5 then
+                            local v7 = v3
+                            v5 = num
+                            v6 = v7
+                        else
+                            local v7 = v3
+                            local v8 = num
+                            local v9 = v7
+                            local v10 = v8
+                            local v11, v12
+
+                            if v10 then
+                                local v13 = v9
+                                v11 = v8
+                                flag5 = v11 >= 0
+                                v12 = v13
+                            else
+                                local v13 = v10
+                                flag5 = v8
+                                local v14 = v9
+                                v11 = v13
+                                v12 = v14
+                            end
+
+                            if flag5 then
+                                flag5 = v11 <= 180
+                                local v13 = v12
+                                v5 = v11
+                                v6 = v13
+                            else
+                                local v13 = v12
+                                v5 = v11
+                                v6 = v13
+                            end
+                        end
+                    else
+                        local v7 = v4
+                        flag5 = v3
+                        local v8 = num
+                        v6 = v7
+                        v5 = v8
+                    end
+
+                    flag5 = flag5 and "Secret Hint: " .. v6.Island
+                    local v7, v8, v9
+
+                    if flag5 then
+                        v7, v8, v9 = v6, tbl7, v5
+                    else
+                        local v10 = v6
+                        v9 = v5
+                        v8 = tbl7
+                        v7 = v10
+                        flag5 = nil
+                    end
+
+                    local v10, v11, v12 = pairs(tbl4)
+
+                    local v13 = (function(f, s, var)
+                        local co = coroutine.wrap(function()
+                            coroutine.yield()
+
+                            for a, b, c, d, e, g, h, i, j, k in f, s, var do
+                                coroutine.yield(true, { a, b, c, d, e, g, h, i, j, k })
+                            end
+                        end)
+
+                        co()
+                        return co
+                    end)(v10, v11, v12)
+
+                    while true do
+                        local v14 = table.pack(v13())
+                        if not v14[1] then
+                            break
+                        end
+                        local v15 = (v14[2])[1]
+
+                        if v15:sub(1, 13) == "Secret Hint: " then
+                            if v15 == flag5 then
+                                continue
+                            end
+                            fn8(v15)
+                        end
+                    end
+
+                    if flag5 then
+                        fn9("SecretHint", flag5, nil, { State = v7.State, Boss = v7.Boss, Island = v7.Island, Seconds = v9 })
+                    end
+
+                    tbl7 = v8
+                else
+                    warn("[Secret Hint] Invalid raid hint payload")
+                end
+
+                task.wait(tbl7 and math.clamp(tbl7.SpawnAt + 300 - Workspace:GetServerTimeNow(), 1, 15) or 15)
+            end
+        end)
+    end
+
+    task.spawn(function()
+        while true do
+            if fn() then
+                if task.wait(5) then
+                    local function fn10()
+                        local locations = Workspace:FindFirstChild("_WorldOrigin") and Workspace._WorldOrigin:FindFirstChild("Locations")
+                        local n
+
+                        if locations then
+                            local v2, v3, v4 = ipairs(locations:GetChildren())
+                            n = nil
+                            local n2 = 2
+
+                            local v5 = (function(f, s, var)
+                                local co = coroutine.wrap(function()
+                                    coroutine.yield()
+
+                                    for a, b, c, d, e, g, h, i, j, k in f, s, var do
+                                        coroutine.yield(true, { a, b, c, d, e, g, h, i, j, k })
+                                    end
+                                end)
+
+                                co()
+                                return co
+                            end)(v2, v3, v4)
+
+                            local v6
+                            local v7
+                            local n3 = 1
+
+                            while true do
+                                local v8 = table.pack(v5())
+
+                                if v8[1] then
+                                    local v9 = v5
+                                    local v10 = v6
+                                    local v11 = v7
+                                    local attribute = (v8[2])[2]:GetAttribute("TimeIn")
+                                    if type(attribute) == "number" then
+                                        n = attribute
+                                        break
+                                    end
+                                    local v12 = v9
+                                    local v13 = v10
+                                    local v14 = v11
+                                    n = attribute
+                                    v5 = v12
+                                    v6 = v13
+                                    v7 = v14
+                                    n2 = 2
+                                    n3 = 1
+                                else
+                                    local v9 = v5
+                                    break
+                                end
+                            end
+
+                            if n then
+                                local v8 = n
+                                n = os.time() - v8
+                            end
+                        else
+                            n = nil
+                        end
+
+                        if n then
+                            if n >= 14280 then
+                                if n % 14400 >= 14280 then
+                                    fn9("Server", "Server 4 Hours")
+                                else
+                                    if n % 14400 < 600 then
+                                        fn9("Server", "Server 4 Hours")
+                                        return
+                                    end
+                                    fn8("Server 4 Hours")
+                                end
+                            else
+                                fn8("Server 4 Hours")
+                            end
+                        else
+                            fn8("Server 4 Hours")
+                        end
+                    end
+
+                    pcall(fn10)
+                    continue
+                end
+
+                break
+            end
+
+            break
+        end
+    end)
+
+    local tbl7 = { "Sweet Chalice", "Fist of Darkness", "God's Chalice" }
+
+    local function fn10(arg)
+        local v2, v3, v4 = ipairs(Players:GetPlayers())
+
+        local v5 = (function(f, s, var)
+            local co = coroutine.wrap(function()
+                coroutine.yield()
+
+                for a, b, c, d, e, g, h, i, j, k in f, s, var do
+                    coroutine.yield(true, { a, b, c, d, e, g, h, i, j, k })
+                end
+            end)
+
+            co()
+            return co
+        end)(v2, v3, v4)
+
+        local v6
+        local v7
+
+        while true do
+            local v8 = table.pack(v5())
+            if not v8[1] then
+                break
+            end
+            local player = (v8[2])[2]
+            local backpack = player:FindFirstChild("Backpack")
+            local character = player.Character
+            local v9, v10, v11, v12, n, v13
+
+            if backpack then
+                local v14 = v5
+                local v15 = v6
+                local v16 = v7
+                v9 = character
+                local v17 = backpack
+                v10 = v14
+                v11 = v15
+                v12 = v16
+                n = 2
+                v13 = v17:FindFirstChild(arg)
+            else
+                local v14 = v5
+                local v15 = v6
+                local v16 = v7
+                v9 = character
+                v13 = backpack
+                v10 = v14
+                v11 = v15
+                v12 = v16
+                n = 2
+            end
+
+            if v13 then
+                return true
+            end
+            local v14 = v10
+            local v15 = v11
+            local v16 = v12
+            local n2 = 2
+
+            if v9 then
+                if v9:FindFirstChild(arg) then
+                    return true
+                end
+                v5 = v14
+                v6 = v15
+                v7 = v16
+                continue
+            end
+
+            v5 = v14
+            v6 = v15
+            v7 = v16
+        end
+
+        local v8 = v5
+        return false
+    end
+
+    local flag3 = false
+    local n = 0
+
+    if flag2 then
+        task.spawn(function()
+            local playerGui = localPlayer:WaitForChild("PlayerGui", 10)
+            playerGui = playerGui and playerGui:WaitForChild("Notifications", 10)
+
+            if playerGui then
+                if fn() then
+                    local function fn11(arg)
+                        if arg:IsA("TextLabel") and arg.Text then
+                            local v2 = string.lower(arg.Text)
+
+                            if string.find(v2, "pirates have been spotted") then
+                                flag3 = true
+                                n = os.time()
+                            else
+                                if string.find(v2, "pirates are raiding") then
+                                    flag3 = true
+                                    n = os.time()
+                                    return
+                                end
+
+                                if string.find(v2, "stopped raiding") then
+                                    flag3 = false
+                                elseif string.find(v2, "good job") then
+                                    flag3 = false
+                                end
+                            end
+                        end
+                    end
+
+                    local v2, v3, v4 = ipairs(playerGui:GetChildren())
+
+                    local v5 = (function(f, s, var)
+                        local co = coroutine.wrap(function()
+                            coroutine.yield()
+
+                            for a, b, c, d, e, g, h, i, j, k in f, s, var do
+                                coroutine.yield(true, { a, b, c, d, e, g, h, i, j, k })
+                            end
+                        end)
+
+                        co()
+                        return co
+                    end)(v2, v3, v4)
+
+                    while true do
+                        local v6 = table.pack(v5())
+                        if not v6[1] then
+                            break
+                        end
+                        fn11((v6[2])[2])
+                    end
+
+                    local connection
+
+                    connection = playerGui.ChildAdded:Connect(function(child)
+                        if fn() then
+                            fn11(child)
+                            return
+                        end
+                        connection:Disconnect()
+                    end)
+
+                    return
+                end
+
+                return
+            end
+        end)
+    end
+
+    task.spawn(function()
+        while fn() do
+            local function fn11()
+                local v2, v3, v4 = ipairs(tbl7)
+
+                local v5 = (function(f, s, var)
+                    local co = coroutine.wrap(function()
+                        coroutine.yield()
+
+                        for a, b, c, d, e, g, h, i, j, k in f, s, var do
+                            coroutine.yield(true, { a, b, c, d, e, g, h, i, j, k })
+                        end
+                    end)
+
+                    co()
+                    return co
+                end)(v2, v3, v4)
+
+                while true do
+                    local v6 = table.pack(v5())
+                    if not v6[1] then
+                        break
+                    end
+                    local v7 = (v6[2])[2]
+
+                    if fn10(v7) then
+                        fn9("Item", v7)
+                    else
+                        fn8(v7)
+                    end
+                end
+
+                local v6 = v5
+            end
+
+            pcall(fn11)
+            task.wait(5)
+        end
+    end)
+
+    task.spawn(function()
+        local tbl8 = {
+            "Awakened Ice Admiral",
+            "Tide Keeper",
+            "Tyrant of the Skies",
+            "rip_indra",
+            "Dough King",
+            "Diablo",
+            "Deandre",
+            "Urban",
+            "rip_indra True Form",
+            "Cake Prince",
+            "Darkbeard",
+            "Cursed Captain",
+            "Soul Reaper",
+            "Core",
+            "Cake Queen",
+        }
+
+        local vector = Vector3.new(-5543, 313, -2964)
+        local tbl9 = { "Mirage Island", "Prehistoric Island" }
+
+        while fn() do
+            pcall(function()
+                local worldOrigin = Workspace:FindFirstChild("_WorldOrigin")
+                worldOrigin = worldOrigin and worldOrigin:FindFirstChild("Locations")
+                local map = Workspace:FindFirstChild("Map")
+                local v2, v3, v4 = ipairs(tbl9)
+                local v5 = worldOrigin
+                local v6 = map
+                local v7 = v5
+
+                local v8 = (function(f, s, var)
+                    local co = coroutine.wrap(function()
+                        coroutine.yield()
+
+                        for a, b, c, d, e, g, h, i, j, k in f, s, var do
+                            coroutine.yield(true, { a, b, c, d, e, g, h, i, j, k })
+                        end
+                    end)
+
+                    co()
+                    return co
+                end)(v2, v3, v4)
+
+                while true do
+                    local v9 = table.pack(v8())
+                    if not v9[1] then
+                        break
+                    end
+                    local v10 = (v9[2])[2]
+                    local v11 = v6
+                    local v12 = v7
+                    local v13 = v11
+
+                    if v12 then
+                        if v12:FindFirstChild(v10) then
+                            local v14 = v12
+                            v6 = v13
+                            v7 = v14
+                            fn9("Island", v10)
+                        else
+                            local v14 = v12
+                            v6 = v13
+                            v7 = v14
+                            fn8(v10)
+                        end
+                    else
+                        fn8(v10)
+                        local v14 = v12
+                        v6 = v13
+                        v7 = v14
+                    end
+                end
+
+                if v6 then
+                    if v6:FindFirstChild("KitsuneIsland") then
+                        fn9("Island", "Kitsune Island")
+                    else
+                        fn8("Kitsune Island")
+                    end
+                else
+                    fn8("Kitsune Island")
+                end
+
+                local tbl10 = {}
+                local flag4 = false
+                local flag5 = false
+                local enemies = Workspace:FindFirstChild("Enemies")
+                local v9
+
+                if enemies then
+                    local v10, v11, v12 = ipairs(enemies:GetChildren())
+                    local flag6 = false
+                    local flag7 = false
+
+                    local v13 = (function(f, s, var)
+                        local co = coroutine.wrap(function()
+                            coroutine.yield()
+
+                            for a, b, c, d, e, g, h, i, j, k in f, s, var do
+                                coroutine.yield(true, { a, b, c, d, e, g, h, i, j, k })
+                            end
+                        end)
+
+                        co()
+                        return co
+                    end)(v10, v11, v12)
+
+                    while true do
+                        local v14 = table.pack(v13())
+                        if not v14[1] then
+                            break
+                        end
+                        local humanoid2 = (v14[2])[2]
+                        local v15 = flag
+                        local flag8, v16
+
+                        if v15 then
+                            local v17 = v13
+                            flag8 = not flag7
+                            v16 = v17
+                        else
+                            local v17 = v13
+                            flag8 = v15
+                            v16 = v17
+                        end
+
+                        flag8 = flag8 and humanoid2:IsA("Model")
+
+                        if flag8 then
+                            local v17 = v16
+                            local flag9 = humanoid2.Name == "PirateBrigade"
+
+                            if flag9 then
+                                local v18 = v17
+                                flag8 = flag9
+                                v16 = v18
+                            else
+                                local v18 = v17
+                                flag8 = humanoid2.Name == "PirateGrandBrigade"
+                                v16 = v18
+                            end
+                        end
+
+                        local v17, flag9
+
+                        if flag8 then
+                            v17 = v16
+
+                            if humanoid2:FindFirstChild("Health") then
+                                if humanoid2.Health.Value > 0 then
+                                    if humanoid2:FindFirstChild("Engine") then
+                                        flag9 = true
+                                    else
+                                        flag9 = flag7
+                                    end
+                                else
+                                    flag9 = flag7
+                                end
+                            else
+                                flag9 = flag7
+                            end
+                        else
+                            v17 = v16
+                            flag9 = flag7
+                        end
+
+                        local humanoid = humanoid2:FindFirstChild("Humanoid")
+                        local v18, flag10
+
+                        if humanoid then
+                            v18 = v17
+                            flag10 = humanoid.Health > 0
+                        else
+                            local v19 = v17
+                            flag10 = humanoid
+                            v18 = v19
+                        end
+
+                        flag10 = flag10 and humanoid2:FindFirstChild("HumanoidRootPart")
+                        local flag11
+
+                        if flag10 then
+                            tbl10[humanoid2.Name] = true
+
+                            if flag2 then
+                                local v19 = flag6
+
+                                if v19 then
+                                    flag11 = v19
+                                elseif humanoid2:IsA("Model") then
+                                    if humanoid2.Name == "Oni2" then
+                                        flag11 = flag6
+                                    elseif humanoid2.Name == "rip_indra True Form" then
+                                        flag11 = flag6
+                                    elseif humanoid2.Name:find("Boss") then
+                                        flag11 = flag6
+                                    elseif humanoid2.Name:find("Friend") then
+                                        flag11 = flag6
+                                    elseif humanoid2.Name:find("Wraith") then
+                                        flag11 = flag6
+                                    else
+                                        flag11 = (flag10.Position - vector).Magnitude < 1000 or flag6
+                                    end
+                                else
+                                    flag11 = flag6
+                                end
+                            else
+                                flag11 = flag6
+                            end
+                        else
+                            flag11 = flag6
+                        end
+
+                        local v19 = flag11
+                        v13 = v18
+                        flag6 = v19
+                        flag7 = flag9
+                    end
+
+                    flag4 = flag7
+                    v9 = flag6
+                else
+                    v9 = flag5
+                end
+
+                local v10, v11, v12 = ipairs(ReplicatedStorage:GetChildren())
+
+                local v13 = (function(f, s, var)
+                    local co = coroutine.wrap(function()
+                        coroutine.yield()
+
+                        for a, b, c, d, e, g, h, i, j, k in f, s, var do
+                            coroutine.yield(true, { a, b, c, d, e, g, h, i, j, k })
+                        end
+                    end)
+
+                    co()
+                    return co
+                end)(v10, v11, v12)
+
+                while true do
+                    local v14 = table.pack(v13())
+                    if not v14[1] then
+                        break
+                    end
+                    local v15 = (v14[2])[2]
+
+                    if flag and not flag4 and v15:IsA("Model") then
+                        if v15.Name == "PirateBrigade" then
+                            flag4 = true
+                        elseif v15.Name == "PirateGrandBrigade" then
+                            flag4 = true
+                        end
+                    end
+
+                    local humanoid = v15:FindFirstChild("Humanoid")
+
+                    if humanoid then
+                        local v16 = v13
+
+                        if humanoid.Health > 0 then
+                            v13 = v16
+
+                            if v15:FindFirstChild("HumanoidRootPart") then
+                                tbl10[v15.Name] = true
+                            end
+                        else
+                            v13 = v16
+                        end
+                    end
+                end
+
+                local v14, v15, v16 = ipairs(tbl8)
+
+                local v17 = (function(f, s, var)
+                    local co = coroutine.wrap(function()
+                        coroutine.yield()
+
+                        for a, b, c, d, e, g, h, i, j, k in f, s, var do
+                            coroutine.yield(true, { a, b, c, d, e, g, h, i, j, k })
+                        end
+                    end)
+
+                    co()
+                    return co
+                end)(v14, v15, v16)
+
+                while true do
+                    local v18 = table.pack(v17())
+                    if not v18[1] then
+                        break
+                    end
+                    local v19 = (v18[2])[2]
+                    local v20 = flag2
+                    local flag6, v21
+
+                    if v20 then
+                        local v22 = v17
+                        flag6 = v20
+                        v21 = v22
+                    else
+                        local flag7 = v19 ~= "rip_indra"
+
+                        if flag7 then
+                            local v22 = v17
+                            flag6 = v19 ~= "rip_indra True Form"
+                            v21 = v22
+                        else
+                            local v22 = v17
+                            flag6 = flag7
+                            v21 = v22
+                        end
+                    end
+
+                    if flag6 then
+                        v17 = v21
+
+                        if tbl10[v19] then
+                            fn9("Boss", v19)
+                        else
+                            fn8(v19)
+                        end
+                    else
+                        v17 = v21
+                    end
+                end
+
+                if flag then
+                    if flag4 then
+                        fn9("Event", "Battle Plans")
+                    else
+                        fn8("Battle Plans")
+                    end
+                end
+
+                if flag2 then
+                    if v9 then
+                        flag3 = true
+                        n = os.time()
+                    elseif flag3 and os.time() - n > 500 then
+                        flag3 = false
+                    end
+
+                    if flag3 then
+                        fn9("Event", "Pirate Raid")
+                    else
+                        fn8("Pirate Raid")
+                    end
+
+                    local clockTime = Lighting.ClockTime
+                    local sky = Lighting:FindFirstChildOfClass("Sky")
+                    local moonTextureId
+
+                    if sky then
+                        moonTextureId = sky.MoonTextureId or ""
+                    else
+                        moonTextureId = ""
+                    end
+
+                    local n2
+
+                    if moonTextureId == "http://www.roblox.com/asset/?id=9709149052" then
+                        if clockTime <= 12 then
+                            n2 = 18 - clockTime
+
+                            if n2 then
+                                n2 = n2 <= 6
+                            else
+                                n2 = 30 - clockTime
+
+                                if n2 then
+                                    n2 = n2 <= 6
+                                else
+                                    n2 = moonTextureId == "http://www.roblox.com/asset/?id=9709149431"
+
+                                    if n2 then
+                                        n2 = clockTime > 12 and clockTime <= 18 and 18 - clockTime
+                                        n2 = n2 and n2 <= 6
+                                    end
+                                end
+                            end
+                        else
+                            n2 = 30 - clockTime
+
+                            if n2 then
+                                n2 = n2 <= 6
+                            else
+                                n2 = moonTextureId == "http://www.roblox.com/asset/?id=9709149431"
+
+                                if n2 then
+                                    n2 = clockTime > 12 and clockTime <= 18 and 18 - clockTime
+                                    n2 = n2 and n2 <= 6
+                                end
+                            end
+                        end
+                    else
+                        n2 = moonTextureId == "http://www.roblox.com/asset/?id=9709149431"
+
+                        if n2 then
+                            n2 = clockTime > 12
+
+                            if n2 then
+                                n2 = clockTime <= 18
+
+                                if n2 then
+                                    n2 = 18 - clockTime
+                                    n2 = n2 and n2 <= 6
+                                end
+                            end
+                        end
+                    end
+
+                    local flag6 = moonTextureId == "http://www.roblox.com/asset/?id=9709149431"
+                    local v18, flag7
+
+                    if flag6 then
+                        local v19 = n2
+                        local flag8 = clockTime <= 5
+
+                        if flag8 then
+                            v18 = v19
+                            flag7 = flag8
+                        else
+                            local v20 = clockTime
+                            v18 = v19
+                            flag7 = v20 > 18
+                        end
+                    else
+                        v18 = n2
+                        flag7 = flag6
+                    end
+
+                    if v18 then
+                        fn9("Event", "Near Full Moon")
+                        fn8("Full Moon 5/5")
+                    elseif flag7 then
+                        fn9("Event", "Full Moon 5/5")
+                        fn8("Near Full Moon")
+                    else
+                        fn8("Near Full Moon")
+                        fn8("Full Moon 5/5")
+                    end
+                end
+            end)
+
+            task.wait(7)
+        end
+    end)
+
+    task.spawn(function()
+        if game.PlaceId ~= 4442272183 and game.PlaceId ~= 79091703265657 then
+            return
+        end
+        local tbl8 = { "Shizu", "Oroshi", "Saishi" }
+
+        while fn() do
+            local n2 = 25
+
+            local function fn11()
+                local remotes = ReplicatedStorage:FindFirstChild("Remotes")
+                remotes = remotes and remotes:FindFirstChild("CommF_")
+
+                if remotes then
+                    local response = remotes:InvokeServer("LegendarySwordDealer", "1")
+
+                    if table.find(tbl8, response) ~= nil then
+                        fn9("Sword", response)
+                        n2 = 45
+                    end
+
+                    local v2, v3, v4 = ipairs(tbl8)
+
+                    local v5 = (function(f, s, var)
+                        local co = coroutine.wrap(function()
+                            coroutine.yield()
+
+                            for a, b, c, d, e, g, h, i, j, k in f, s, var do
+                                coroutine.yield(true, { a, b, c, d, e, g, h, i, j, k })
+                            end
+                        end)
+
+                        co()
+                        return co
+                    end)(v2, v3, v4)
+
+                    while true do
+                        local v6 = table.pack(v5())
+                        if not v6[1] then
+                            break
+                        end
+                        local v7 = (v6[2])[2]
+
+                        if v7 ~= response then
+                            fn8(v7)
+                        end
+                    end
+
+                    local v6 = v5
+                end
+            end
+
+            pcall(fn11)
+            task.wait(n2)
+        end
+    end)
+
+    local tbl8 = {}
+    local tbl9 = {}
+
+    local function fn11(arg)
+        local isModel
+
+        if not arg:IsA("Tool") then
+            isModel = arg:IsA("Model")
+            if not isModel then
+                return isModel
+            end
+        end
+
+        if arg.Name:sub(-6) ~= " Fruit" then
+            isModel = arg.Name == "Fruit "
+            if not isModel then
+                return isModel
+            end
+        end
+
+        return (arg:FindFirstChild("Handle") or arg:FindFirstChildWhichIsA("BasePart")) ~= nil
+    end
+
+    local function fn12(arg)
+        if tbl9[arg] then
+            return
+        end
+
+        if fn11(arg) then
+            local name = arg.Name
+            tbl9[arg] = name
+            local v2 = tbl8
+            local v3 = name
+            local v4 = tbl8[v3]
+            local v5, v6, n2
+
+            if v4 then
+                local v7 = v3
+                v5 = v2
+                v6 = name
+                n2 = v4 + 1
+            else
+                v5 = v2
+                v6 = name
+                n2 = 1
+            end
+
+            v5[v6] = n2
+
+            if tbl8[name] == 1 then
+                fn9("Fruit", name)
+            end
+
+            return
+        end
+    end
+
+    local function fn13(child)
+        local v2 = child
+        local v3 = tbl9[v2]
+
+        if v3 then
+            local v4 = v2
+            tbl9[child] = nil
+            local v5 = v3
+            local v6 = tbl8[v5]
+
+            if v6 then
+                local v7 = v5
+                local n2 = v6 - 1
+                local v8 = tbl8
+                local v9, v10, v11
+
+                if n2 > 0 then
+                    local v12 = n2
+                    v9 = v8
+                    v10 = v12
+                    v11 = v10 or nil
+                else
+                    local v12 = n2
+                    v9 = v8
+                    v10 = v12
+                    v11 = nil
+                end
+
+                v9[v3] = v11
+
+                if v10 <= 0 then
+                    fn8(v3)
+                end
+            else
+                tbl8[v3] = nil
+                fn8(v3)
+                return
+            end
+
+            return
+        end
+    end
+
+    local connection
+    local connection2
+
+    connection = Workspace.ChildAdded:Connect(function(child)
+        if fn() then
+            if not child:IsA("Tool") and not child:IsA("Model") then
+                return
+            end
+
+            if not fn11(child) then
+                task.wait(0.2)
+            end
+
+            if child.Parent == Workspace then
+                if fn() then
+                    fn12(child)
+                    return
+                end
+                return
+            end
+
+            return
+        end
+
+        connection:Disconnect()
+    end)
+
+    connection2 = Workspace.ChildRemoved:Connect(function(child)
+        if fn() then
+            fn13(child)
+            return
+        end
+        connection2:Disconnect()
+    end)
+
+    local v2, v3, v4 = ipairs(Workspace:GetChildren())
+
+    local v5 = (function(f, s, var)
+        local co = coroutine.wrap(function()
+            coroutine.yield()
+
+            for a, b, c, d, e, g, h, i, j, k in f, s, var do
+                coroutine.yield(true, { a, b, c, d, e, g, h, i, j, k })
+            end
+        end)
+
+        co()
+        return co
+    end)(v2, v3, v4)
+
+    while true do
+        local v6 = table.pack(v5())
+        if not v6[1] then
+            break
+        end
+        fn12((v6[2])[2])
+    end
+
+    local CollectionService = game:GetService("CollectionService")
+    local tbl10 = { ["Pink Pig Berry"] = true, ["Red Cherry Berry"] = true, ["White Cloud Berry"] = true }
+    local tbl11 = {}
+    local flag4 = false
+
+    local function fn14()
+        flag4 = false
+
+        if fn() then
+            local tbl12 = {}
+            local v6, v7, v8 = pairs(tbl11)
+
+            local v9 = (function(f, s, var)
+                local co = coroutine.wrap(function()
+                    coroutine.yield()
+
+                    for a, b, c, d, e, g, h, i, j, k in f, s, var do
+                        coroutine.yield(true, { a, b, c, d, e, g, h, i, j, k })
+                    end
+                end)
+
+                co()
+                return co
+            end)(v6, v7, v8)
+
+            while true do
+                local v10 = table.pack(v9())
+                if not v10[1] then
+                    break
+                end
+                local v11 = (v10[2])[1]
+                local connection3 = (v10[2])[2]
+
+                if v11.Parent then
+                    local v12, v13, v14 = pairs(v11:GetAttributes())
+
+                    local v15 = (function(f, s, var)
+                        local co = coroutine.wrap(function()
+                            coroutine.yield()
+
+                            for a, b, c, d, e, g, h, i, j, k in f, s, var do
+                                coroutine.yield(true, { a, b, c, d, e, g, h, i, j, k })
+                            end
+                        end)
+
+                        co()
+                        return co
+                    end)(v12, v13, v14)
+
+                    while true do
+                        local v16 = table.pack(v15())
+                        if not v16[1] then
+                            break
+                        end
+                        local v17 = (v16[2])[2]
+
+                        if tbl10[v17] then
+                            tbl12[v17] = true
+                        end
+                    end
+
+                    local v16 = v15
+                else
+                    connection3:Disconnect()
+                    tbl11[v11] = nil
+                end
+            end
+
+            local v10 = v9
+            local v11, v12, v13 = pairs(tbl10)
+
+            local v14 = (function(f, s, var)
+                local co = coroutine.wrap(function()
+                    coroutine.yield()
+
+                    for a, b, c, d, e, g, h, i, j, k in f, s, var do
+                        coroutine.yield(true, { a, b, c, d, e, g, h, i, j, k })
+                    end
+                end)
+
+                co()
+                return co
+            end)(v11, v12, v13)
+
+            while true do
+                local v15 = table.pack(v14())
+                if not v15[1] then
+                    break
+                end
+                local v16 = (v15[2])[1]
+
+                if tbl12[v16] then
+                    fn9("Berries", v16)
+                else
+                    fn8(v16)
+                end
+            end
+
+            local v15 = v14
+            return
+        end
+    end
+
+    local function fn15()
+        if flag4 then
+            return
+        end
+
+        if fn() then
+            flag4 = true
+            task.defer(fn14)
+            return
+        end
+    end
+
+    local function fn16(arg)
+        if tbl11[arg] then
+            return
+        end
+
+        local function fn17()
+            if fn() then
+                fn15()
+                return
+            end
+
+            if tbl11[arg] then
+                tbl11[arg]:Disconnect()
+                tbl11[arg] = nil
+            end
+        end
+
+        tbl11[arg] = arg.AttributeChanged:Connect(fn17)
+        fn15()
+    end
+
+    local function fn17(key)
+        local connection3 = tbl11[key]
+
+        if connection3 then
+            connection3:Disconnect()
+            tbl11[key] = nil
+        end
+
+        fn15()
+    end
+
+    local connection3
+    local connection4
+
+    connection3 = CollectionService:GetInstanceAddedSignal("BerryBush"):Connect(function(arg)
+        if fn() then
+            fn16(arg)
+            return
+        end
+        connection3:Disconnect()
+    end)
+
+    connection4 = CollectionService:GetInstanceRemovedSignal("BerryBush"):Connect(function(arg)
+        if fn() then
+            fn17(arg)
+            return
+        end
+        connection4:Disconnect()
+    end)
+
+    local v6, v7, v8 = ipairs(CollectionService:GetTagged("BerryBush"))
+
+    local v9 = (function(f, s, var)
+        local co = coroutine.wrap(function()
+            coroutine.yield()
+
+            for a, b, c, d, e, g, h, i, j, k in f, s, var do
+                coroutine.yield(true, { a, b, c, d, e, g, h, i, j, k })
+            end
+        end)
+
+        co()
+        return co
+    end)(v6, v7, v8)
+
+    while true do
+        local v10 = table.pack(v9())
+        if not v10[1] then
+            break
+        end
+        fn16((v10[2])[2])
+    end
+
+    fn15()
+
+    task.spawn(function()
+        local tbl12 = { "Snow White", "Pure Red", "Winter Sky" }
+
+        while fn() do
+            local n2 = 25
+
+            local function fn18()
+                local commF = ReplicatedStorage:FindFirstChild("Remotes") and ReplicatedStorage.Remotes:FindFirstChild("CommF_")
+
+                if commF then
+                    local response = commF:InvokeServer("ColorsDealer", "1")
+
+                    if table.find(tbl12, response) then
+                        fn9("Color", response)
+                        n2 = 45
+                    end
+
+                    local v10, v11, v12 = ipairs(tbl12)
+
+                    local v13 = (function(f, s, var)
+                        local co = coroutine.wrap(function()
+                            coroutine.yield()
+
+                            for a, b, c, d, e, g, h, i, j, k in f, s, var do
+                                coroutine.yield(true, { a, b, c, d, e, g, h, i, j, k })
+                            end
+                        end)
+
+                        co()
+                        return co
+                    end)(v10, v11, v12)
+
+                    while true do
+                        local v14 = table.pack(v13())
+                        if not v14[1] then
+                            break
+                        end
+                        local v15 = (v14[2])[2]
+
+                        if v15 ~= response then
+                            fn8(v15)
+                        end
+                    end
+
+                    local v14 = v13
+                end
+            end
+
+            pcall(fn18)
+            task.wait(n2)
+        end
+    end)
 end
-
-local CFG_DIR = "RKCompleted"
-local CFG_FILE = CFG_DIR .. "/config.json"
-
-local S = {
-	FarmLevel = false, AutoQuest = false, AutoAttack = false, AutoClick = false,
-	AutoBoss = false, BossName = "Bandit", AutoMaterial = false, MaterialName = "Leather",
-	AutoElite = false, AutoBerry = false, AutoBone = false, BringMob = false,
-	AutoMastery = false, SkillZ = true, SkillX = true, SkillC = true, SkillV = true,
-	AutoStoreFruit = false, AutoRandomFruit = false, AutoBuyFruit = false, FruitName = "Flame-Flame",
-	AutoChest = false, AutoEcto = false,
-	AutoFish = false, AutoSellFish = false, AutoBuyBait = false, BaitName = "Basic Bait",
-	AutoRaid = false, AutoHop = false, HopDelay = 0.5,
-	AutoHaki = true, AutoObs = false, AutoRaceV3 = false, AutoRaceV4 = false,
-	NoClip = false, NoSeat = false, AntiAfk = true,
-	ESP = false, ESPDist = 500,
-	Radius = 400, AttackDelay = 0.12, TweenSpeed = 180,
-	AutoDojo = false, AutoDragoV3 = false, AutoDragonHunter = false,
-	AutoTushita = false, AutoSlapDodge = false, AutoSecretQuest = false,
-	AutoCraftEnchant = false, AutoPirateRaid = false,
-	SelectedTab = "FARM",
-}
-
-local function SaveCfg()
-	pcall(function()
-		if type(writefile) ~= "function" then return end
-		if type(isfolder) == "function" and not isfolder(CFG_DIR) then makefolder(CFG_DIR) end
-		writefile(CFG_FILE, HttpService:JSONEncode(S))
-	end)
-end
-local function LoadCfg()
-	pcall(function()
-		if type(readfile) ~= "function" or type(isfile) ~= "function" then return end
-		if not isfile(CFG_FILE) then return end
-		local raw = readfile(CFG_FILE)
-		if not raw or raw == "" then return end
-		local d = HttpService:JSONDecode(raw)
-		if type(d) == "table" then
-			for k, v in pairs(d) do if S[k] ~= nil then S[k] = v end end
-		end
-	end)
-end
-LoadCfg()
-
-local C = {
-	Bg = Color3.fromRGB(14, 16, 22), Bg2 = Color3.fromRGB(22, 25, 34), Bg3 = Color3.fromRGB(31, 35, 47),
-	Border = Color3.fromRGB(56, 65, 86), Text = Color3.fromRGB(240, 244, 255), Sub = Color3.fromRGB(142, 152, 174),
-	Accent = Color3.fromRGB(82, 182, 255), Good = Color3.fromRGB(60, 220, 150), Bad = Color3.fromRGB(240, 90, 90),
-}
-
-local function New(class, props, parent)
-	local o = Instance.new(class)
-	for k, v in pairs(props or {}) do o[k] = v end
-	if parent then o.Parent = parent end
-	return o
-end
-local function Corner(r, p) return New("UICorner", { CornerRadius = UDim.new(0, r) }, p) end
-local function Stroke(c, t, p) return New("UIStroke", { Color = c or C.Border, Transparency = t or 0.4, Thickness = 1 }, p) end
-local function Lbl(props, parent)
-	props.BackgroundTransparency = 1
-	props.TextColor3 = props.TextColor3 or C.Text
-	props.TextXAlignment = props.TextXAlignment or Enum.TextXAlignment.Left
-	props.Font = props.Font or Enum.Font.GothamMedium
-	return New("TextLabel", props, parent)
-end
-
-local gui = New("ScreenGui", { Name = "RKCompletedHub", ResetOnSpawn = false, ZIndexBehavior = Enum.ZIndexBehavior.Sibling, DisplayOrder = 999 })
-if syn and syn.protect_gui then pcall(syn.protect_gui, gui) end
-local okh, h = pcall(function() return gethui and gethui() end)
-gui.Parent = (okh and h) or LP:WaitForChild("PlayerGui")
-env._RK_COMPLETED = gui
-
-local W, H = 700, 520
-local holder = New("Frame", { Size = UDim2.fromOffset(W, H), Position = UDim2.fromOffset(60, 60), BackgroundTransparency = 1 }, gui)
-local fit = New("UIScale", { Parent = holder })
-local function Refit()
-	local cam = workspace.CurrentCamera
-	if not cam then return end
-	local vp = cam.ViewportSize
-	fit.Scale = math.min(1, (vp.X - 24) / W, (vp.Y - 24) / H)
-end
-Refit()
-if workspace.CurrentCamera then workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(Refit) end
-
-local main = New("Frame", { Size = UDim2.fromScale(1, 1), BackgroundColor3 = C.Bg, BorderSizePixel = 0 }, holder)
-Corner(14, main)
-Stroke(C.Border, 0.25, main)
-
-local topBar = New("Frame", { Size = UDim2.new(1, 0, 0, 42), BackgroundColor3 = C.Bg2, BorderSizePixel = 0 }, main)
-Corner(14, topBar)
-New("Frame", { Size = UDim2.new(1, 0, 0, 14), Position = UDim2.new(0, 0, 1, -14), BackgroundColor3 = C.Bg2, BorderSizePixel = 0 }, topBar)
-Lbl({ Size = UDim2.new(1, -140, 1, 0), Position = UDim2.fromOffset(16, 0), Text = "RK Completed Hub", TextSize = 16, Font = Enum.Font.GothamBold }, topBar)
-local statsLbl = Lbl({ Size = UDim2.new(0, 90, 1, 0), Position = UDim2.new(1, -106, 0, 0), Text = "Lv 0", TextSize = 12, TextColor3 = C.Sub, TextXAlignment = Enum.TextXAlignment.Right }, topBar)
-
-local closeBtn = New("TextButton", { Size = UDim2.fromOffset(28, 28), Position = UDim2.new(1, -34, 0, 7), BackgroundColor3 = Color3.fromRGB(190, 55, 55), Text = "X", TextColor3 = C.Text, Font = Enum.Font.GothamBold, TextSize = 13, AutoButtonColor = false }, topBar)
-Corner(8, closeBtn)
-closeBtn.MouseButton1Click:Connect(function()
-	pcall(function() gui:Destroy() end)
-	env._RK_COMPLETED = nil
-end)
-
-local dragging, dragStart, startPos
-topBar.InputBegan:Connect(function(i)
-	if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then
-		dragging = true
-		dragStart = i.Position
-		startPos = holder.Position
-		i.Changed:Connect(function()
-			if i.UserInputState == Enum.UserInputState.End then dragging = false end
-		end)
-	end
-end)
-UserInputService.InputChanged:Connect(function(i)
-	if dragging and (i.UserInputType == Enum.UserInputType.MouseMovement or i.UserInputType == Enum.UserInputType.Touch) then
-		local d = (i.Position - dragStart) / fit.Scale
-		holder.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + d.X, startPos.Y.Scale, startPos.Y.Offset + d.Y)
-	end
-end)
-
-local tabBar = New("Frame", { Size = UDim2.new(0, 140, 1, -42), Position = UDim2.fromOffset(0, 42), BackgroundColor3 = C.Bg2, BorderSizePixel = 0 }, main)
-New("UIListLayout", { FillDirection = Enum.FillDirection.Vertical, SortOrder = Enum.SortOrder.LayoutOrder, Padding = UDim.new(0, 4), HorizontalAlignment = Enum.HorizontalAlignment.Center }, tabBar)
-New("UIPadding", { PaddingTop = UDim.new(0, 8), PaddingLeft = UDim.new(0, 10), PaddingRight = UDim.new(0, 10) }, tabBar)
-
-local content = New("Frame", { Size = UDim2.new(1, -140, 1, -42), Position = UDim2.fromOffset(140, 42), BackgroundColor3 = C.Bg, BorderSizePixel = 0, ClipsDescendants = true }, main)
-New("UIPadding", { PaddingTop = UDim.new(0, 10), PaddingLeft = UDim.new(0, 12), PaddingRight = UDim.new(0, 12), PaddingBottom = UDim.new(0, 10) }, content)
-
-local scroll = New("ScrollingFrame", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, BorderSizePixel = 0, CanvasSize = UDim2.new(0, 0, 0, 0), AutomaticCanvasSize = Enum.AutomaticSize.Y, ScrollBarThickness = 4, ScrollBarImageColor3 = C.Border }, content)
-New("UIListLayout", { FillDirection = Enum.FillDirection.Vertical, SortOrder = Enum.SortOrder.LayoutOrder, Padding = UDim.new(0, 6) }, scroll)
-
-local pages, tabButtons = {}, {}
-
-local function SelectTab(name)
-	S.SelectedTab = name
-	for n, p in pairs(pages) do p.Visible = (n == name) end
-	for n, b in pairs(tabButtons) do
-		local on = (n == name)
-		b.BackgroundColor3 = on and C.Accent or C.Bg3
-		b.TextColor3 = on and C.Bg or C.Text
-	end
-	SaveCfg()
-end
-
-local function MakeTab(name)
-	local btn = New("TextButton", { Size = UDim2.new(1, 0, 0, 26), BackgroundColor3 = C.Bg3, Text = name, TextColor3 = C.Text, Font = Enum.Font.GothamSemiBold, TextSize = 10, AutoButtonColor = false }, tabBar)
-	Corner(8, btn)
-	tabButtons[name] = btn
-	btn.MouseButton1Click:Connect(function() SelectTab(name) end)
-	local page = New("Frame", { Size = UDim2.fromScale(1, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = 1, Visible = false }, scroll)
-	New("UIListLayout", { FillDirection = Enum.FillDirection.Vertical, SortOrder = Enum.SortOrder.LayoutOrder, Padding = UDim.new(0, 6) }, page)
-	pages[name] = page
-	return page
-end
-
-local function MakeToggle(parent, labelText, key)
-	local row = New("Frame", { Size = UDim2.new(1, 0, 0, 34), BackgroundColor3 = C.Bg2, BorderSizePixel = 0 }, parent)
-	Corner(8, row)
-	Lbl({ Size = UDim2.new(1, -70, 1, 0), Position = UDim2.fromOffset(12, 0), Text = labelText, TextSize = 13 }, row)
-	local btn = New("TextButton", { Size = UDim2.fromOffset(50, 22), Position = UDim2.new(1, -60, 0.5, -11), BackgroundColor3 = S[key] and C.Good or Color3.fromRGB(60, 65, 80), Text = S[key] and "ON" or "OFF", TextColor3 = C.Text, Font = Enum.Font.GothamBold, TextSize = 11, AutoButtonColor = false }, row)
-	Corner(11, btn)
-	btn.MouseButton1Click:Connect(function()
-		S[key] = not S[key]
-		btn.BackgroundColor3 = S[key] and C.Good or Color3.fromRGB(60, 65, 80)
-		btn.Text = S[key] and "ON" or "OFF"
-		SaveCfg()
-	end)
-	return row
-end
-
-local function MakeButton(parent, labelText, cb)
-	local btn = New("TextButton", { Size = UDim2.new(1, 0, 0, 32), BackgroundColor3 = C.Accent, Text = labelText, TextColor3 = C.Bg, Font = Enum.Font.GothamBold, TextSize = 12, AutoButtonColor = false }, parent)
-	Corner(8, btn)
-	btn.MouseButton1Click:Connect(cb)
-	return btn
-end
-
-local function MakeSlider(parent, labelText, key, min, max, step)
-	local row = New("Frame", { Size = UDim2.new(1, 0, 0, 42), BackgroundColor3 = C.Bg2, BorderSizePixel = 0 }, parent)
-	Corner(8, row)
-	local lbl = Lbl({ Size = UDim2.new(1, -20, 0, 18), Position = UDim2.fromOffset(12, 4), Text = labelText .. ": " .. tostring(S[key]), TextSize = 12 }, row)
-	local bar = New("Frame", { Size = UDim2.new(1, -24, 0, 6), Position = UDim2.fromOffset(12, 28), BackgroundColor3 = Color3.fromRGB(52, 58, 74), BorderSizePixel = 0 }, row)
-	Corner(3, bar)
-	local fill = New("Frame", { Size = UDim2.new((S[key] - min) / (max - min), 0, 1, 0), BackgroundColor3 = C.Accent, BorderSizePixel = 0 }, bar)
-	Corner(3, fill)
-	bar.InputBegan:Connect(function(i)
-		if i.UserInputType == Enum.UserInputType.MouseButton1 then
-			local x = math.clamp((i.Position.X - bar.AbsolutePosition.X) / bar.AbsoluteSize.X, 0, 1)
-			local raw = min + (max - min) * x
-			local val = math.floor(raw / step + 0.5) * step
-			S[key] = val
-			lbl.Text = labelText .. ": " .. tostring(val)
-			fill.Size = UDim2.new(x, 0, 1, 0)
-			SaveCfg()
-		end
-	end)
-	return row
-end
-
-local function MakeInput(parent, labelText, key, placeholder)
-	local row = New("Frame", { Size = UDim2.new(1, 0, 0, 34), BackgroundColor3 = C.Bg2, BorderSizePixel = 0 }, parent)
-	Corner(8, row)
-	Lbl({ Size = UDim2.fromOffset(120, 1), Position = UDim2.fromOffset(12, 0), Text = labelText, TextSize = 12 }, row)
-	local box = New("TextBox", { Size = UDim2.new(1, -140, 1, -8), Position = UDim2.new(1, -132, 0, 4), BackgroundColor3 = C.Bg3, Text = tostring(S[key] or ""), PlaceholderText = placeholder or "", PlaceholderColor3 = C.Sub, TextColor3 = C.Text, TextSize = 12, Font = Enum.Font.GothamMedium, ClearTextOnFocus = false }, row)
-	Corner(6, box)
-	box.FocusLost:Connect(function()
-		S[key] = box.Text
-		SaveCfg()
-	end)
-	return row
-end
-
-local function MakeLabel(parent, text)
-	return Lbl({ Size = UDim2.new(1, 0, 0, 20), Text = text, TextSize = 11, TextColor3 = C.Sub }, parent)
-end
-
-local function FireComm(...)
-	local comm = ReplicatedStorage:FindFirstChild("Remotes") and ReplicatedStorage.Remotes:FindFirstChild("CommF_")
-	if not comm then return false end
-	local ok, res = pcall(function() return comm:InvokeServer(...) end)
-	return ok, res
-end
-local function GetChar()
-	local c = LP.Character
-	if not c then return nil, nil end
-	return c, c:FindFirstChild("HumanoidRootPart")
-end
-local function GetTool()
-	local c = LP.Character
-	if c then local t = c:FindFirstChildOfClass("Tool") if t then return t end end
-	return LP.Backpack:FindFirstChildOfClass("Tool")
-end
-
-local function FindEnemy(radius, filter)
-	local char, hrp = GetChar()
-	if not (char and hrp) then return nil, math.huge end
-	local enemies = workspace:FindFirstChild("Enemies")
-	if not enemies then return nil, math.huge end
-	local best, bestD = nil, radius or math.huge
-	for _, e in ipairs(enemies:GetChildren()) do
-		local hh = e:FindFirstChildOfClass("Humanoid")
-		local root = e:FindFirstChild("HumanoidRootPart")
-		if hh and root and hh.Health > 0 then
-			local okName = true
-			if filter and filter ~= "" then okName = e.Name:lower():find(filter:lower(), 1, true) ~= nil end
-			if okName then
-				local d = (root.Position - hrp.Position).Magnitude
-				if d < bestD then best = e bestD = d end
-			end
-		end
-	end
-	return best, bestD
-end
-
-local function AttackOnce(target)
-	local char, hrp = GetChar()
-	if not (char and hrp) then return end
-	local root = target and target:FindFirstChild("HumanoidRootPart")
-	if not root then return end
-	hrp.CFrame = CFrame.lookAt(hrp.Position, root.Position)
-	local tool = GetTool()
-	if tool then
-		pcall(function()
-			VirtualUser:Button1Down(Vector2.new(0, 0), workspace.CurrentCamera.CFrame)
-			VirtualUser:Button1Up(Vector2.new(0, 0), workspace.CurrentCamera.CFrame)
-		end)
-		if tool:FindFirstChild("MouseClick") then pcall(function() tool.MouseClick:FireServer() end) end
-	end
-end
-
-local function SendSkill(k)
-	local tool = GetTool()
-	if tool then
-		pcall(function()
-			VirtualUser:Button1Down(Vector2.new(0, 0), workspace.CurrentCamera.CFrame)
-			VirtualUser:Button1Up(Vector2.new(0, 0), workspace.CurrentCamera.CFrame)
-		end)
-		pcall(function() keypress(Enum.KeyCode[k]) end)
-	end
-end
-
--- Tabs
-
-local Farm = MakeTab("FARM")
-MakeLabel(Farm, "Auto farm level, quest, bone, berry, material")
-MakeToggle(Farm, "Auto Farm Level", "FarmLevel")
-MakeToggle(Farm, "Auto Accept Quest", "AutoQuest")
-MakeToggle(Farm, "Auto Attack Nearest", "AutoAttack")
-MakeToggle(Farm, "Auto Click", "AutoClick")
-MakeToggle(Farm, "Auto Bone", "AutoBone")
-MakeToggle(Farm, "Auto Berry", "AutoBerry")
-MakeToggle(Farm, "Auto Material", "AutoMaterial")
-MakeInput(Farm, "Material Name", "MaterialName", "Leather")
-MakeToggle(Farm, "Auto Elite", "AutoElite")
-MakeSlider(Farm, "Attack Delay", "AttackDelay", 0.05, 0.5, 0.01)
-MakeSlider(Farm, "Radius", "Radius", 100, 600, 10)
-
-local Combat = MakeTab("COMBAT")
-MakeLabel(Combat, "Boss hunting, skills, bring mob")
-MakeToggle(Combat, "Auto Boss", "AutoBoss")
-MakeInput(Combat, "Boss Name", "BossName", "Bandit")
-MakeToggle(Combat, "Bring Mobs", "BringMob")
-MakeButton(Combat, "Attack Nearest", function()
-	local t = FindEnemy(S.Radius) if t then AttackOnce(t) end
-end)
-MakeButton(Combat, "Skill Z", function() SendSkill("Z") end)
-MakeButton(Combat, "Skill X", function() SendSkill("X") end)
-MakeButton(Combat, "Skill C", function() SendSkill("C") end)
-MakeButton(Combat, "Skill V", function() SendSkill("V") end)
-
-local Mastery = MakeTab("MASTERY")
-MakeLabel(Mastery, "Auto mastery")
-MakeToggle(Mastery, "Auto Mastery", "AutoMastery")
-MakeToggle(Mastery, "Skill Z", "SkillZ")
-MakeToggle(Mastery, "Skill X", "SkillX")
-MakeToggle(Mastery, "Skill C", "SkillC")
-MakeToggle(Mastery, "Skill V", "SkillV")
-
-local Fruit = MakeTab("FRUIT")
-MakeLabel(Fruit, "Fruit store, random, buy")
-MakeToggle(Fruit, "Auto Store Fruit", "AutoStoreFruit")
-MakeToggle(Fruit, "Auto Random Fruit", "AutoRandomFruit")
-MakeToggle(Fruit, "Auto Buy Fruit", "AutoBuyFruit")
-MakeInput(Fruit, "Fruit Name", "FruitName", "Flame-Flame")
-
-local Special = MakeTab("SPECIAL")
-MakeLabel(Special, "Dojo, Draco, Tushita, Slap Dodge, Secret Quest")
-MakeToggle(Special, "Auto Dojo Trainer", "AutoDojo")
-MakeToggle(Special, "Auto Drago V3", "AutoDragoV3")
-MakeToggle(Special, "Auto Dragon Hunter", "AutoDragonHunter")
-MakeToggle(Special, "Auto Tushita Sword", "AutoTushita")
-MakeToggle(Special, "Auto Slap Dodge", "AutoSlapDodge")
-MakeToggle(Special, "Auto Secret Quest", "AutoSecretQuest")
-MakeToggle(Special, "Auto Craft Enchant", "AutoCraftEnchant")
-
-local Misc = MakeTab("MISC")
-MakeLabel(Misc, "Movement, safety, ESP")
-MakeToggle(Misc, "Anti AFK", "AntiAfk")
-MakeToggle(Misc, "Noclip", "NoClip")
-MakeToggle(Misc, "Auto Unseat", "NoSeat")
-MakeToggle(Misc, "Auto Haki", "AutoHaki")
-MakeToggle(Misc, "Auto Observation", "AutoObs")
-MakeToggle(Misc, "Auto Race V3", "AutoRaceV3")
-MakeToggle(Misc, "Auto Race V4", "AutoRaceV4")
-MakeToggle(Misc, "ESP Enemies", "ESP")
-MakeSlider(Misc, "ESP Distance", "ESPDist", 100, 1500, 50)
-
-local Teleport = MakeTab("TELEPORT")
-MakeLabel(Teleport, "Quick travel")
-MakeButton(Teleport, "Spawn", function() FireComm("requestEntrance", Vector3.new(0, 0, 0)) end)
-MakeButton(Teleport, "Bandit Quest", function()
-	local c = workspace:FindFirstChild("Bandit Quest Giver")
-	if c and c:FindFirstChild("HumanoidRootPart") then local _, hrp = GetChar() if hrp then hrp.CFrame = c.HumanoidRootPart.CFrame + Vector3.new(0, 5, 0) end end
-end)
-MakeButton(Teleport, "Marine Quest", function()
-	local c = workspace:FindFirstChild("Marine Leader")
-	if c and c:FindFirstChild("HumanoidRootPart") then local _, hrp = GetChar() if hrp then hrp.CFrame = c.HumanoidRootPart.CFrame + Vector3.new(0, 5, 0) end end
-end)
-
-local Config = MakeTab("CONFIG")
-MakeLabel(Config, "Saved to " .. CFG_FILE)
-MakeButton(Config, "Save Config", function() SaveCfg() print("[RK] saved") end)
-MakeButton(Config, "Reload Config", function() LoadCfg() print("[RK] reloaded") end)
-MakeButton(Config, "Unload Hub", function()
-	pcall(function() gui:Destroy() end)
-	env._RK_COMPLETED = nil
-end)
-
-SelectTab(S.SelectedTab or "FARM")
-
--- ESP (phần hoàn thiện của __RKCompactEsp)
-local espFolder = New("Folder", { Name = "RKCompletedESP" }, gui)
-local espCache = {}
-local function UpdateESP()
-	if not S.ESP then
-		for obj, data in pairs(espCache) do pcall(function() obj:Destroy() end) espCache[obj] = nil end
-		return
-	end
-	local char, hrp = GetChar()
-	if not (char and hrp) then return end
-	local enemies = workspace:FindFirstChild("Enemies")
-	if not enemies then return end
-	for _, e in ipairs(enemies:GetChildren()) do
-		local hh = e:FindFirstChildOfClass("Humanoid")
-		local root = e:FindFirstChild("HumanoidRootPart")
-		if hh and root and hh.Health > 0 then
-			local dist = (root.Position - hrp.Position).Magnitude
-			if dist <= S.ESPDist then
-				if not espCache[e] then
-					local bill = New("BillboardGui", { Name = "ESP_" .. e.Name, Size = UDim2.fromOffset(120, 24), StudsOffset = Vector3.new(0, 3, 0), AlwaysOnTop = true, Adornee = root, Parent = espFolder })
-					local lbl = New("TextLabel", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Text = e.Name, TextColor3 = C.Bad, TextSize = 12, Font = Enum.Font.GothamBold, Parent = bill })
-					espCache[e] = { bill = bill, lbl = lbl }
-				end
-				local data = espCache[e]
-				if data and data.lbl then data.lbl.Text = string.format("%s [%d]", e.Name, math.floor(dist)) end
-			end
-		end
-	end
-end
-
--- Loops
-
-LP.Idled:Connect(function()
-	if S.AntiAfk then
-		pcall(function()
-			VirtualUser:Button2Down(Vector2.new(0, 0), workspace.CurrentCamera.CFrame)
-			task.wait(0.5)
-			VirtualUser:Button2Up(Vector2.new(0, 0), workspace.CurrentCamera.CFrame)
-		end)
-	end
-end)
-
-RunService.Heartbeat:Connect(function()
-	if not gui.Parent then return end
-	statsLbl.Text = string.format("Lv %d", (function()
-		local d = LP:FindFirstChild("Data")
-		local l = d and d:FindFirstChild("Level")
-		return l and l.Value or 0
-	end)())
-
-	if S.NoClip then
-		local c = LP.Character
-		if c then for _, p in ipairs(c:GetDescendants()) do if p:IsA("BasePart") then p.CanCollide = false end end end
-	end
-	if S.NoSeat then
-		local c = LP.Character
-		local hh = c and c:FindFirstChildOfClass("Humanoid")
-		if hh and hh.SeatPart then hh.Sit = false hh:ChangeState(Enum.HumanoidStateType.Jumping) end
-	end
-	if S.AutoHaki then
-		local char = LP.Character
-		if char then
-			local tool = char:FindFirstChildOfClass("Tool")
-			if tool and tool:FindFirstChild("Buso") then pcall(function() tool.Buso:FireServer() end) end
-		end
-	end
-	if S.AutoObs then
-		local char = LP.Character
-		if char then pcall(function() FireComm("Ken", true) end) end
-	end
-	if S.AutoRaceV3 then
-		local char = LP.Character
-		if char and char:FindFirstChild("Race") then
-			pcall(function()
-				VirtualUser:Button1Down(Vector2.new(0, 0), workspace.CurrentCamera.CFrame)
-				VirtualUser:Button1Up(Vector2.new(0, 0), workspace.CurrentCamera.CFrame)
-			end)
-		end
-	end
-	if S.AutoRaceV4 then
-		local char = LP.Character
-		if char and char:FindFirstChild("Race") then pcall(function() keypress(Enum.KeyCode.X) end) end
-	end
-	if S.AutoClick then
-		local t = FindEnemy(S.Radius) if t then AttackOnce(t) end
-	end
-	if S.FarmLevel then
-		local char, hrp = GetChar()
-		if char and hrp then
-			if S.AutoQuest then FireComm("GetCurrentQuest") end
-			local e = FindEnemy(math.huge)
-			if e then
-				local root = e:FindFirstChild("HumanoidRootPart")
-				if root then hrp.CFrame = root.CFrame + Vector3.new(0, 20, 0) end
-			end
-		end
-	end
-	if S.AutoBoss then
-		local char, hrp = GetChar()
-		if char and hrp then
-			local e = FindEnemy(math.huge, S.BossName)
-			if e then
-				local root = e:FindFirstChild("HumanoidRootPart")
-				if root then hrp.CFrame = root.CFrame + Vector3.new(0, 20, 0) end
-			end
-		end
-	end
-	if S.AutoChest then
-		local char, hrp = GetChar()
-		if char and hrp then
-			for _, d in ipairs(workspace:GetDescendants()) do
-				if d:IsA("BasePart") and d.Name:find("Chest") and d:FindFirstChild("TouchInterest") then hrp.CFrame = d.CFrame break end
-			end
-		end
-	end
-	if S.AutoEcto then
-		local char, hrp = GetChar()
-		if char and hrp then
-			for _, d in ipairs(workspace:GetDescendants()) do
-				if d:IsA("BasePart") and d.Name:find("Ectoplasm") then hrp.CFrame = d.CFrame break end
-			end
-		end
-	end
-	if S.AutoBerry then
-		local char, hrp = GetChar()
-		if char and hrp then
-			for _, d in ipairs(workspace:GetDescendants()) do
-				if d:IsA("BasePart") and d.Name:find("Berry") then hrp.CFrame = d.CFrame break end
-			end
-		end
-	end
-	if S.AutoBone then
-		local char, hrp = GetChar()
-		if char and hrp then
-			local e = FindEnemy(math.huge, "Skeleton") or FindEnemy(math.huge, "Zombie") or FindEnemy(math.huge, "Mummy")
-			if e then
-				local root = e:FindFirstChild("HumanoidRootPart")
-				if root then hrp.CFrame = root.CFrame + Vector3.new(0, 20, 0) end
-			end
-		end
-	end
-	if S.BringMob then
-		local char, hrp = GetChar()
-		if char and hrp then
-			local e = FindEnemy(S.Radius)
-			if e then
-				local root = e:FindFirstChild("HumanoidRootPart")
-				if root then pcall(function() root.CFrame = CFrame.new(hrp.Position + Vector3.new(0, 10, 0)) end) end
-			end
-		end
-	end
-	if S.AutoSlapDodge then
-		local pg = LP:FindFirstChild("PlayerGui")
-		local fs = pg and pg:FindFirstChild("FishSlapMinigame")
-		if fs and fs.Enabled then
-			for _, child in ipairs(fs:GetChildren()) do
-				if child:IsA("TextButton") and child.Visible and getconnections then
-					for _, c in ipairs(getconnections(child.MouseButton1Click)) do pcall(function() c:Fire() end) end
-				end
-			end
-			pcall(function() LP:WaitForChild("RemoteEvent"):FireServer("Jump", workspace:GetServerTimeNow()) end)
-		end
-	end
-	if S.AutoDojo then _G.Dojoo = true end
-	if S.AutoSecretQuest then _G.AutoHiddenQuest = true end
-	if S.AutoTushita then _G.Auto_Tushita = true end
-	if S.AutoDragoV3 then _G.DragoV3 = true end
-	if S.AutoDragonHunter then _G.FarmBlazeEM = true end
-	if S.AutoCraftEnchant then _G.AutoCraftEnchantScroll = true end
-	UpdateESP()
-end)
-
-task.spawn(function()
-	while gui.Parent do
-		task.wait(S.AttackDelay)
-		if S.AutoAttack then
-			local t = FindEnemy(S.Radius)
-			if t then AttackOnce(t) end
-		end
-	end
-end)
-
-task.spawn(function()
-	while gui.Parent do
-		task.wait(1)
-		if S.AutoMastery then
-			local t = FindEnemy(S.Radius)
-			if t then
-				if S.SkillZ then SendSkill("Z") end
-				task.wait(0.15)
-				if S.SkillX then SendSkill("X") end
-				task.wait(0.15)
-				if S.SkillC then SendSkill("C") end
-				task.wait(0.15)
-				if S.SkillV then SendSkill("V") end
-			end
-		end
-		if S.AutoFish then
-			pcall(function()
-				VirtualUser:Button1Down(Vector2.new(0, 0), workspace.CurrentCamera.CFrame)
-				VirtualUser:Button1Up(Vector2.new(0, 0), workspace.CurrentCamera.CFrame)
-			end)
-		end
-		if S.AutoSellFish then
-			pcall(function()
-				local rf = ReplicatedStorage:FindFirstChild("Remotes") and ReplicatedStorage.Remotes:FindFirstChild("RFJobsRemoteFunction")
-				if rf then rf:InvokeServer("FishingNPC", "SellFish") end
-			end)
-		end
-		if S.AutoBuyBait then
-			pcall(function()
-				local rf = ReplicatedStorage:FindFirstChild("Remotes") and ReplicatedStorage.Remotes:FindFirstChild("RFCraft")
-				if rf then rf:InvokeServer("Craft", S.BaitName, {}) end
-			end)
-		end
-		if S.AutoElite then
-			local char, hrp = GetChar()
-			if char and hrp then
-				local e = FindEnemy(math.huge, "Diablo") or FindEnemy(math.huge, "Deandre") or FindEnemy(math.huge, "Urban")
-				if e then
-					local root = e:FindFirstChild("HumanoidRootPart")
-					if root then hrp.CFrame = root.CFrame + Vector3.new(0, 20, 0) end
-				end
-			end
-		end
-		if S.AutoStoreFruit then pcall(function() FireComm("StoreFruit", S.FruitName) end) end
-		if S.AutoRandomFruit then pcall(function() FireComm("Cousin", "Reroll") end) end
-		if S.AutoBuyFruit then pcall(function() FireComm("BuyFruit", S.FruitName) end) end
-		if S.AutoRaid then pcall(function() FireComm("Raids", "Request") end) end
-		if S.AutoHop then
-			task.wait(S.HopDelay)
-			if S.AutoHop then pcall(function() TeleportService:Teleport(game.PlaceId, LP) end) end
-		end
-	end
-end)
