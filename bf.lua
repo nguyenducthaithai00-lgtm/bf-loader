@@ -1,74 +1,234 @@
--- bf.lua
--- RealKid Local — chạy thẳng BloxFruits / Kaitun / Kaitun V4 / Kaitun Dungeon.
--- Bỏ hẳn Kaitun Leviathan, Halloween, Hop, Egg.
--- Không key, không server ngoài.
+-- realkid_hub_local.lua
+-- Bản gộp local của RealKid Hub. Không gửi HTTP ra server ngoài, không cần key.
+-- Quét Elite / Rare Boss / Xmas / Castle / Mirage / Moon + ghi file local + panel.
 
-local Players = game:GetService("Players")
+local HttpService = game:GetService("HttpService")
+local Players     = game:GetService("Players")
+local Lighting    = game:GetService("Lighting")
+local RS          = game:GetService("ReplicatedStorage")
+local Workspace   = game:GetService("Workspace")
 local UserInputService = game:GetService("UserInputService")
-local TweenService = game:GetService("TweenService")
-local Lighting = game:GetService("Lighting")
-local StarterGui = game:GetService("StarterGui")
 
-local env = (type(getgenv) == "function" and getgenv()) or _G
-if env.__BF_LOCAL_GUI then
-    pcall(function() env.__BF_LOCAL_GUI:Destroy() end)
-    env.__BF_LOCAL_GUI = nil
+local CONFIG = {
+    SCAN_INTERVAL   = 5,
+    REPOST_INTERVAL = 30,
+    CASTLE_REPOST   = 10,
+    CASTLE_RADIUS   = 1000,
+    OUT_DIR         = "RealKidDumpLocal",
+    OUT_JSON        = "RealKidDumpLocal/scan_dump.json",
+    OUT_TXT         = "RealKidDumpLocal/scan_dump.txt",
+    NOTE            = "local",
+}
+
+local genv = (type(getgenv) == "function" and getgenv()) or _G
+if genv.BFReporter and genv.BFReporter.running then genv.BFReporter.stop = true end
+genv.BFReporter = { running = true, stop = false }
+local STATE = genv.BFReporter
+
+local function ensureDir()
+    if type(makefolder) == "function" and type(isfolder) == "function" then
+        pcall(function()
+            if not isfolder(CONFIG.OUT_DIR) then makefolder(CONFIG.OUT_DIR) end
+        end)
+    end
 end
 
-local CDN = "https://cdnrealkidhub.pages.dev/"
+ensureDir()
 
-local SCRIPTS = {
-    { Id = "bloxfruits", Name = "BloxFruits",       Desc = "Menu chính Blox Fruits", File = "BloxFruits.lua",      Tag = "BF", Color = Color3.fromRGB(90, 170, 255) },
-    { Id = "kaitun",     Name = "Kaitun",           Desc = "Kaitun cơ bản",          File = "kaitun.lua",          Tag = "KT", Color = Color3.fromRGB(170, 125, 255) },
-    { Id = "kaitunv4",   Name = "Kaitun V4",        Desc = "Kaitun V4 team farm",    File = "kaitunv4.lua",        Tag = "V4", Color = Color3.fromRGB(80, 215, 200) },
-    { Id = "dungeon",    Name = "Kaitun Dungeon",   Desc = "Kaitun dungeon",         File = "kaitundungeon.lua",   Tag = "DG", Color = Color3.fromRGB(255, 175, 95) },
+local SEA = (function()
+    local attr = Workspace:GetAttribute("MAP")
+    if not attr then return nil end
+    local digits = tostring(attr):match("%d+")
+    return digits and tonumber(digits) or nil
+end)()
+
+local function isAlive(model)
+    if not model then return false end
+    local hum = model:FindFirstChildOfClass("Humanoid")
+    return hum ~= nil and hum.Health > 0
+end
+
+local enemies = Workspace:FindFirstChild("Enemies")
+local function enemiesFolder()
+    if not enemies or not enemies.Parent then enemies = Workspace:FindFirstChild("Enemies") end
+    return enemies
+end
+
+local function findAliveMob(name)
+    local e = enemiesFolder()
+    local hit = e and e:FindFirstChild(name)
+    if hit and isAlive(hit) then return hit end
+    hit = RS:FindFirstChild(name)
+    if hit and isAlive(hit) then return hit end
+    return nil
+end
+
+local RAID_CENTER = Vector3.new(-5545.9873046875, 314.0802307128906, -2964.34912109375)
+local RAID_RADIUS_SQ = CONFIG.CASTLE_RADIUS * CONFIG.CASTLE_RADIUS
+
+local function hasRaidMob(container)
+    if not container then return false end
+    for _, v in ipairs(container:GetChildren()) do
+        if v:IsA("Model") then
+            local hrp = v:FindFirstChild("HumanoidRootPart")
+            if hrp then
+                local d = hrp.Position - RAID_CENTER
+                if (d.X * d.X + d.Y * d.Y + d.Z * d.Z) <= RAID_RADIUS_SQ
+                   and not v:GetAttribute("IsBoss") and isAlive(v) then
+                    return true
+                end
+            end
+        end
+    end
+    return false
+end
+
+local function raidIsRunning()
+    return hasRaidMob(enemiesFolder()) and hasRaidMob(RS)
+end
+
+local MOON_TEXTURES = {
+    ["http://www.roblox.com/asset/?id=15493317929"] = "Blue Moon",
+    ["http://www.roblox.com/asset/?id=9709149431"]  = "8/8",
+    ["http://www.roblox.com/asset/?id=9709149052"]  = "7/8",
+    ["http://www.roblox.com/asset/?id=9709143733"]  = "6/8",
+    ["http://www.roblox.com/asset/?id=9709150401"]  = "5/8",
+    ["http://www.roblox.com/asset/?id=9709135895"]  = "4/8",
+    ["http://www.roblox.com/asset/?id=9709150086"]  = "2/8",
+    ["http://www.roblox.com/asset/?id=9709139597"]  = "1/8",
+    ["http://www.roblox.com/asset/?id=9709149680"]  = "0/8",
 }
 
-local C = {
-    bg      = Color3.fromRGB(12, 14, 18),
-    side    = Color3.fromRGB(18, 21, 27),
-    card    = Color3.fromRGB(24, 28, 36),
-    cardOn  = Color3.fromRGB(34, 40, 52),
-    line    = Color3.fromRGB(40, 46, 58),
-    text    = Color3.fromRGB(237, 241, 247),
-    sub     = Color3.fromRGB(140, 148, 164),
-    dim     = Color3.fromRGB(94, 102, 118),
-    accent  = Color3.fromRGB(88, 166, 255),
-    good    = Color3.fromRGB(56, 211, 159),
-    bad     = Color3.fromRGB(248, 113, 113),
-    ink     = Color3.fromRGB(12, 14, 18),
-    white   = Color3.new(1, 1, 1),
+local function getMoon()
+    if SEA ~= 3 then return "nil" end
+    local sky = Lighting:FindFirstChild("Sky") or Lighting:FindFirstChild("Space_Skybox")
+    if not sky then return "nil" end
+    local tex = tostring(sky.MoonTextureId or ""):gsub("rbxassetid://", "http://www.roblox.com/asset/?id=")
+    return MOON_TEXTURES[tex] or "nil"
+end
+
+local function getMoonPhase()
+    local phase = Lighting:GetAttribute("MoonPhase")
+    if not phase then return "Unknown" end
+    if phase > 5 then return "Fake Moon" end
+    if phase < 5 then return "Bad Moon" end
+    if genv.isfmended then return "Ended" end
+    return "Full Moon"
+end
+
+local NIGHT_START, NIGHT_END = 18, 6
+local function isNight(clock) return (clock >= NIGHT_START) or (clock < NIGHT_END) end
+
+local function getSecondsToNightStart()
+    local now = Lighting.ClockTime
+    if isNight(now) then return 0 end
+    local delta = now < NIGHT_START and (NIGHT_START - now) or 0
+    return math.floor((delta / 24) * 1200)
+end
+
+local function base()
+    return {
+        JobId     = tostring(game.JobId),
+        PlaceId   = game.PlaceId,
+        Sea       = SEA,
+        Players   = #Players:GetPlayers() .. "/" .. Players.MaxPlayers,
+        ClockTime = math.floor(Lighting.ClockTime),
+        IsNight   = isNight(Lighting.ClockTime),
+        Note      = CONFIG.NOTE,
+    }
+end
+
+local ELITE = { "Diablo", "Urban", "Deandre" }
+local RARE_BOSS = {
+    "rip_indra True Form", "Dough King", "Cake Prince",
+    "Soul Reaper", "Cursed Captain", "Darkbeard", "Cake Queen"
 }
+local XMAS = { "Raid Elf", "Greedy Elf", "Magic Elf", "Tree Elf", "Santa Claws", "Santa Claus", "Snowman", "Sweet Thief" }
+
+local lastSent = {}
+local function due(key, interval)
+    local t = os.time()
+    if lastSent[key] and (t - lastSent[key]) < interval then return false end
+    lastSent[key] = t
+    return true
+end
+
+local function collect()
+    local out = {}
+
+    for i = 1, #ELITE do
+        local name = ELITE[i]
+        if findAliveMob(name) and due("elite:" .. name, CONFIG.REPOST_INTERVAL) then
+            local p = base(); p.Type = "Elite"; p.Elite = name
+            out[#out + 1] = p
+        end
+    end
+
+    for i = 1, #RARE_BOSS do
+        local name = RARE_BOSS[i]
+        if findAliveMob(name) and due("boss:" .. name, CONFIG.REPOST_INTERVAL) then
+            local p = base(); p.Type = "Rare Boss"; p["Rare Boss"] = name
+            out[#out + 1] = p
+        end
+    end
+
+    for i = 1, #XMAS do
+        local name = XMAS[i]
+        if findAliveMob(name) and due("xmas:" .. name, CONFIG.REPOST_INTERVAL) then
+            local p = base(); p.Type = "Xmas"; p.Mob = name
+            out[#out + 1] = p
+        end
+    end
+
+    if SEA == 3 and raidIsRunning() and due("castle", CONFIG.CASTLE_REPOST) then
+        local p = base(); p.Type = "Castle"
+        out[#out + 1] = p
+    end
+
+    local map = Workspace:FindFirstChild("Map")
+    if map and map:FindFirstChild("MysticIsland") and due("mirage", CONFIG.REPOST_INTERVAL) then
+        local p = base(); p.Type = "Mirage"; p.timetonight = getSecondsToNightStart()
+        out[#out + 1] = p
+    end
+
+    if getMoon() == "8/8" and getMoonPhase() == "Full Moon" and due("moon", CONFIG.REPOST_INTERVAL) then
+        local p = base(); p.Type = "Moon"; p.MoonPhase = "Full Moon"
+        p.timetonight = getSecondsToNightStart()
+        out[#out + 1] = p
+    end
+
+    return out
+end
+
+local function saveLocal(found)
+    local payload = {
+        time = os.time(),
+        count = #found,
+        events = found,
+        env = {
+            Sea = SEA, PlaceId = game.PlaceId, JobId = tostring(game.JobId),
+            ClockTime = Lighting.ClockTime, IsNight = isNight(Lighting.ClockTime),
+            Moon = getMoon(), MoonPhase = getMoonPhase(),
+        },
+    }
+    local ok, enc = pcall(function() return HttpService:JSONEncode(payload) end)
+    if ok and type(enc) == "string" and type(writefile) == "function" then
+        pcall(writefile, CONFIG.OUT_JSON, enc)
+    end
+    local lines = { ("RealKid Local Scan — %s"):format(os.date("%Y-%m-%d %H:%M:%S")) }
+    table.insert(lines, ("Sea: %s | Place: %s | Moon: %s (%s)"):format(tostring(SEA), tostring(game.PlaceId), getMoon(), getMoonPhase()))
+    for _, e in ipairs(found) do
+        table.insert(lines, ("  - %s: %s"):format(e.Type, tostring(e.Elite or e["Rare Boss"] or e.Mob or "")))
+    end
+    if type(writefile) == "function" then pcall(writefile, CONFIG.OUT_TXT, table.concat(lines, "\n")) end
+    return payload
+end
 
 local function New(class, props, children)
     local o = Instance.new(class)
     for k, v in pairs(props or {}) do o[k] = v end
     for _, c in ipairs(children or {}) do c.Parent = o end
     return o
-end
-
-local function Tween(o, t, props, style, dir)
-    local tw = TweenService:Create(o, TweenInfo.new(t, style or Enum.EasingStyle.Quint, dir or Enum.EasingDirection.Out), props)
-    tw:Play()
-    return tw
-end
-
-local function Corner(r) return New("UICorner", { CornerRadius = UDim.new(0, r) }) end
-local function Stroke(color, trans)
-    return New("UIStroke", { Color = color or C.white, Transparency = trans or 0.9, Thickness = 1, ApplyStrokeMode = Enum.ApplyStrokeMode.Border })
-end
-local function Label(props)
-    local defaults = {
-        BackgroundTransparency = 1,
-        Font = Enum.Font.Gotham,
-        TextColor3 = C.text,
-        TextSize = 13,
-        TextXAlignment = Enum.TextXAlignment.Left,
-        TextYAlignment = Enum.TextYAlignment.Center,
-        Text = "",
-    }
-    for k, v in pairs(props or {}) do defaults[k] = v end
-    return New("TextLabel", defaults)
 end
 
 local function GuiParent()
@@ -81,283 +241,78 @@ local function GuiParent()
     return Players.LocalPlayer:WaitForChild("PlayerGui")
 end
 
-local gui = New("ScreenGui", {
-    Name = "BF_Local_UI",
-    ResetOnSpawn = false,
-    IgnoreGuiInset = true,
-    ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
-    DisplayOrder = 1000,
-})
-if syn and syn.protect_gui then pcall(syn.protect_gui, gui) end
+if genv.__RealKidLocalGui then pcall(function() genv.__RealKidLocalGui:Destroy() end) end
+local gui = New("ScreenGui", { Name = "RealKidLocal", ResetOnSpawn = false, IgnoreGuiInset = true, DisplayOrder = 1000 })
 gui.Parent = GuiParent()
-env.__BF_LOCAL_GUI = gui
+genv.__RealKidLocalGui = gui
 
-local blur = New("BlurEffect", { Size = 0, Parent = Lighting })
-local dim = New("Frame", {
-    Size = UDim2.fromScale(1, 1),
-    BackgroundColor3 = Color3.new(0, 0, 0),
+local panel = New("Frame", {
+    Size = UDim2.fromOffset(420, 320),
+    Position = UDim2.new(0, 20, 0, 100),
+    BackgroundColor3 = Color3.fromRGB(19, 21, 27),
+    BorderSizePixel = 0,
+    Parent = gui,
+}, { New("UICorner", { CornerRadius = UDim.new(0, 12) }) })
+
+local title = New("TextLabel", {
+    Size = UDim2.new(1, -16, 0, 30),
+    Position = UDim2.fromOffset(8, 4),
     BackgroundTransparency = 1,
-    BorderSizePixel = 0,
-    Parent = gui,
-})
-
-local W, H = 400, 372
-local root = New("Frame", {
-    AnchorPoint = Vector2.new(0.5, 0.5),
-    Position = UDim2.fromScale(0.5, 0.5),
-    Size = UDim2.fromOffset(W, H),
-    BackgroundColor3 = C.bg,
-    BorderSizePixel = 0,
-    Parent = gui,
-}, { Corner(18), Stroke(C.white, 0.92) })
-
-local fit = New("UIScale", { Parent = root })
-local function refit()
-    local cam = workspace.CurrentCamera
-    if not cam then return end
-    local vp = cam.ViewportSize
-    fit.Scale = math.min(1, (vp.X - 24) / W, (vp.Y - 24) / H)
-end
-refit()
-if workspace.CurrentCamera then
-    workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(refit)
-end
-
-local header = New("Frame", {
-    Size = UDim2.new(1, 0, 0, 52),
-    BackgroundColor3 = C.side,
-    BorderSizePixel = 0,
-    Parent = root,
-}, { Corner(18) })
-Label({
-    Text = "BF LOCAL",
-    Font = Enum.Font.GothamBlack,
-    TextSize = 18,
-    Size = UDim2.fromOffset(200, 24),
-    Position = UDim2.fromOffset(16, 8),
-    TextColor3 = C.text,
-    Parent = header,
-})
-Label({
-    Text = "Chọn script · không key · không server ngoài",
-    TextSize = 11,
-    Size = UDim2.fromOffset(300, 16),
-    Position = UDim2.fromOffset(16, 30),
-    TextColor3 = C.sub,
-    Parent = header,
-})
-
-local closeBtn = New("TextButton", {
-    AnchorPoint = Vector2.new(1, 0),
-    Size = UDim2.fromOffset(28, 28),
-    Position = UDim2.new(1, -12, 0, 12),
-    BackgroundColor3 = C.card,
-    Text = "X",
-    TextColor3 = C.sub,
+    Text = "RealKid Hub Local",
+    TextColor3 = Color3.fromRGB(236, 239, 245),
     Font = Enum.Font.GothamBold,
-    TextSize = 13,
-    AutoButtonColor = false,
-    Parent = header,
-}, { Corner(999) })
-closeBtn.MouseEnter:Connect(function() Tween(closeBtn, 0.15, { BackgroundColor3 = C.cardOn, TextColor3 = C.white }) end)
-closeBtn.MouseLeave:Connect(function() Tween(closeBtn, 0.15, { BackgroundColor3 = C.card, TextColor3 = C.sub }) end)
+    TextSize = 15,
+    TextXAlignment = Enum.TextXAlignment.Left,
+    Parent = panel,
+})
+
+local content = New("TextBox", {
+    Size = UDim2.new(1, -16, 1, -46),
+    Position = UDim2.fromOffset(8, 36),
+    BackgroundColor3 = Color3.fromRGB(8, 9, 12),
+    BorderSizePixel = 0,
+    Text = "Đang quét...",
+    TextColor3 = Color3.fromRGB(200, 210, 230),
+    Font = Enum.Font.Code,
+    TextSize = 11,
+    TextWrapped = true,
+    ClearTextOnFocus = false,
+    TextXAlignment = Enum.TextXAlignment.Left,
+    TextYAlignment = Enum.TextYAlignment.Top,
+    Parent = panel,
+}, { New("UICorner", { CornerRadius = UDim.new(0, 8) }) })
 
 local dragging, dragStart, startPos
-header.InputBegan:Connect(function(input)
-    if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
-        dragging, dragStart, startPos = true, input.Position, root.Position
+title.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1 then
+        dragging = true; dragStart = input.Position; startPos = panel.Position
     end
 end)
 UserInputService.InputChanged:Connect(function(input)
-    if dragging and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
+    if dragging and input.UserInputType == Enum.UserInputType.MouseMovement then
         local d = input.Position - dragStart
-        root.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + d.X, startPos.Y.Scale, startPos.Y.Offset + d.Y)
+        panel.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + d.X, startPos.Y.Scale, startPos.Y.Offset + d.Y)
     end
 end)
 UserInputService.InputEnded:Connect(function(input)
-    if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then dragging = false end
+    if input.UserInputType == Enum.UserInputType.MouseButton1 then dragging = false end
 end)
 
-local listFrame = New("ScrollingFrame", {
-    Size = UDim2.new(1, -24, 1, -156),
-    Position = UDim2.fromOffset(12, 62),
-    BackgroundTransparency = 1,
-    BorderSizePixel = 0,
-    CanvasSize = UDim2.new(0, 0, 0, 0),
-    ScrollBarThickness = 4,
-    ScrollBarImageColor3 = C.line,
-    AutomaticCanvasSize = Enum.AutomaticSize.Y,
-    Parent = root,
-})
-New("UIListLayout", {
-    FillDirection = Enum.FillDirection.Vertical,
-    SortOrder = Enum.SortOrder.LayoutOrder,
-    Padding = UDim.new(0, 6),
-    Parent = listFrame,
-})
-
-local selected = "bloxfruits"
-if env.config or env.Config then
-    selected = "kaitunv4"
-elseif env.Configs then
-    selected = "kaitun"
-elseif type(rawget(env, "RealKidKaitunDungeonRunning")) ~= "nil" then
-    selected = "dungeon"
+local function refresh()
+    local ok, found = pcall(collect)
+    if not ok then content.Text = "Scan lỗi: " .. tostring(found); return end
+    local payload = saveLocal(found)
+    local okJ, enc = pcall(function() return HttpService:JSONEncode(payload) end)
+    content.Text = okJ and enc or "[]"
 end
 
-local rows = {}
-local function paint(id)
-    for _, s in ipairs(SCRIPTS) do
-        local r = rows[s.Id]
-        local on = s.Id == id
-        Tween(r.btn, 0.18, { BackgroundColor3 = on and C.cardOn or C.card })
-        Tween(r.stroke, 0.18, { Color = on and s.Color or C.line, Transparency = on and 0.35 or 0.9 })
-        Tween(r.name, 0.18, { TextColor3 = on and C.white or C.text })
-        Tween(r.dot, 0.18, { BackgroundTransparency = on and 0 or 1 })
+refresh()
+task.spawn(function()
+    while STATE.running and gui.Parent do
+        task.wait(CONFIG.SCAN_INTERVAL)
+        if STATE.stop then STATE.running = false; break end
+        refresh()
     end
-end
+end)
 
-for i, s in ipairs(SCRIPTS) do
-    local btn = New("TextButton", {
-        Size = UDim2.new(1, 0, 0, 52),
-        BackgroundColor3 = C.card,
-        BorderSizePixel = 0,
-        Text = "",
-        AutoButtonColor = false,
-        LayoutOrder = i,
-        Parent = listFrame,
-    }, { Corner(12) })
-    local stroke = Stroke(C.line, 0.9); stroke.Parent = btn
-
-    local badge = New("Frame", {
-        Size = UDim2.fromOffset(34, 34),
-        Position = UDim2.fromOffset(10, 9),
-        BackgroundColor3 = s.Color,
-        BackgroundTransparency = 0.15,
-        BorderSizePixel = 0,
-        Parent = btn,
-    }, { Corner(10) })
-    Label({
-        Size = UDim2.fromScale(1, 1),
-        Text = s.Tag,
-        Font = Enum.Font.GothamBold,
-        TextSize = 12,
-        TextColor3 = C.white,
-        TextXAlignment = Enum.TextXAlignment.Center,
-        Parent = badge,
-    })
-
-    local name = Label({
-        Size = UDim2.new(1, -100, 0, 18),
-        Position = UDim2.fromOffset(54, 8),
-        Text = s.Name,
-        TextSize = 14,
-        Font = Enum.Font.GothamSemiBold,
-        Parent = btn,
-    })
-    Label({
-        Size = UDim2.new(1, -100, 0, 14),
-        Position = UDim2.fromOffset(54, 28),
-        Text = s.Desc,
-        TextSize = 11,
-        TextColor3 = C.sub,
-        Parent = btn,
-    })
-
-    local dot = New("Frame", {
-        AnchorPoint = Vector2.new(0.5, 0.5),
-        Size = UDim2.fromOffset(8, 8),
-        Position = UDim2.new(1, -20, 0.5, 0),
-        BackgroundColor3 = s.Color,
-        BackgroundTransparency = 1,
-        BorderSizePixel = 0,
-        Parent = btn,
-    }, { Corner(999) })
-
-    rows[s.Id] = { btn = btn, stroke = stroke, name = name, dot = dot }
-    btn.MouseButton1Click:Connect(function()
-        selected = s.Id
-        paint(selected)
-    end)
-    btn.MouseEnter:Connect(function()
-        if selected ~= s.Id then Tween(btn, 0.12, { BackgroundColor3 = C.cardOn }) end
-    end)
-    btn.MouseLeave:Connect(function()
-        if selected ~= s.Id then Tween(btn, 0.15, { BackgroundColor3 = C.card }) end
-    end)
-end
-paint(selected)
-
-local bottom = New("Frame", {
-    Size = UDim2.new(1, -24, 0, 76),
-    Position = UDim2.new(0, 12, 1, -88),
-    BackgroundTransparency = 1,
-    Parent = root,
-})
-local status = Label({
-    Size = UDim2.new(1, 0, 0, 22),
-    Position = UDim2.fromOffset(0, 0),
-    Text = "Sẵn sàng",
-    TextSize = 12,
-    TextColor3 = C.sub,
-    TextXAlignment = Enum.TextXAlignment.Center,
-    Parent = bottom,
-})
-local runBtn = New("TextButton", {
-    Size = UDim2.new(1, 0, 0, 46),
-    Position = UDim2.fromOffset(0, 26),
-    BackgroundColor3 = C.accent,
-    Text = "Khởi chạy",
-    TextColor3 = C.ink,
-    Font = Enum.Font.GothamBold,
-    TextSize = 16,
-    AutoButtonColor = false,
-    Parent = bottom,
-}, { Corner(12) })
-runBtn.MouseEnter:Connect(function() Tween(runBtn, 0.15, { BackgroundColor3 = C.white }) end)
-runBtn.MouseLeave:Connect(function() Tween(runBtn, 0.18, { BackgroundColor3 = C.accent }) end)
-
-local function closeUI()
-    Tween(dim, 0.25, { BackgroundTransparency = 1 })
-    Tween(blur, 0.25, { Size = 0 })
-    task.delay(0.3, function()
-        pcall(function() blur:Destroy() end)
-        pcall(function() gui:Destroy() end)
-        env.__BF_LOCAL_GUI = nil
-    end)
-end
-closeBtn.MouseButton1Click:Connect(closeUI)
-
-local function launch()
-    local target
-    for _, s in ipairs(SCRIPTS) do
-        if s.Id == selected then target = s end
-    end
-    if not target then return end
-    status.Text = "Đang tải " .. target.Name .. "..."
-    status.TextColor3 = C.accent
-    closeUI()
-
-    task.spawn(function()
-        local url = CDN .. target.File
-        local ok, err = pcall(function()
-            local body = game:HttpGet(url)
-            if type(body) ~= "string" or #body == 0 then error("file rỗng") end
-            loadstring(body)()
-        end)
-        if not ok then
-            warn("[BF Local] " .. tostring(err))
-            pcall(function()
-                StarterGui:SetCore("SendNotification", {
-                    Title = "BF Local",
-                    Text = "Không tải được " .. target.Name,
-                    Duration = 5,
-                })
-            end)
-        end
-    end)
-end
-runBtn.MouseButton1Click:Connect(launch)
-
-Tween(blur, 0.35, { Size = 14 })
-Tween(dim, 0.35, { BackgroundTransparency = 0.5 })
+print("[RealKidLocal] running — ghi: " .. CONFIG.OUT_JSON .. " / " .. CONFIG.OUT_TXT)
