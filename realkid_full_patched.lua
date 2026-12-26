@@ -225,6 +225,75 @@ local spilled = {
 	unresolved_upvalue_v168 = nil,
 	unresolved_upvalue_v169 = nil
 }
+
+-- __RK_UI_ADAPTER_START__
+local __RKRealLib
+do
+    local __rkLoad = function(url)
+        local ok, res = pcall(function() return loadstring(game:HttpGet(url))() end)
+        if ok and type(res) == "table" and res.CreateWindow then return res end
+        return nil
+    end
+    __RKRealLib = __rkLoad("https://raw.githubusercontent.com/SiriusSoftwareLtd/Rayfield/main/source.lua")
+end
+assert(__RKRealLib, "[RealKid] Rayfield UI lib unreachable")
+
+local __alias = {
+    AddTab = "CreateTab",
+    AddLeftGroupbox = "CreateSection",
+    AddRightGroupbox = "CreateSection",
+    AddToggle = "CreateToggle",
+    AddButton = "CreateButton",
+    AddSlider = "CreateSlider",
+    AddDropdown = "CreateDropdown",
+    AddInput = "CreateInput",
+    AddParagraph = "CreateParagraph",
+    AddLabel = "CreateLabel",
+    AddColorPicker = "CreateColorPicker",
+    AddKeybind = "CreateKeybind",
+    AddDivider = "CreateDivider",
+}
+
+local function __proxy(obj)
+    return setmetatable({}, {
+        __index = function(_, k)
+            local real = __alias[k] or k
+            local v = obj[real]
+            if type(v) == "function" then
+                return function(_, ...)
+                    local r = v(obj, ...)
+                    if type(r) == "table" and getmetatable(r) == nil then
+                        return __proxy(r)
+                    end
+                    return r
+                end
+            end
+            return v
+        end,
+    })
+end
+
+local __origCW = __RKRealLib.CreateWindow
+local function __wrappedCW(self, cfg)
+    cfg = cfg or {}
+    local win = __origCW(self, {
+        Name = cfg.Title or "RealKid Hub",
+        LoadingTitle = cfg.Title or "RealKid Hub",
+        LoadingSubtitle = cfg.Desc or "",
+        ConfigurationSaving = { Enabled = false },
+    })
+    return __proxy(win)
+end
+
+spilled.lib = setmetatable({}, {
+    __index = function(_, k)
+        if k == "CreateWindow" then return __wrappedCW end
+        if k == "Notify" then return function(_, cfg) pcall(function() __RKRealLib:Notify({Title=cfg.Title or "", Content=cfg.Content or cfg.Desc or "", Duration=cfg.Duration or 3}) end) end end
+        return __RKRealLib[k]
+    end,
+})
+-- __RK_UI_ADAPTER_END__
+
 local FormatNumberWithThousandsSeparator
 local NormalStockParagraph
 local result
@@ -13633,256 +13702,6 @@ do
 								end
 							end
 						end
-						-- __RK_UI_ADAPTER_START__ (replaces dead bnn lib; wrapper at MakeWindow expects CreateWindow/Notify)
-						local __RKRealLib
-						local __RKBackend = "linoria"
-						do
-							local __rkLoad = function(__rkUrl)
-								local __rkOk, __rkRes = pcall(function()
-									return loadstring(game:HttpGet(__rkUrl))()
-								end)
-								if __rkOk and type(__rkRes) == "table" and __rkRes.CreateWindow then
-									return __rkRes
-								end
-								return nil
-							end
-							__RKRealLib = __rkLoad("https://raw.githubusercontent.com/linoriaapi/linorialib/main/library.lua")
-							if not __RKRealLib then
-								__RKBackend = "rayfield"
-								__RKRealLib = __rkLoad("https://siriuscorp.github.io/Rayfield/")
-							end
-							if not __RKRealLib then
-								__RKBackend = "rayfield"
-								__RKRealLib = __rkLoad("https://raw.githubusercontent.com/sirius3521/Rayfield/master/Source.lua")
-							end
-						end
-						local function __rkVal(__rkA, __rkB)
-							if __rkB == nil then
-								return __rkA
-							end
-							return __rkB
-						end
-						local function __rkProxyObj(__rkRaw, __rkIsRayfield)
-							local __rkProxy = {}
-							local function __rkSetValue(__rkA, __rkB)
-								local __rkV = __rkVal(__rkA, __rkB)
-								if __rkIsRayfield then
-									pcall(function()
-										__rkRaw:Set(__rkV)
-									end)
-								elseif __rkRaw.SetValue then
-									__rkRaw:SetValue(__rkV)
-								end
-							end
-							__rkProxy.SetValue = __rkSetValue
-							__rkProxy.Set = __rkSetValue
-							__rkProxy.SetStage = function(__rkA, __rkB)
-								__rkSetValue(__rkVal(__rkA, __rkB) == true)
-							end
-							__rkProxy.Refresh = function(__rkA, __rkB)
-								local __rkV = __rkVal(__rkA, __rkB) or {}
-								if __rkIsRayfield then
-									pcall(function()
-										__rkRaw:Refresh(__rkV)
-									end)
-								elseif __rkRaw.SetValues then
-									__rkRaw:SetValues(__rkV)
-								end
-							end
-							__rkProxy.GetNewList = __rkProxy.Refresh
-							return __rkProxy
-						end
-						local function __rkWrapLinoriaGB(__rkGb)
-							local __rkP = {}
-							function __rkP:AddToggle(__rkIdx, __rkOpts)
-								__rkOpts = __rkOpts or __rkIdx
-								return __rkProxyObj(__rkGb:AddToggle(__rkIdx, {
-									Text = __rkOpts.Title or __rkOpts.Name or __rkIdx,
-									Tooltip = __rkOpts.Desc or __rkOpts.Description,
-									Default = __rkOpts.Default or false,
-									Callback = __rkOpts.Callback or function() end,
-								}), false)
-							end
-							function __rkP:AddButton(__rkOpts)
-								__rkOpts = __rkOpts or {}
-								return __rkGb:AddButton({
-									Text = __rkOpts.Title or __rkOpts.Name or "Button",
-									Func = __rkOpts.Callback or function() end,
-									Tooltip = __rkOpts.Desc or __rkOpts.Description,
-								})
-							end
-							function __rkP:AddSlider(__rkIdx, __rkOpts)
-								__rkOpts = __rkOpts or __rkIdx
-								return __rkProxyObj(__rkGb:AddSlider(__rkIdx, {
-									Text = __rkOpts.Title or __rkOpts.Name or __rkIdx,
-									Min = __rkOpts.Min or 0,
-									Max = __rkOpts.Max or 100,
-									Default = __rkOpts.Default or 0,
-									Rounding = __rkOpts.Rounding or 0,
-									Callback = __rkOpts.Callback or function() end,
-								}), false)
-							end
-							function __rkP:AddDropdown(__rkIdx, __rkOpts)
-								__rkOpts = __rkOpts or __rkIdx
-								return __rkProxyObj(__rkGb:AddDropdown(__rkIdx, {
-									Text = __rkOpts.Title or __rkOpts.Name or __rkIdx,
-									Values = __rkOpts.Values or __rkOpts.Options or {},
-									Default = __rkOpts.Default,
-									Multi = __rkOpts.Multi or false,
-									Callback = __rkOpts.Callback or function() end,
-								}), false)
-							end
-							function __rkP:AddInput(__rkIdx, __rkOpts)
-								__rkOpts = __rkOpts or __rkIdx
-								return __rkProxyObj(__rkGb:AddInput(__rkIdx, {
-									Text = __rkOpts.Title or __rkOpts.Name or __rkIdx,
-									Placeholder = __rkOpts.Placeholder or "",
-									Callback = __rkOpts.Callback or function() end,
-								}), false)
-							end
-							function __rkP:AddLabel(__rkText)
-								return __rkGb:AddLabel(__rkText)
-							end
-							return __rkP
-						end
-						local function __rkWrapRayfieldGB(__rkTab)
-							local __rkP = {}
-							function __rkP:AddToggle(__rkIdx, __rkOpts)
-								__rkOpts = __rkOpts or __rkIdx
-								return __rkProxyObj(__rkTab:CreateToggle({
-									Name = __rkOpts.Title or __rkOpts.Name or __rkIdx,
-									CurrentValue = __rkOpts.Default or false,
-									Flag = __rkIdx,
-									Callback = __rkOpts.Callback or function() end,
-								}), true)
-							end
-							function __rkP:AddButton(__rkOpts)
-								__rkOpts = __rkOpts or {}
-								return __rkTab:CreateButton({
-									Name = __rkOpts.Title or __rkOpts.Name or "Button",
-									Callback = __rkOpts.Callback or function() end,
-								})
-							end
-							function __rkP:AddSlider(__rkIdx, __rkOpts)
-								__rkOpts = __rkOpts or __rkIdx
-								return __rkProxyObj(__rkTab:CreateSlider({
-									Name = __rkOpts.Title or __rkOpts.Name or __rkIdx,
-									Range = { __rkOpts.Min or 0, __rkOpts.Max or 100 },
-									Increment = __rkOpts.Increase or 1,
-									Suffix = "",
-									CurrentValue = __rkOpts.Default or 0,
-									Flag = __rkIdx,
-									Callback = __rkOpts.Callback or function() end,
-								}), true)
-							end
-							function __rkP:AddDropdown(__rkIdx, __rkOpts)
-								__rkOpts = __rkOpts or __rkIdx
-								local __rkCur = __rkOpts.Default
-								if __rkOpts.Multi then
-									if type(__rkCur) ~= "table" then
-										__rkCur = {}
-									end
-								elseif type(__rkCur) == "table" then
-									__rkCur = __rkCur[1]
-								end
-								return __rkProxyObj(__rkTab:CreateDropdown({
-									Name = __rkOpts.Title or __rkOpts.Name or __rkIdx,
-									Options = __rkOpts.Values or __rkOpts.Options or {},
-									CurrentOption = __rkCur,
-									MultipleOptions = __rkOpts.Multi or false,
-									Flag = __rkIdx,
-									Callback = __rkOpts.Callback or function() end,
-								}), true)
-							end
-							function __rkP:AddInput(__rkIdx, __rkOpts)
-								__rkOpts = __rkOpts or __rkIdx
-								return __rkProxyObj(__rkTab:CreateInput({
-									Name = __rkOpts.Title or __rkOpts.Name or __rkIdx,
-									PlaceholderText = __rkOpts.Placeholder or "",
-									RemoveTextAfterFocusLost = false,
-									Flag = __rkIdx,
-									Callback = __rkOpts.Callback or function() end,
-								}), true)
-							end
-							function __rkP:AddLabel(__rkText)
-								local __rkRaw = __rkTab:CreateLabel(__rkText)
-								return {
-									SetText = function(__rkA, __rkB)
-										local __rkV = __rkVal(__rkA, __rkB)
-										pcall(function()
-											if __rkRaw.Set then
-												__rkRaw:Set(__rkV)
-											end
-										end)
-									end,
-								}
-							end
-							return __rkP
-						end
-						spilled.lib = {}
-						function spilled.lib:CreateWindow(__rkCfg)
-							if not __RKRealLib then
-								error("[RealKid] UI library failed to load (linoria + rayfield unreachable)")
-							end
-							__rkCfg = __rkCfg or {}
-							if __RKBackend == "rayfield" then
-								local __rkWin = __RKRealLib:CreateWindow({
-									Name = __rkCfg.Title or "RealKid Hub",
-									LoadingTitle = __rkCfg.Title or "RealKid Hub",
-									LoadingSubtitle = __rkCfg.Desc or "",
-									ConfigurationSaving = { Enabled = false },
-								})
-								local __rkWinProxy = {}
-								function __rkWinProxy:AddTab(__rkName)
-									local __rkTabName = type(__rkName) == "table" and (__rkName.Title or __rkName.Name) or __rkName
-									local __rkTab = __rkWin:CreateTab(tostring(__rkTabName or "Tab"))
-									local __rkGb = __rkWrapRayfieldGB(__rkTab)
-									local __rkTabProxy = {}
-									function __rkTabProxy:AddLeftGroupbox(__rkSec)
-										pcall(function()
-											__rkTab:CreateSection(__rkSec)
-										end)
-										return __rkGb
-									end
-									__rkTabProxy.AddRightGroupbox = __rkTabProxy.AddLeftGroupbox
-									return __rkTabProxy
-								end
-								return __rkWinProxy
-							end
-							local __rkWin = __RKRealLib:CreateWindow({
-								Title = __rkCfg.Title or "RealKid Hub",
-								Center = true,
-								AutoShow = true,
-							})
-							local __rkWinProxy = {}
-							function __rkWinProxy:AddTab(__rkName)
-								local __rkTabName = type(__rkName) == "table" and (__rkName.Title or __rkName.Name) or __rkName
-								local __rkTab = __rkWin:AddTab({ Name = tostring(__rkTabName or "Tab") })
-								local __rkTabProxy = {}
-								function __rkTabProxy:AddLeftGroupbox(__rkSec)
-									return __rkWrapLinoriaGB(__rkTab:AddLeftGroupbox(__rkSec))
-								end
-								__rkTabProxy.AddRightGroupbox = __rkTabProxy.AddLeftGroupbox
-								return __rkTabProxy
-							end
-							return __rkWinProxy
-						end
-						function spilled.lib:Notify(__rkCfg)
-							__rkCfg = __rkCfg or {}
-							local __rkText = __rkCfg.Title or ""
-							if __rkCfg.Desc or __rkCfg.Content then
-								__rkText = __rkText .. "\n" .. (__rkCfg.Desc or __rkCfg.Content)
-							end
-							local __rkDur = __rkCfg.Duration or 3
-							pcall(function()
-								if __RKBackend == "rayfield" then
-									__RKRealLib:Notify({ Title = __rkCfg.Title or "", Content = __rkCfg.Desc or __rkCfg.Content or "", Duration = __rkDur })
-								else
-									__RKRealLib:Notify(__rkText, __rkDur)
-								end
-							end)
-						end
-						-- __RK_UI_ADAPTER_END__
 						temp_local_s_1 = getgenv()
 
 						do
