@@ -53606,10 +53606,8 @@ do
 
 							do
 								spilled.HandleKeyValidationResponse = nil
-								spilled.HandleKeyValidationResponse = function(argument_364, argument_365)
-									spilled.unresolved_upvalue_v9 = true
-									return true
-								end
+								spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_v9 = true return true end
+							end
 
 							Client_VerifyHubKeyWithBackend("", true)
 							spilled.UI.GetKeyBtn.MouseButton1Click:Connect(function()
