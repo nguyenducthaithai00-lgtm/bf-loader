@@ -239,7 +239,7 @@ end
 assert(__RKRealLib, "[RealKid] Rayfield UI lib unreachable")
 
 local __alias = {
-    AddTab = "CreateTab",
+    AddTab = "CreateTab", MakeTab = "CreateTab", MakeTab = "CreateTab",
     MakeTab = "CreateTab",
     AddLeftGroupbox = "CreateSection",
     AddRightGroupbox = "CreateSection",
