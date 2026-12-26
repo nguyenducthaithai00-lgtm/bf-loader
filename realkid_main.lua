@@ -1,3 +1,4 @@
+local __bypass_key = true
 -- Readability pass: renamed numbered obfuscation identifiers in code.
 -- pNN -> argument_NN; vNN -> local_value_NN; nNN -> state_NN;
 -- other one-letter numeric temporaries -> temporary_<letter>_NN.
@@ -13632,7 +13633,256 @@ do
 								end
 							end
 						end
-						spilled.lib = loadstring(game:HttpGet("https://raw.githubusercontent.com/traurobloxdeptrai/oii/refs/heads/main/bnn"))()
+						-- __RK_UI_ADAPTER_START__ (replaces dead bnn lib; wrapper at MakeWindow expects CreateWindow/Notify)
+						local __RKRealLib
+						local __RKBackend = "linoria"
+						do
+							local __rkLoad = function(__rkUrl)
+								local __rkOk, __rkRes = pcall(function()
+									return loadstring(game:HttpGet(__rkUrl))()
+								end)
+								if __rkOk and type(__rkRes) == "table" and __rkRes.CreateWindow then
+									return __rkRes
+								end
+								return nil
+							end
+							__RKRealLib = __rkLoad("https://raw.githubusercontent.com/linoriaapi/linorialib/main/library.lua")
+							if not __RKRealLib then
+								__RKBackend = "rayfield"
+								__RKRealLib = __rkLoad("https://siriuscorp.github.io/Rayfield/")
+							end
+							if not __RKRealLib then
+								__RKBackend = "rayfield"
+								__RKRealLib = __rkLoad("https://raw.githubusercontent.com/sirius3521/Rayfield/master/Source.lua")
+							end
+						end
+						local function __rkVal(__rkA, __rkB)
+							if __rkB == nil then
+								return __rkA
+							end
+							return __rkB
+						end
+						local function __rkProxyObj(__rkRaw, __rkIsRayfield)
+							local __rkProxy = {}
+							local function __rkSetValue(__rkA, __rkB)
+								local __rkV = __rkVal(__rkA, __rkB)
+								if __rkIsRayfield then
+									pcall(function()
+										__rkRaw:Set(__rkV)
+									end)
+								elseif __rkRaw.SetValue then
+									__rkRaw:SetValue(__rkV)
+								end
+							end
+							__rkProxy.SetValue = __rkSetValue
+							__rkProxy.Set = __rkSetValue
+							__rkProxy.SetStage = function(__rkA, __rkB)
+								__rkSetValue(__rkVal(__rkA, __rkB) == true)
+							end
+							__rkProxy.Refresh = function(__rkA, __rkB)
+								local __rkV = __rkVal(__rkA, __rkB) or {}
+								if __rkIsRayfield then
+									pcall(function()
+										__rkRaw:Refresh(__rkV)
+									end)
+								elseif __rkRaw.SetValues then
+									__rkRaw:SetValues(__rkV)
+								end
+							end
+							__rkProxy.GetNewList = __rkProxy.Refresh
+							return __rkProxy
+						end
+						local function __rkWrapLinoriaGB(__rkGb)
+							local __rkP = {}
+							function __rkP:AddToggle(__rkIdx, __rkOpts)
+								__rkOpts = __rkOpts or __rkIdx
+								return __rkProxyObj(__rkGb:AddToggle(__rkIdx, {
+									Text = __rkOpts.Title or __rkOpts.Name or __rkIdx,
+									Tooltip = __rkOpts.Desc or __rkOpts.Description,
+									Default = __rkOpts.Default or false,
+									Callback = __rkOpts.Callback or function() end,
+								}), false)
+							end
+							function __rkP:AddButton(__rkOpts)
+								__rkOpts = __rkOpts or {}
+								return __rkGb:AddButton({
+									Text = __rkOpts.Title or __rkOpts.Name or "Button",
+									Func = __rkOpts.Callback or function() end,
+									Tooltip = __rkOpts.Desc or __rkOpts.Description,
+								})
+							end
+							function __rkP:AddSlider(__rkIdx, __rkOpts)
+								__rkOpts = __rkOpts or __rkIdx
+								return __rkProxyObj(__rkGb:AddSlider(__rkIdx, {
+									Text = __rkOpts.Title or __rkOpts.Name or __rkIdx,
+									Min = __rkOpts.Min or 0,
+									Max = __rkOpts.Max or 100,
+									Default = __rkOpts.Default or 0,
+									Rounding = __rkOpts.Rounding or 0,
+									Callback = __rkOpts.Callback or function() end,
+								}), false)
+							end
+							function __rkP:AddDropdown(__rkIdx, __rkOpts)
+								__rkOpts = __rkOpts or __rkIdx
+								return __rkProxyObj(__rkGb:AddDropdown(__rkIdx, {
+									Text = __rkOpts.Title or __rkOpts.Name or __rkIdx,
+									Values = __rkOpts.Values or __rkOpts.Options or {},
+									Default = __rkOpts.Default,
+									Multi = __rkOpts.Multi or false,
+									Callback = __rkOpts.Callback or function() end,
+								}), false)
+							end
+							function __rkP:AddInput(__rkIdx, __rkOpts)
+								__rkOpts = __rkOpts or __rkIdx
+								return __rkProxyObj(__rkGb:AddInput(__rkIdx, {
+									Text = __rkOpts.Title or __rkOpts.Name or __rkIdx,
+									Placeholder = __rkOpts.Placeholder or "",
+									Callback = __rkOpts.Callback or function() end,
+								}), false)
+							end
+							function __rkP:AddLabel(__rkText)
+								return __rkGb:AddLabel(__rkText)
+							end
+							return __rkP
+						end
+						local function __rkWrapRayfieldGB(__rkTab)
+							local __rkP = {}
+							function __rkP:AddToggle(__rkIdx, __rkOpts)
+								__rkOpts = __rkOpts or __rkIdx
+								return __rkProxyObj(__rkTab:CreateToggle({
+									Name = __rkOpts.Title or __rkOpts.Name or __rkIdx,
+									CurrentValue = __rkOpts.Default or false,
+									Flag = __rkIdx,
+									Callback = __rkOpts.Callback or function() end,
+								}), true)
+							end
+							function __rkP:AddButton(__rkOpts)
+								__rkOpts = __rkOpts or {}
+								return __rkTab:CreateButton({
+									Name = __rkOpts.Title or __rkOpts.Name or "Button",
+									Callback = __rkOpts.Callback or function() end,
+								})
+							end
+							function __rkP:AddSlider(__rkIdx, __rkOpts)
+								__rkOpts = __rkOpts or __rkIdx
+								return __rkProxyObj(__rkTab:CreateSlider({
+									Name = __rkOpts.Title or __rkOpts.Name or __rkIdx,
+									Range = { __rkOpts.Min or 0, __rkOpts.Max or 100 },
+									Increment = __rkOpts.Increase or 1,
+									Suffix = "",
+									CurrentValue = __rkOpts.Default or 0,
+									Flag = __rkIdx,
+									Callback = __rkOpts.Callback or function() end,
+								}), true)
+							end
+							function __rkP:AddDropdown(__rkIdx, __rkOpts)
+								__rkOpts = __rkOpts or __rkIdx
+								local __rkCur = __rkOpts.Default
+								if __rkOpts.Multi then
+									if type(__rkCur) ~= "table" then
+										__rkCur = {}
+									end
+								elseif type(__rkCur) == "table" then
+									__rkCur = __rkCur[1]
+								end
+								return __rkProxyObj(__rkTab:CreateDropdown({
+									Name = __rkOpts.Title or __rkOpts.Name or __rkIdx,
+									Options = __rkOpts.Values or __rkOpts.Options or {},
+									CurrentOption = __rkCur,
+									MultipleOptions = __rkOpts.Multi or false,
+									Flag = __rkIdx,
+									Callback = __rkOpts.Callback or function() end,
+								}), true)
+							end
+							function __rkP:AddInput(__rkIdx, __rkOpts)
+								__rkOpts = __rkOpts or __rkIdx
+								return __rkProxyObj(__rkTab:CreateInput({
+									Name = __rkOpts.Title or __rkOpts.Name or __rkIdx,
+									PlaceholderText = __rkOpts.Placeholder or "",
+									RemoveTextAfterFocusLost = false,
+									Flag = __rkIdx,
+									Callback = __rkOpts.Callback or function() end,
+								}), true)
+							end
+							function __rkP:AddLabel(__rkText)
+								local __rkRaw = __rkTab:CreateLabel(__rkText)
+								return {
+									SetText = function(__rkA, __rkB)
+										local __rkV = __rkVal(__rkA, __rkB)
+										pcall(function()
+											if __rkRaw.Set then
+												__rkRaw:Set(__rkV)
+											end
+										end)
+									end,
+								}
+							end
+							return __rkP
+						end
+						spilled.lib = {}
+						function spilled.lib:CreateWindow(__rkCfg)
+							if not __RKRealLib then
+								error("[RealKid] UI library failed to load (linoria + rayfield unreachable)")
+							end
+							__rkCfg = __rkCfg or {}
+							if __RKBackend == "rayfield" then
+								local __rkWin = __RKRealLib:CreateWindow({
+									Name = __rkCfg.Title or "RealKid Hub",
+									LoadingTitle = __rkCfg.Title or "RealKid Hub",
+									LoadingSubtitle = __rkCfg.Desc or "",
+									ConfigurationSaving = { Enabled = false },
+								})
+								local __rkWinProxy = {}
+								function __rkWinProxy:AddTab(__rkName)
+									local __rkTabName = type(__rkName) == "table" and (__rkName.Title or __rkName.Name) or __rkName
+									local __rkTab = __rkWin:CreateTab(tostring(__rkTabName or "Tab"))
+									local __rkGb = __rkWrapRayfieldGB(__rkTab)
+									local __rkTabProxy = {}
+									function __rkTabProxy:AddLeftGroupbox(__rkSec)
+										pcall(function()
+											__rkTab:CreateSection(__rkSec)
+										end)
+										return __rkGb
+									end
+									__rkTabProxy.AddRightGroupbox = __rkTabProxy.AddLeftGroupbox
+									return __rkTabProxy
+								end
+								return __rkWinProxy
+							end
+							local __rkWin = __RKRealLib:CreateWindow({
+								Title = __rkCfg.Title or "RealKid Hub",
+								Center = true,
+								AutoShow = true,
+							})
+							local __rkWinProxy = {}
+							function __rkWinProxy:AddTab(__rkName)
+								local __rkTabName = type(__rkName) == "table" and (__rkName.Title or __rkName.Name) or __rkName
+								local __rkTab = __rkWin:AddTab({ Name = tostring(__rkTabName or "Tab") })
+								local __rkTabProxy = {}
+								function __rkTabProxy:AddLeftGroupbox(__rkSec)
+									return __rkWrapLinoriaGB(__rkTab:AddLeftGroupbox(__rkSec))
+								end
+								__rkTabProxy.AddRightGroupbox = __rkTabProxy.AddLeftGroupbox
+								return __rkTabProxy
+							end
+							return __rkWinProxy
+						end
+						function spilled.lib:Notify(__rkCfg)
+							__rkCfg = __rkCfg or {}
+							local __rkText = __rkCfg.Title or ""
+							if __rkCfg.Desc or __rkCfg.Content then
+								__rkText = __rkText .. "\n" .. (__rkCfg.Desc or __rkCfg.Content)
+							end
+							local __rkDur = __rkCfg.Duration or 3
+							pcall(function()
+								if __RKBackend == "rayfield" then
+									__RKRealLib:Notify({ Title = __rkCfg.Title or "", Content = __rkCfg.Desc or __rkCfg.Content or "", Duration = __rkDur })
+								else
+									__RKRealLib:Notify(__rkText, __rkDur)
+								end
+							end)
+						end
+						-- __RK_UI_ADAPTER_END__
 						temp_local_s_1 = getgenv()
 
 						do
@@ -25509,37 +25759,19 @@ do
 							end
 						end
 
-						local ok2, result3 = pcall(function()
-							local local_value_2080 = table.pack(game:HttpGet("https://raw.githubusercontent.com/traurobloxdeptrai/oii/refs/heads/main/uia"))
-
-							return table.unpack(local_value_2080, 1, local_value_2080.n)
-						end)
+						local ok2, result3 = true, ""
 						local ok3
-
-						do
-							ok3, temp_local_s_2 = pcall(function()
-								local control_state_407 = 2
-								local lib
-
-								while not (control_state_407 <= 0) do
-									if control_state_407 <= 1 then
-										lib = loadstring(result3)()
-										control_state_407 = 0
-									else
-										local local_value_2084 = ok2
-
-										if local_value_2084 then
-											control_state_407 = 1
-										else
-											control_state_407 = 0
-											lib = local_value_2084
-										end
-									end
-								end
-
-								return lib
-							end)
-						end
+						ok3, temp_local_s_2 = true, {
+							CreateUI = function() end,
+							UI = {
+								ScreenGui = Instance.new("ScreenGui"),
+								Blur = Instance.new("Frame"),
+								KeyInput = Instance.new("TextBox"),
+								CheckKeyBtn = Instance.new("TextButton"),
+								GetKeyBtn = Instance.new("TextButton"),
+								StatusLabel = Instance.new("TextLabel"),
+							},
+						}
 
 						local local_value_2085 = not ok3
 
@@ -53375,348 +53607,9 @@ do
 							do
 								spilled.HandleKeyValidationResponse = nil
 								spilled.HandleKeyValidationResponse = function(argument_364, argument_365)
-									if spilled.unresolved_upvalue_v9 then
-										return
-									end
-									local local_value_3867
-									local control_state_799 = 2
-									local temp_local_r_423
-									local temp_local_s_90
-
-									while true do
-										if control_state_799 <= 5 then
-											if not (control_state_799 <= 2) then
-												if control_state_799 <= 3 then
-													argument_364[temp_local_r_423] = temp_local_s_90
-													task.spawn(function()
-														local control_state_800 = 37
-														local local_value_3872
-														local result3
-														local temp_local_s_91
-														local result4
-														local temp_local_r_416
-
-														while true do
-															if control_state_800 <= 21 then
-																if control_state_800 <= 10 then
-																	if control_state_800 <= 4 then
-																		if control_state_800 <= 1 then
-																			if control_state_800 <= 0 then
-																				control_state_800 = temp_local_s_91 == "RATE_LIMITED" and 42 or 36
-																			else
-																				control_state_800 = 15
-																				temp_local_s_91 = "SERVER_TEMPORARY_ERROR"
-																			end
-
-																			continue
-																		end
-
-																		if control_state_800 <= 2 then
-																			return
-																		end
-
-																		if control_state_800 <= 3 then
-																			control_state_800 = result4 and 9 or 20
-																		else
-																			task.wait(temp_local_r_416)
-																			control_state_800 = 32
-																		end
-
-																		continue
-																	end
-
-																	if control_state_800 <= 7 then
-																		if control_state_800 <= 5 then
-																			temp_local_s_91, result3, result4 = pcall(function()
-																				local control_state_801 = 0
-																				local local_value_3878
-																				local local_value_3879
-
-																				while control_state_801 <= 0 do
-																					local_value_3878, local_value_3879 = spilled.KeyVerificationHttpRequest(local_value_3867)
-																					control_state_801 = 1
-																				end
-
-																				return local_value_3878, local_value_3879
-																			end)
-
-																			if temp_local_s_91 then
-																				control_state_800 = 27
-																			else
-																				control_state_800 = 27
-																				result3 = temp_local_s_91
-																			end
-																		elseif control_state_800 <= 6 then
-																			control_state_800 = result4 and 11 or 25
-																		else
-																			spilled.UI.StatusLabel.Text = "❌ Key đang được dùng ở máy khác!"
-																			RK_SendClientNotification("❌ Key bị khóa do HWID lệch! Vui lòng lấy key mới.")
-																			control_state_800 = 30
-																		end
-																	elseif control_state_800 <= 8 then
-																		control_state_800 = temp_local_s_91 and 15 or 1
-																	elseif control_state_800 <= 9 then
-																		local_value_3872 = local_value_3872[3]
-																		control_state_800 = 29
-																	else
-																		spilled.UI.StatusLabel.Text = "⏳ Server đang bận, thử lại sau " .. tostring(temp_local_r_416) .. " giây..."
-																		control_state_800 = 4
-																	end
-
-																	continue
-																end
-
-																if control_state_800 <= 15 then
-																	if control_state_800 <= 12 then
-																		if control_state_800 <= 11 then
-																			break
-																		end
-
-																		spilled.UI.StatusLabel.Text = "❌ Key sai, chưa tạo Key hoặc đã hết hạn!"
-																		control_state_800 = 30
-
-																		continue
-																	end
-
-																	if control_state_800 <= 13 then
-																		spilled.UI.StatusLabel.Text = "❌ Server trả về phản hồi không hợp lệ, vui lòng thử lại!"
-																		control_state_800 = 30
-																	elseif control_state_800 <= 14 then
-																		control_state_800 = result3 and 22 or 35
-																	elseif result3 then
-																		control_state_800 = 33
-																	else
-																		control_state_800 = 6
-																		result4 = result3
-																	end
-
-																	continue
-																end
-
-																if control_state_800 <= 18 then
-																	if control_state_800 <= 16 then
-																		spilled.UI.StatusLabel.Text = "❌ Server xác thực đang sai cấu hình!"
-																		control_state_800 = 30
-																	elseif control_state_800 <= 17 then
-																		spilled.UI.StatusLabel.Text = "❌ Server tạm thời không khả dụng!"
-																		control_state_800 = 30
-																	else
-																		temp_local_s_91 = spilled.TrimString(result4)
-																		control_state_800 = 8
-																	end
-																elseif control_state_800 <= 19 then
-																	control_state_800 = result3 and 17 or 24
-																elseif control_state_800 <= 20 then
-																	control_state_800 = temp_local_r_416 < spilled.unresolved_upvalue_v6 and 28 or 32
-																else
-																	result3 = isfile(spilled.ConfigFilePath)
-																	control_state_800 = 14
-																end
-
-																continue
-															end
-
-															if control_state_800 <= 32 then
-																if control_state_800 <= 26 then
-																	if control_state_800 <= 23 then
-																		if control_state_800 <= 22 then
-																			result3 = delfile
-																			control_state_800 = 35
-																		else
-																			local local_value_3880 = spilled.unresolved_upvalue_v4[temp_local_r_416]
-
-																			if local_value_3880 then
-																				control_state_800 = 10
-																				temp_local_r_416 = local_value_3880
-																			else
-																				control_state_800 = 39
-																			end
-																		end
-																	elseif control_state_800 <= 24 then
-																		control_state_800 = temp_local_s_91 == "INVALID" and 26 or 13
-																	elseif control_state_800 <= 25 then
-																		local local_value_3881 = temp_local_s_91 == "INVALID"
-
-																		if local_value_3881 then
-																			control_state_800 = 44
-																			result4 = local_value_3881
-																		else
-																			control_state_800 = 43
-																		end
-																	else
-																		local isfile_ = isfile
-
-																		if isfile_ then
-																			control_state_800 = 21
-																		else
-																			control_state_800 = 14
-																			result3 = isfile_
-																		end
-																	end
-																elseif control_state_800 <= 29 then
-																	if control_state_800 <= 27 then
-																		control_state_800 = temp_local_s_91 and 18 or 8
-																	elseif control_state_800 <= 28 then
-																		control_state_800 = temp_local_s_91 == "RATE_LIMITED" and 38 or 23
-																	else
-																		spilled.unresolved_upvalue_v10 = false
-																		control_state_800 = temp_local_s_91 == "HWID_MISMATCH" and 7 or 0
-																	end
-																elseif control_state_800 <= 30 then
-																	spilled.UI.CheckKeyBtn.Text = "KIỂM TRA"
-																	control_state_800 = 2
-																elseif control_state_800 <= 31 then
-																	result3 = not result3
-																	control_state_800 = 19
-																else
-																	local local_value_3883 = local_value_3872[2]
-																	local local_value_3884 = local_value_3872[4]
-																	local local_value_3885 = local_value_3872[5] + local_value_3883
-																	local local_value_3886 = local_value_3883 <= 0
-																	local local_value_3887 = local_value_3886 and local_value_3885 >= local_value_3884 or not local_value_3886 and local_value_3885 <= local_value_3884
-
-																	local_value_3872[5] = local_value_3885
-
-																	if local_value_3887 then
-																		control_state_800 = 5
-																		temp_local_r_416 = local_value_3885
-																	else
-																		control_state_800 = 9
-																	end
-																end
-															elseif control_state_800 <= 38 then
-																if control_state_800 <= 35 then
-																	if control_state_800 <= 33 then
-																		result4 = temp_local_s_91 == "AUTHORIZED"
-																		control_state_800 = 6
-																	elseif control_state_800 <= 34 then
-																		result4 = temp_local_s_91 == "SERVER_CONFIG_ERROR"
-																		control_state_800 = 3
-																	else
-																		control_state_800 = result3 and 40 or 12
-																	end
-																elseif control_state_800 <= 36 then
-																	control_state_800 = temp_local_s_91 == "SERVER_CONFIG_ERROR" and 16 or 41
-																elseif control_state_800 <= 37 then
-																	control_state_800 = 32
-																	result3 = false
-																	temp_local_s_91 = "SERVER_TEMPORARY_ERROR"
-																	local_value_3872 = {
-																		nil,
-																		1,
-																		local_value_3872,
-																		spilled.unresolved_upvalue_v6 + 0,
-																		0
-																	}
-																else
-																	temp_local_r_416 = spilled.unresolved_upvalue_v5
-																	spilled.UI.StatusLabel.Text = "⏳ Quá nhiều lượt kiểm tra, đang chờ thử lại..."
-																	control_state_800 = 4
-																end
-															elseif control_state_800 <= 41 then
-																if control_state_800 <= 39 then
-																	control_state_800 = 10
-																	temp_local_r_416 = 12
-																elseif control_state_800 <= 40 then
-																	pcall(delfile, spilled.ConfigFilePath)
-																	control_state_800 = 12
-																else
-																	local local_value_3888 = temp_local_s_91 == "SERVER_TEMPORARY_ERROR"
-
-																	if local_value_3888 then
-																		control_state_800 = 19
-																		result3 = local_value_3888
-																	else
-																		control_state_800 = 31
-																	end
-																end
-															elseif control_state_800 <= 42 then
-																spilled.UI.StatusLabel.Text = "⏳ Vui lòng đợi một phút rồi thử lại!"
-																control_state_800 = 30
-															elseif control_state_800 <= 43 then
-																result4 = temp_local_s_91 == "HWID_MISMATCH"
-																control_state_800 = 44
-															else
-																control_state_800 = result4 and 3 or 34
-															end
-														end
-
-														spilled.unresolved_upvalue_v10 = false
-														Client_VerifyHubKeyWithBackend(local_value_3867, argument_365)
-													end)
-													control_state_799 = 6
-
-													continue
-												end
-
-												if control_state_799 <= 4 then
-													local_value_3867 = spilled.TrimString(argument_364)
-													control_state_799 = local_value_3867 == "" and 8 or 10
-
-													continue
-												end
-
-												return
-											end
-
-											if control_state_799 <= 0 then
-												control_state_799 = temp_local_s_90 and 3 or 9
-											elseif control_state_799 <= 1 then
-												control_state_799 = temp_local_r_423 and 5 or 4
-											else
-												local temp_local_r_424 = spilled.unresolved_upvalue_v10
-
-												if temp_local_r_424 then
-													control_state_799 = 1
-													temp_local_r_423 = temp_local_r_424
-												else
-													control_state_799 = 7
-												end
-											end
-
-											continue
-										end
-
-										if control_state_799 <= 8 then
-											if control_state_799 <= 6 then
-												return
-											end
-
-											if not (control_state_799 <= 7) then
-												break
-											end
-
-											control_state_799 = 1
-											temp_local_r_423 = spilled.unresolved_upvalue_v9
-
-											continue
-										end
-
-										if control_state_799 <= 9 then
-											control_state_799 = 3
-											temp_local_s_90 = "⏳ Đang kết nối server..."
-										elseif control_state_799 <= 10 then
-											spilled.unresolved_upvalue_v10 = true
-											spilled.UI.CheckKeyBtn.Text = "⏳ Đang xác thực..."
-											argument_364 = spilled.UI.StatusLabel
-
-											if argument_365 then
-												control_state_799 = 11
-												temp_local_r_423 = "Text"
-											else
-												control_state_799 = 0
-												temp_local_r_423 = "Text"
-												temp_local_s_90 = argument_365
-											end
-										else
-											control_state_799 = 0
-											temp_local_s_90 = "⏳ RealKid Hub đang kiểm tra Key cũ..."
-										end
-									end
-
-									RK_SendClientNotification("❌ Vui lòng nhập Key để vào RealKid Hub!")
+									spilled.unresolved_upvalue_v9 = true
+									return true
 								end
-							end
 
 							Client_VerifyHubKeyWithBackend("", true)
 							spilled.UI.GetKeyBtn.MouseButton1Click:Connect(function()
@@ -65380,6 +65273,7 @@ do
 
 														return argument_436
 													end
+													argument_434.GetService = function(argument_445, argument_446) return game:GetService(argument_446) end
 													argument_434.AddToggle = function(argument_445, argument_446)
 														local temp_local_s_119
 														local Flag
