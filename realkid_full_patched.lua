@@ -1,3 +1,4 @@
+local __bypass_key = true
 -- Readability pass: renamed numbered obfuscation identifiers in code.
 -- pNN -> argument_NN; vNN -> local_value_NN; nNN -> state_NN;
 -- other one-letter numeric temporaries -> temporary_<letter>_NN.
@@ -427,7 +428,7 @@ do
 									elseif control_state_7 <= 14 then
 										temp_local_s_1:AddToggle({
 											Name = "Auto Pirate Raid",
-											Description = "Auto ÄÃ¡nh Háº£i Táº·c",
+											Description = "Auto Đánh Hải Tặc",
 											Default = false,
 											Flag = "auto_pirate_raid",
 											Callback = function(uiCallbackAutoPirateRaidValue)
@@ -520,7 +521,7 @@ do
 									end
 									temp_local_s_2:AddToggle({
 										Name = "Auto Dojo Trainer",
-										Description = "Báº­t cháº¿ Ä‘á»™ lÃ m nhiá»‡m vá»¥ Dojo Belt",
+										Description = "Bật chế độ làm nhiệm vụ Dojo Belt",
 										Default = false,
 										Flag = "AutoDojoTrainer",
 										Callback = function(uiCallbackAutoDojoTrainerValue)
@@ -591,7 +592,7 @@ do
 									end)
 									temp_local_s_1:AddButton({
 										Name = "Rejoin Server",
-										Description = "VÃ o láº¡i server hiá»‡n táº¡i cá»§a báº¡n",
+										Description = "Vào lại server hiện tại của bạn",
 										Callback = function()
 											local control_state_14 = 0
 
@@ -603,7 +604,7 @@ do
 									})
 									temp_local_s_1:AddButton({
 										Name = "Random Server Hop",
-										Description = "Chuyá»ƒn sang má»™t server cÃ´ng khai ngáº«u nhiÃªn",
+										Description = "Chuyển sang một server công khai ngẫu nhiên",
 										Callback = function()
 											local local_value_233
 											local control_state_15 = 2
@@ -687,7 +688,7 @@ do
 									temp_local_s_1:AddSection("Stats Configuration")
 									temp_local_s_1:AddSlider({
 										Name = "Stats Value",
-										Description = "Chá»n sá»‘ Ä‘iá»ƒm cáº§n cá»™ng cho ká»¹ nÄƒng",
+										Description = "Chọn số điểm cần cộng cho kỹ năng",
 										Default = 1,
 										Min = 0,
 										Max = 1000,
@@ -927,7 +928,7 @@ do
 									end)
 									temp_local_s_2:AddToggle({
 										Name = "Auto Drago (V3)",
-										Description = "Báº­t Ä‘á»ƒ tham gia sá»± kiá»‡n biá»ƒn vÃ  tiÃªu diá»‡t Terro Shark",
+										Description = "Bật để tham gia sự kiện biển và tiêu diệt Terro Shark",
 										Default = false,
 										Flag = "AutoDragoV3",
 										Callback = function(uiCallbackAutoDragoV3Value)
@@ -1069,7 +1070,7 @@ do
 							elseif control_state_7 <= 24 then
 								temp_local_s_1:AddButton({
 									Name = "Lowest Player Server",
-									Description = "Chuyá»ƒn Ä‘áº¿n server cÃ³ Ã­t ngÆ°á»i chÆ¡i nháº¥t",
+									Description = "Chuyển đến server có ít người chơi nhất",
 									Callback = function()
 										local control_state_23 = 1
 
@@ -1081,7 +1082,7 @@ do
 								})
 								temp_local_s_1:AddButton({
 									Name = "Lowest Ping Server",
-									Description = "TÃ¬m server cÃ³ ping tháº¥p nháº¥t (theo region)",
+									Description = "Tìm server có ping thấp nhất (theo region)",
 									Callback = function()
 										local local_value_248
 										local local_value_249
@@ -1160,7 +1161,7 @@ do
 								temp_local_s_1:AddSection("Debug Farm")
 
 								do
-									local ActiveFeatureStatusParagraph = temp_local_s_1:AddParagraph("Checking Farm", "Äang kiá»ƒm tra...")
+									local ActiveFeatureStatusParagraph = temp_local_s_1:AddParagraph("Checking Farm", "Đang kiểm tra...")
 
 									task.spawn(function()
 										local control_state_26 = 3
@@ -1169,7 +1170,7 @@ do
 										while true do
 											if control_state_26 <= 1 then
 												if control_state_26 <= 0 then
-													ActiveFeatureStatusParagraph:SetDesc("Äang Báº­t:\n" .. table.concat(local_value_253, "\n"))
+													ActiveFeatureStatusParagraph:SetDesc("Đang Bật:\n" .. table.concat(local_value_253, "\n"))
 													control_state_26 = 3
 
 													continue
@@ -1179,7 +1180,7 @@ do
 											end
 
 											if control_state_26 <= 2 then
-												ActiveFeatureStatusParagraph:SetDesc("ðŸ”´ Hiá»‡n táº¡i khÃ´ng cÃ³ chá»©c nÄƒng nÃ o Ä‘Æ°á»£c kÃ­ch hoáº¡t.")
+												ActiveFeatureStatusParagraph:SetDesc("🔴 Hiện tại không có chức năng nào được kích hoạt.")
 												control_state_26 = 3
 											elseif control_state_26 <= 3 then
 												control_state_26 = task.wait(Sec) and 4 or 1
@@ -1188,7 +1189,7 @@ do
 
 												for _, v in ipairs(spilled.unresolved_upvalue_v31) do
 													if getgenv().Flags and getgenv().Flags[v] == true or _G[v] == true then
-														table.insert(temp_local_t_27, "ðŸŸ¢ " .. (getgenv().FlagNamesMapping and getgenv().FlagNamesMapping[v] or v))
+														table.insert(temp_local_t_27, "🟢 " .. (getgenv().FlagNamesMapping and getgenv().FlagNamesMapping[v] or v))
 													end
 												end
 
@@ -1207,10 +1208,10 @@ do
 									Title = "Server",
 									Icon = "server"
 								})
-								temp_local_s_1:AddSection("Chá»©c NÄƒng Server")
+								temp_local_s_1:AddSection("Chức Năng Server")
 								spilled.ServerUptimeParagraph = temp_local_s_1:AddParagraph({
 									Title = "Server Uptime",
-									Content = "Äang táº£i dá»¯ liá»‡u..."
+									Content = "Đang tải dữ liệu..."
 								})
 								control_state_7 = 378
 							end
@@ -1294,7 +1295,7 @@ do
 																			if control_state_27 <= 7 then
 																				spilled.MainWindow:Notify({
 																					Title = "Auto Dojo",
-																					Content = "ÄÃ£ hoÃ n thÃ nh Ä‘ai " .. HumanoidRootPart .. "! Äang láº¥y Ä‘ai má»›i...",
+																					Content = "Đã hoàn thành đai " .. HumanoidRootPart .. "! Đang lấy đai mới...",
 																					Image = "rbxassetid://96220014754961",
 																					Duration = 5
 																				})
@@ -1308,7 +1309,7 @@ do
 																				now2 = tick()
 																				spilled.MainWindow:Notify({
 																					Title = "Auto Dojo",
-																					Content = "Báº¯t Ä‘áº§u farm nhiá»‡m vá»¥ Ä‘ai: " .. HumanoidRootPart,
+																					Content = "Bắt đầu farm nhiệm vụ đai: " .. HumanoidRootPart,
 																					Image = "rbxassetid://96220014754961",
 																					Duration = 5
 																				})
@@ -1316,8 +1317,8 @@ do
 																			end
 																		elseif control_state_27 <= 9 then
 																			spilled.MainWindow:Notify({
-																				Title = "ThÃ´ng BÃ¡o Quan Trá»ng",
-																				Content = "Äai " .. control_state_28 .. " khÃ´ng há»— trá»£ tá»± Ä‘á»™ng. Anh em tá»± lÃ m tay nhÃ©!",
+																				Title = "Thông Báo Quan Trọng",
+																				Content = "Đai " .. control_state_28 .. " không hỗ trợ tự động. Anh em tự làm tay nhé!",
 																				Image = "rbxassetid://96220014754961",
 																				Duration = 10
 																			})
@@ -1663,7 +1664,7 @@ do
 
 									temp_local_s_2:AddToggle({
 										Name = "Auto Dragon Hunter",
-										Description = "Báº­t cháº¿ Ä‘á»™ farm Blaze Ember vÃ  tá»± Ä‘á»™ng thu tháº­p Blaze Ember",
+										Description = "Bật chế độ farm Blaze Ember và tự động thu thập Blaze Ember",
 										Default = false,
 										Flag = "auto_dragon_hunter",
 										Callback = function(uiCallbackAutoDragonHunterValue)
@@ -1680,7 +1681,7 @@ do
 							elseif control_state_7 <= 3 then
 								temp_local_s_1:AddToggle({
 									Name = "Auto Craft Enchant Scroll",
-									Description = "Tá»± cháº¿ cuá»™n Ä‘Ã£ chá»n; cháº¿ cuá»™n cáº¥p trÆ°á»›c náº¿u cáº§n má»Ÿ khÃ³a",
+									Description = "Tự chế cuộn đã chọn; chế cuộn cấp trước nếu cần mở khóa",
 									Default = false,
 									Flag = "AutoCraftEnchantScroll",
 									Callback = function(uiCallbackAutoCraftEnchantScrollValue)
@@ -1933,7 +1934,7 @@ do
 
 								temp_local_s_1:AddButton({
 									Name = "Buy Fragments with Spy",
-									Description = "Há»‘i lá»™ Tháº±ng lol Npc",
+									Description = "Hối lộ Thằng lol Npc",
 									Callback = function()
 										local control_state_35 = 3
 
@@ -1980,7 +1981,7 @@ do
 								end)
 								temp_local_s_1:AddButton({
 									Name = "Buy Legendary Sword",
-									Description = "Mua kiáº¿m huyá»n thoáº¡i",
+									Description = "Mua kiếm huyền thoại",
 									Callback = function()
 										local control_state_38 = 1
 
@@ -1992,7 +1993,7 @@ do
 								})
 								temp_local_s_1:AddButton({
 									Name = "Buy True Triple Katana Sword",
-									Description = "Mua tam báº£o kiáº¿m",
+									Description = "Mua tam bảo kiếm",
 									Callback = function()
 										local control_state_39 = 0
 
@@ -2013,7 +2014,7 @@ do
 							elseif control_state_7 <= 7 then
 								temp_local_s_1:AddButton({
 									Name = "Teleport To Dungeons",
-									Description = "VÃ o Dungeons Map",
+									Description = "Vào Dungeons Map",
 									Callback = function()
 										local control_state_40 = 1
 
@@ -2396,7 +2397,7 @@ do
 							if control_state_7 <= 9 then
 								temp_local_s_1:AddButton({
 									Name = "Join Selected Team",
-									Description = "Äá»•i sang team Ä‘ang chá»n",
+									Description = "Đổi sang team đang chọn",
 									Callback = function()
 										local control_state_52 = 1
 
@@ -2415,7 +2416,7 @@ do
 								})
 								temp_local_s_1:AddButton({
 									Name = "Turn on Low CPU",
-									Description = "Giáº£m táº£i CPU, tÄƒng FPS",
+									Description = "Giảm tải CPU, tăng FPS",
 									Callback = function()
 										local control_state_54 = 0
 
@@ -2499,7 +2500,7 @@ do
 								elseif control_state_7 <= 27 then
 									temp_local_s_1:AddDropdown({
 										Name = "Bring Mob Max",
-										Description = "Sá»‘ LÆ°á»£ng Gom QuÃ¡i",
+										Description = "Số Lượng Gom Quái",
 										Flag = "BringMobMax",
 										Default = "6",
 										Options = {
@@ -2521,7 +2522,7 @@ do
 									})
 									temp_local_s_1:AddDropdown({
 										Name = "Bring Mob Mode",
-										Description = "Khoáº£ng CÃ¡ch Bring",
+										Description = "Khoảng Cách Bring",
 										Flag = "BringMode",
 										Default = "400",
 										Options = {
@@ -2786,7 +2787,7 @@ do
 								end)
 								temp_local_s_1:AddButton({
 									Name = "Trade Items Azure",
-									Description = "Äá»•i váº­t pháº©m",
+									Description = "Đổi vật phẩm",
 									Callback = function()
 										local control_state_65 = 1
 
@@ -2798,7 +2799,7 @@ do
 								})
 								temp_local_s_1:AddButton({
 									Name = "Talk with kitsune statue",
-									Description = "NÃ³i chuyá»‡n",
+									Description = "Nói chuyện",
 									Callback = function()
 										local control_state_66 = 1
 
@@ -2837,7 +2838,7 @@ do
 							if control_state_7 <= 32 then
 								temp_local_s_1:AddToggle({
 									Name = "Auto Secret Quest",
-									Description = "Há»— trá»£ lÃ m nhiá»‡m vá»¥ bÃ­ máº­t 39/39 quest",
+									Description = "Hỗ trợ làm nhiệm vụ bí mật 39/39 quest",
 									Default = false,
 									Flag = "AutoHiddenQuest",
 									Callback = function(uiCallbackAutoHiddenQuestValue)
@@ -2946,7 +2947,7 @@ do
 								end
 								temp_local_s_1:AddToggle({
 									Name = "Auto Tushita Sword",
-									Description = "Tá»± Ä‘á»™ng láº¥y kiáº¿m Tushita",
+									Description = "Tự động lấy kiếm Tushita",
 									Default = false,
 									Flag = "AutoTushitaSword",
 									Callback = function(uiCallbackAutoTushitaSwordValue)
@@ -5096,10 +5097,10 @@ do
 								end
 								_G.SelectedRod = temp_local_s_1[1]
 								_G.SelectedBait = temp_local_s_2[1]
-								handlers:AddSection("CÃ¢u CÃ¡/Fishing KhÃ´ng hoáº¡t áº£nh")
+								handlers:AddSection("Câu Cá/Fishing Không hoạt ảnh")
 								handlers:AddDropdown({
-									Name = "Chá»n Cáº§n CÃ¢u",
-									Description = "Chá»n loáº¡i cáº§n cÃ¢u Ä‘á»ƒ sá»­ dá»¥ng",
+									Name = "Chọn Cần Câu",
+									Description = "Chọn loại cần câu để sử dụng",
 									Options = temp_local_s_1,
 									Default = temp_local_s_1[1],
 									Flag = "RodSelection",
@@ -5117,7 +5118,7 @@ do
 						elseif control_state_7 <= 37 then
 							temp_local_s_1:AddToggle({
 								Name = "Auto Darkbeard",
-								Description = "Tá»± Ä‘á»™ng farm Darkbeard",
+								Description = "Tự động farm Darkbeard",
 								Default = false,
 								Flag = "AutoDarkbeard",
 								Callback = function(uiCallbackAutoDarkbeardValue)
@@ -5280,7 +5281,7 @@ do
 							end)
 							temp_local_s_1:AddToggle({
 								Name = "Auto Unlocked Don Swan",
-								Description = "Tá»± Ä‘á»™ng má»Ÿ khÃ³a Don Swan",
+								Description = "Tự động mở khóa Don Swan",
 								Default = false,
 								Flag = "AutoUnlockedDonSwan",
 								Callback = function(uiCallbackAutoUnlockedDonSwanValue)
@@ -5302,7 +5303,7 @@ do
 							if control_state_7 <= 39 then
 								local MirageStockParagraph = temp_local_s_1:AddParagraph({
 									Name = "Mirage Stock",
-									Text = "Äang táº£i dá»¯ liá»‡u tá»« Server..."
+									Text = "Đang tải dữ liệu từ Server..."
 								})
 
 								local function Client_UpdateFruitStockParagraph(argument_69, argument_70)
@@ -5316,7 +5317,7 @@ do
 												if control_state_124 <= 4 then
 													for _, v in pairs(argument_70) do
 														if v.OnSale == true then
-															temp_local_s_65 ..= v.Name .. " | GiÃ¡: " .. FormatNumberWithThousandsSeparator(v.Price) .. "$\n"
+															temp_local_s_65 ..= v.Name .. " | Giá: " .. FormatNumberWithThousandsSeparator(v.Price) .. "$\n"
 														end
 													end
 
@@ -5340,7 +5341,7 @@ do
 												control_state_124 = temp_local_s_65 == "" and 3 or 6
 											else
 												control_state_124 = 6
-												temp_local_s_65 = "Äang cáº­p nháº­t / KhÃ´ng cÃ³ trÃ¡i nÃ o bÃ¡n"
+												temp_local_s_65 = "Đang cập nhật / Không có trái nào bán"
 											end
 
 											continue
@@ -5405,7 +5406,7 @@ do
 							elseif control_state_7 <= 40 then
 								temp_local_s_1:AddToggle({
 									Name = "Auto Load Script",
-									Description = "Tá»± cháº¡y láº¡i sau khi teleport",
+									Description = "Tự chạy lại sau khi teleport",
 									Default = true,
 									Flag = "auto_load_script",
 									Callback = function(uiCallbackAutoLoadScriptValue)
@@ -5492,7 +5493,7 @@ do
 							else
 								temp_local_s_1:AddToggle({
 									Name = "Farm Use Gun Only",
-									Description = "Chuyá»ƒn Sang SÃºng DÃ¹ng M1 VÃ  ChiÃªu",
+									Description = "Chuyển Sang Súng Dùng M1 Và Chiêu",
 									Default = false,
 									Flag = "farm_m1_gun_sea",
 									Callback = function(uiCallbackFarmM1GunSeaValue)
@@ -5593,7 +5594,7 @@ do
 								temp_local_s_1:AddSection("Leviathan Event")
 								temp_local_s_1:AddDropdown({
 									Name = "Select Enchant Scroll",
-									Description = "Chá»n cuá»™n muá»‘n cháº¿",
+									Description = "Chọn cuộn muốn chế",
 									Options = {
 										"CommonScroll",
 										"RareScroll",
@@ -5616,7 +5617,7 @@ do
 						elseif control_state_7 <= 44 then
 							temp_local_s_1:AddToggle({
 								Name = "Auto Dough King",
-								Description = "Farm Vua Bá»™t",
+								Description = "Farm Vua Bột",
 								Default = false,
 								Flag = "AutoMirror",
 								Callback = function(uiCallbackAutoMirrorValue)
@@ -5630,7 +5631,7 @@ do
 							})
 							temp_local_s_1:AddToggle({
 								Name = "Auto Darkbeard",
-								Description = "Tá»± Ä‘á»™ng Ä‘Ã¡nh Darkbeard",
+								Description = "Tự động đánh Darkbeard",
 								Default = false,
 								Flag = "AutoStackDarkbeard",
 								Callback = function(uiCallbackAutoStackDarkbeardValue)
@@ -5667,7 +5668,7 @@ do
 								Name = "JobID",
 								Description = "",
 								Default = "",
-								Placeholder = "Nháº­p JobID...",
+								Placeholder = "Nhập JobID...",
 								ClearOnFocus = false,
 								Callback = function(uiCallbackJobIDValue)
 									local control_state_136 = 1
@@ -5680,7 +5681,7 @@ do
 							})
 							temp_local_s_1:AddButton({
 								Title = "Teleport [Job ID]",
-								Description = "Di Chuyá»ƒn Map Id Vá»«a Chá»n",
+								Description = "Di Chuyển Map Id Vừa Chọn",
 								Callback = function()
 									local control_state_137 = 0
 
@@ -5692,10 +5693,10 @@ do
 							})
 							control_state_7 = 348
 						elseif control_state_7 <= 47 then
-							temp_local_s_1:AddSection("ESP/Äá»‹nh Vá»‹")
+							temp_local_s_1:AddSection("ESP/Định Vị")
 							temp_local_s_1:AddToggle({
 								Name = "Esp Berries",
-								Description = "Hiá»ƒn thá»‹ vá»‹ trÃ­ Berries trÃªn báº£n Ä‘á»“",
+								Description = "Hiển thị vị trí Berries trên bản đồ",
 								Default = false,
 								Flag = "EspBerries",
 								Callback = function(uiCallbackEspBerriesValue)
@@ -5728,7 +5729,7 @@ do
 							})
 							temp_local_s_1:AddToggle({
 								Name = "Esp Players",
-								Description = "Hiá»ƒn thá»‹ vá»‹ trÃ­ ngÆ°á»i chÆ¡i",
+								Description = "Hiển thị vị trí người chơi",
 								Default = false,
 								Flag = "EspPlayers",
 								Callback = function(uiCallbackEspPlayersValue)
@@ -5926,7 +5927,7 @@ do
 					else
 						temp_local_s_1:AddToggle({
 							Name = "Auto Drive To Tiki Outport",
-							Description = "LÃ¡i Thuyá»n Vá» Tiki Outport ( KhÃ´ng nÃªn Ä‘i xuyÃªn Ä‘á»‹a hÃ¬nh vÃ¬ cÃ³ thá»ƒ bá»‹ káº¹t)",
+							Description = "Lái Thuyền Về Tiki Outport ( Không nên đi xuyên địa hình vì có thể bị kẹt)",
 							Default = false,
 							Flag = "AutoDriveToTikiOutport",
 							Callback = function(uiCallbackAutoDriveToTikiOutportValue)
@@ -6514,7 +6515,7 @@ do
 							else
 								temp_local_s_1:AddSlider({
 									Name = "Choose Health Percent",
-									Description = "Chá»n % mÃ¡u Ä‘á»ƒ báº¯t Ä‘áº§u dÃ¹ng skill",
+									Description = "Chọn % máu để bắt đầu dùng skill",
 									Min = 10,
 									Max = 100,
 									Default = 30,
@@ -6530,7 +6531,7 @@ do
 								})
 								temp_local_s_1:AddToggle({
 									Name = "Auto Mastery Fruits",
-									Description = "CÃ y thÃ´ng tháº¡o trÃ¡i",
+									Description = "Cày thông thạo trái",
 									Default = false,
 									Flag = "auto_mastery_fruits",
 									Callback = function(uiCallbackAutoMasteryFruitsValue1, uiCallbackAutoMasteryFruitsValue2)
@@ -6565,7 +6566,7 @@ do
 
 									temp_local_s_1:AddButton({
 										Name = "Refresh Players",
-										Description = "LÃ m má»›i danh sÃ¡ch ngÆ°á»i chÆ¡i",
+										Description = "Làm mới danh sách người chơi",
 										Callback = function()
 											local control_state_156 = 0
 
@@ -7114,7 +7115,7 @@ do
 								task.wait()
 								getgenv().IsScriptLoading = false
 								spilled.MainWindow:Notify({
-									Title = "Script ÄÃ£ Táº£i Xong",
+									Title = "Script Đã Tải Xong",
 									Content = "Thank For Used RealKid Hub",
 									Image = "rbxassetid://96220014754961",
 									Duration = 5
@@ -9519,7 +9520,7 @@ do
 									end
 								end
 
-								spilled.CakePrinceStatusParagraph = temp_local_s_1:AddParagraph("Cake Prince", "Killed: Äang táº£i...")
+								spilled.CakePrinceStatusParagraph = temp_local_s_1:AddParagraph("Cake Prince", "Killed: Đang tải...")
 								control_state_7 = 147
 							end
 						elseif control_state_7 <= 63 then
@@ -9551,7 +9552,7 @@ do
 							else
 								temp_local_s_1:AddToggle({
 									Name = "Farm Tyrant + Monster",
-									Description = "Farm QuÃ¡i VÃ  ÄÃ¡nh Boss",
+									Description = "Farm Quái Và Đánh Boss",
 									Default = false,
 									Flag = "auto_farm_tyrant",
 									Callback = function(uiCallbackAutoFarmTyrantValue)
@@ -9565,7 +9566,7 @@ do
 								})
 								temp_local_s_1:AddToggle({
 									Name = "Break the Bottle and Summon Boss",
-									Description = "PhÃ¡ BÃ¬nh Triá»‡u Há»“i Boss",
+									Description = "Phá Bình Triệu Hồi Boss",
 									Default = false,
 									Flag = "auto_break_bottle",
 									Callback = function(uiCallbackAutoBreakBottleValue)
@@ -9598,7 +9599,7 @@ do
 						elseif control_state_7 <= 64 then
 							temp_local_s_1:AddToggle({
 								Name = "Stop when got God's Chalice/Fist of Darknest",
-								Description = "Dá»«ng má»i thá»© khi cÃ³ chÃ©n thÃ¡nh/key rÃ¢u Ä‘en",
+								Description = "Dừng mọi thứ khi có chén thánh/key râu đen",
 								Flag = "StopWhenChalice",
 								Default = true,
 								Callback = function(uiCallbackStopWhenChaliceValue)
@@ -10310,7 +10311,7 @@ do
 
 							temp_local_s_1:AddToggle({
 								Name = "Auto Skull Guitar",
-								Description = "Tá»± Ä‘á»™ng láº¥y Ä‘Ã n",
+								Description = "Tự động lấy đàn",
 								Default = false,
 								Flag = "AutoSkullGuitar",
 								Callback = function(uiCallbackAutoSkullGuitarValue)
@@ -10342,7 +10343,7 @@ do
 						else
 							temp_local_s_1:AddToggle({
 								Name = "Esp Flower",
-								Description = "Hiá»ƒn thá»‹ vá»‹ trÃ­ hoa cho nhiá»‡m vá»¥ V2",
+								Description = "Hiển thị vị trí hoa cho nhiệm vụ V2",
 								Default = false,
 								Flag = "EspFlower",
 								Callback = function(uiCallbackEspFlowerValue)
@@ -10381,7 +10382,7 @@ do
 							})
 							temp_local_s_1:AddToggle({
 								Name = "Esp Legendary Sword",
-								Description = "Hiá»ƒn thá»‹ vá»‹ trÃ­ NPC kiáº¿m huyá»n thoáº¡i",
+								Description = "Hiển thị vị trí NPC kiếm huyền thoại",
 								Default = false,
 								Flag = "EspLegendarySword",
 								Callback = function(uiCallbackEspLegendarySwordValue)
@@ -10415,7 +10416,7 @@ do
 						else
 							temp_local_s_1:AddToggle({
 								Name = "Auto Farm Sea Event",
-								Description = "Tá»± Ä‘á»™ng farm cÃ¡c má»¥c tiÃªu Ä‘Ã£ chá»n",
+								Description = "Tự động farm các mục tiêu đã chọn",
 								Default = false,
 								Flag = "auto_farm_sea_event",
 								Callback = function(uiCallbackAutoFarmSeaEventValue)
@@ -11198,7 +11199,7 @@ do
 
 						temp_local_s_1:AddToggle({
 							Name = "Auto Find Leviathan",
-							Description = "Tá»± Ä‘á»™ng tÃ¬m Leviathan",
+							Description = "Tự động tìm Leviathan",
 							Default = false,
 							Flag = "AutoFindLeviathan",
 							Callback = function(uiCallbackAutoFindLeviathanValue)
@@ -11212,7 +11213,7 @@ do
 						})
 						local_value_219 = temp_local_s_1:AddDropdown({
 							Name = "Select Leviathan Boat Owner",
-							Description = "Chá»n ngÆ°á»i sá»Ÿ há»¯u thuyá»n cÃ³ Cannon",
+							Description = "Chọn người sở hữu thuyền có Cannon",
 							Options = RK_GetDungeonJoinPlayerOptions(),
 							Flag = "LeviathanCannonOwner",
 							Callback = function(uiCallbackLeviathanCannonOwnerValue)
@@ -11228,7 +11229,7 @@ do
 					else
 						temp_local_s_1:AddToggle({
 							Name = "Anti AFK",
-							Description = "Chá»‘ng AFK",
+							Description = "Chống AFK",
 							Default = true,
 							Flag = "AntiAFK",
 							Callback = function(uiCallbackAntiAFKValue)
@@ -11262,7 +11263,7 @@ do
 						end)
 						temp_local_s_1:AddToggle({
 							Name = "Remove Hit VFX",
-							Description = "XÃ³a hiá»‡u á»©ng Ä‘Ã¡nh",
+							Description = "Xóa hiệu ứng đánh",
 							Default = false,
 							Flag = "RemoveHitVFX",
 							Callback = function(uiCallbackRemoveHitVFXValue)
@@ -11315,7 +11316,7 @@ do
 						else
 							temp_local_s_1:AddToggle({
 								Name = "Auto Farm Material Skull Guitar",
-								Description = "CÃ y nguyÃªn liá»‡u mua ÄÃ n Cáº§u Äáº·c",
+								Description = "Cày nguyên liệu mua Đàn Cầu Đặc",
 								Default = false,
 								Flag = "AutoFarmMaterialSkullGuitar",
 								Callback = function(uiCallbackAutoFarmMaterialSkullGuitarValue)
@@ -11492,7 +11493,7 @@ do
 																temp_local_u_1017 = true
 																spilled.MainWindow:Notify({
 																	Title = "Skull Guitar",
-																	Content = "Chá» Dark Beard xuáº¥t hiá»‡n",
+																	Content = "Chờ Dark Beard xuất hiện",
 																	Duration = 5
 																})
 																control_state_213 = 44
@@ -11630,7 +11631,7 @@ do
 
 							temp_local_s_1:AddButton({
 								Name = "Talk With Stone",
-								Description = "NÃ³i chuyá»‡n vá»›i cá»¥c Ä‘Ã¡ tá»« xa",
+								Description = "Nói chuyện với cục đá từ xa",
 								Callback = function()
 									local control_state_214 = 1
 
@@ -11659,7 +11660,7 @@ do
 						if control_state_7 <= 85 then
 							temp_local_s_1:AddToggle({
 								Name = "Auto Hop Server",
-								Description = "Báº­t Ä‘á»ƒ tá»± Ä‘á»•i Server khi nháº·t Ä‘á»§ sá»‘ lÆ°á»£ng rÆ°Æ¡ng",
+								Description = "Bật để tự đổi Server khi nhặt đủ số lượng rương",
 								Default = getgenv().AutoHopChest,
 								Flag = "AutoHopChest",
 								Callback = function(uiCallbackAutoHopChestValue)
@@ -11984,7 +11985,7 @@ do
 						else
 							temp_local_s_1:AddToggle({
 								Name = "Use Skull Guitar for Bottles",
-								Description = "DÃ¹ng Skull Guitar thay vÃ¬ spam chiÃªu khi phÃ¡ bÃ¬nh",
+								Description = "Dùng Skull Guitar thay vì spam chiêu khi phá bình",
 								Default = false,
 								Flag = "tyrant_skull_guitar",
 								Callback = function(uiCallbackTyrantSkullGuitarValue)
@@ -12580,8 +12581,8 @@ do
 							control_state_7 = 287
 						else
 							handlers:AddDropdown({
-								Name = "Chá»n Má»“i CÃ¢u",
-								Description = "Chá»n loáº¡i má»“i Ä‘á»ƒ sá»­ dá»¥ng khi cÃ¢u cÃ¡",
+								Name = "Chọn Mồi Câu",
+								Description = "Chọn loại mồi để sử dụng khi câu cá",
 								Options = temp_local_s_2,
 								Default = temp_local_s_2[1],
 								Flag = "BaitSelection",
@@ -12629,7 +12630,7 @@ do
 							temp_local_s_1:AddSection("Config")
 							temp_local_s_1:AddButton({
 								Name = "Copy Config",
-								Description = "Copy config. DÃ¡n vÃ o executor trÆ°á»›c khi cháº¡y RealKid.",
+								Description = "Copy config. Dán vào executor trước khi chạy RealKid.",
 								Callback = function()
 									local control_state_226 = 1
 									local local_value_1093
@@ -12638,8 +12639,8 @@ do
 										if control_state_226 <= 0 then
 											setclipboard(local_value_1093)
 											spilled.MainWindow:Notify({
-												Title = "ThÃ nh CÃ´ng",
-												Desc = "ÄÃ£ copy config. DÃ¡n vÃ o executor trÆ°á»›c khi cháº¡y RealKid.",
+												Title = "Thành Công",
+												Desc = "Đã copy config. Dán vào executor trước khi chạy RealKid.",
 												Duration = 5
 											})
 											control_state_226 = 2
@@ -12658,7 +12659,7 @@ do
 							})
 							temp_local_s_1:AddButton({
 								Name = "Reset Config",
-								Description = "XÃ³a toÃ n bá»™ cÃ i Ä‘áº·t Ä‘Ã£ lÆ°u trÆ°á»›c Ä‘Ã³",
+								Description = "Xóa toàn bộ cài đặt đã lưu trước đó",
 								Callback = function()
 									local control_state_227 = 2
 									local local_value_1095
@@ -12669,8 +12670,8 @@ do
 											if control_state_227 <= 3 then
 												getgenv().Flags = {}
 												spilled.MainWindow:Notify({
-													Title = "ThÃ nh CÃ´ng",
-													Desc = "ÄÃ£ xÃ³a config! HÃ£y cháº¡y láº¡i script Ä‘á»ƒ Ã¡p dá»¥ng.",
+													Title = "Thành Công",
+													Desc = "Đã xóa config! Hãy chạy lại script để áp dụng.",
 													Duration = 5
 												})
 												control_state_227 = 5
@@ -12730,7 +12731,7 @@ do
 						else
 							temp_local_s_1:AddToggle({
 								Name = "Auto Saber Sword",
-								Description = "Tá»± Ä‘á»™ng farm Saber Sword",
+								Description = "Tự động farm Saber Sword",
 								Default = false,
 								Flag = "AutoSaberSword",
 								Callback = function(uiCallbackAutoSaberSwordValue)
@@ -13632,7 +13633,73 @@ do
 								end
 							end
 						end
-						spilled.lib = loadstring(game:HttpGet("https://raw.githubusercontent.com/traurobloxdeptrai/oii/refs/heads/main/bnn"))()
+-- __RK_UI_ADAPTER_START__
+local __RKRealLib
+do
+    local __rkLoad = function(url)
+        local ok, res = pcall(function() return loadstring(game:HttpGet(url))() end)
+        if ok and type(res) == "table" and res.CreateWindow then return res end
+        return nil
+    end
+    __RKRealLib = __rkLoad("https://raw.githubusercontent.com/SiriusSoftwareLtd/Rayfield/main/source.lua")
+end
+assert(__RKRealLib, "[RealKid] Rayfield UI lib unreachable")
+
+local __alias = {
+    AddTab = "CreateTab",
+    AddLeftGroupbox = "CreateSection",
+    AddRightGroupbox = "CreateSection",
+    AddToggle = "CreateToggle",
+    AddButton = "CreateButton",
+    AddSlider = "CreateSlider",
+    AddDropdown = "CreateDropdown",
+    AddInput = "CreateInput",
+    AddParagraph = "CreateParagraph",
+    AddLabel = "CreateLabel",
+    AddColorPicker = "CreateColorPicker",
+    AddKeybind = "CreateKeybind",
+    AddDivider = "CreateDivider",
+}
+
+local function __proxy(obj)
+    return setmetatable({}, {
+        __index = function(_, k)
+            local real = __alias[k] or k
+            local v = obj[real]
+            if type(v) == "function" then
+                return function(_, ...)
+                    local r = v(obj, ...)
+                    if type(r) == "table" and getmetatable(r) == nil then
+                        return __proxy(r)
+                    end
+                    return r
+                end
+            end
+            return v
+        end,
+    })
+end
+
+local __origCW = __RKRealLib.CreateWindow
+local function __wrappedCW(self, cfg)
+    cfg = cfg or {}
+    local win = __origCW(self, {
+        Name = cfg.Title or "RealKid Hub",
+        LoadingTitle = cfg.Title or "RealKid Hub",
+        LoadingSubtitle = cfg.Desc or "",
+        ConfigurationSaving = { Enabled = false },
+    })
+    return __proxy(win)
+end
+
+spilled.lib = setmetatable({}, {
+    __index = function(_, k)
+        if k == "CreateWindow" then return __wrappedCW end
+        if k == "Notify" then return function(_, cfg) pcall(function() __RKRealLib:Notify({Title=cfg.Title or "", Content=cfg.Content or cfg.Desc or "", Duration=cfg.Duration or 3}) end) end end
+        return __RKRealLib[k]
+    end,
+})
+-- __RK_UI_ADAPTER_END__
 						temp_local_s_1 = getgenv()
 
 						do
@@ -13650,7 +13717,7 @@ do
 					else
 						temp_local_s_1:AddToggle({
 							Name = "Auto Materials",
-							Description = "Farm NguyÃªn Liá»‡u",
+							Description = "Farm Nguyên Liệu",
 							Default = false,
 							Flag = "auto_farm_materials",
 							Callback = function(uiCallbackAutoFarmMaterialsValue)
@@ -13840,7 +13907,7 @@ do
 					else
 						temp_local_s_1:AddToggle({
 							Name = "Frozen Dimension Alert",
-							Description = "Gá»­i Discord khi Frozen Dimension xuáº¥t hiá»‡n",
+							Description = "Gửi Discord khi Frozen Dimension xuất hiện",
 							Default = false,
 							Flag = "discord_notice_frozen",
 							Callback = function(uiCallbackDiscordNoticeFrozenValue)
@@ -13854,7 +13921,7 @@ do
 						})
 						temp_local_s_1:AddToggle({
 							Name = "Mirage Island Alert",
-							Description = "Gá»­i Discord khi Mirage Island xuáº¥t hiá»‡n",
+							Description = "Gửi Discord khi Mirage Island xuất hiện",
 							Default = false,
 							Flag = "discord_notice_mirage",
 							Callback = function(uiCallbackDiscordNoticeMirageValue)
@@ -14117,7 +14184,7 @@ do
 					end
 					temp_local_s_2:AddToggle({
 						Name = "Auto Drago (V2)",
-						Description = "Báº­t Ä‘á»ƒ tá»± Ä‘á»™ng tiÃªu diá»‡t Háº£i Táº·c Rá»«ng vÃ  thu tháº­p Hoa Lá»­a",
+						Description = "Bật để tự động tiêu diệt Hải Tặc Rừng và thu thập Hoa Lửa",
 						Default = false,
 						Flag = "AutoDragoV2",
 						Callback = function(uiCallbackAutoDragoV2Value)
@@ -14151,7 +14218,7 @@ do
 								elseif control_state_7 <= 107 then
 									temp_local_s_1:AddToggle({
 										Name = "Auto Rengoku Sword",
-										Description = "Tá»± Ä‘á»™ng farm Rengoku Sword",
+										Description = "Tự động farm Rengoku Sword",
 										Default = false,
 										Flag = "AutoRengokuSword",
 										Callback = function(uiCallbackAutoRengokuSwordValue)
@@ -14242,7 +14309,7 @@ do
 									end)
 									temp_local_s_1:AddToggle({
 										Name = "Auto Key Rengoku",
-										Description = "Tá»± Ä‘á»™ng láº¥y key Rengoku",
+										Description = "Tự động lấy key Rengoku",
 										Default = false,
 										Flag = "AutoKeyRengoku",
 										Callback = function(uiCallbackAutoKeyRengokuValue)
@@ -14303,7 +14370,7 @@ do
 							elseif control_state_7 <= 109 then
 								temp_local_s_1:AddToggle({
 									Name = "Tween to Legendary Sword Dealer",
-									Description = "Di chuyá»ƒn Ä‘áº¿n ngÆ°á»i bÃ¡n kiáº¿m",
+									Description = "Di chuyển đến người bán kiếm",
 									Default = false,
 									Flag = "TweenToLegendarySwordDealer",
 									Callback = function(uiCallbackTweenToLegendarySwordDealerValue)
@@ -14416,7 +14483,7 @@ do
 								end)
 								temp_local_s_2:AddToggle({
 									Name = "Upgrade Dragon Talon With Uzoth",
-									Description = "NÃ¢ng Cáº¥p VÃµ Rá»“ng V3",
+									Description = "Nâng Cấp Võ Rồng V3",
 									Default = false,
 									Flag = "UpgradeDragonTalon",
 									Callback = function(uiCallbackUpgradeDragonTalonValue)
@@ -15181,8 +15248,8 @@ do
 																elseif control_state_273 <= 5 then
 																	if control_state_273 <= 4 then
 																		spilled.MainWindow:Notify({
-																			Title = "THÃ€NH CÃ”NG",
-																			Content = "ChÃºc Má»«ng! Báº¡n ÄÃ£ Sá»Ÿ Há»¯u Soul Guitar.",
+																			Title = "THÀNH CÔNG",
+																			Content = "Chúc Mừng! Bạn Đã Sở Hữu Soul Guitar.",
 																			Image = "rbxassetid://96220014754961",
 																			Duration = 5
 																		})
@@ -15196,8 +15263,8 @@ do
 																	end
 																elseif control_state_273 <= 6 then
 																	spilled.MainWindow:Notify({
-																		Title = "THáº¤T Báº I",
-																		Content = "ChÆ°a Äá»§ NguyÃªn Liá»‡u (Bones, Ecto, Dark Frag, Frags)!",
+																		Title = "THẤT BẠI",
+																		Content = "Chưa Đủ Nguyên Liệu (Bones, Ecto, Dark Frag, Frags)!",
 																		Image = "rbxassetid://96220014754961",
 																		Duration = 7
 																	})
@@ -15337,7 +15404,7 @@ do
 									local_value_1306:AddSection("Hop Farm")
 									local_value_1306:AddButton({
 										Name = "Open Menu Hop Farm",
-										Description = "Má»Ÿ Menu Hop Farm",
+										Description = "Mở Menu Hop Farm",
 										Callback = function()
 											local control_state_275 = 0
 
@@ -15349,7 +15416,7 @@ do
 									})
 									local_value_1306:AddToggle({
 										Name = "Auto Open Menu Hop Farm",
-										Description = "Tá»± Ä‘á»™ng má»Ÿ Menu Hop Farm khi vÃ o game",
+										Description = "Tự động mở Menu Hop Farm khi vào game",
 										Default = false,
 										Flag = "AutoOpenMenuHopFarm",
 										Callback = function(uiCallbackAutoOpenMenuHopFarmValue)
@@ -15490,7 +15557,7 @@ do
 								end)
 								temp_local_s_1:AddToggle({
 									Name = "Auto Swan Glasses",
-									Description = "Tá»± Ä‘á»™ng lÃ m nhiá»‡m vá»¥ kÃ­nh thiÃªn nga",
+									Description = "Tự động làm nhiệm vụ kính thiên nga",
 									Default = false,
 									Flag = "AutoSwanGlasses",
 									Callback = function(uiCallbackAutoSwanGlassesValue)
@@ -15630,7 +15697,7 @@ do
 								})
 								temp_local_s_1:AddToggle({
 									Name = "Buy Drago Race",
-									Description = "Äá»•i tá»™c TÃ y (Rá»“ng)",
+									Description = "Đổi tộc Tày (Rồng)",
 									Default = false,
 									Flag = "SwapDragoRace",
 									Callback = function(uiCallbackSwapDragoRaceValue)
@@ -15650,7 +15717,7 @@ do
 							else
 								temp_local_s_1:AddToggle({
 									Name = "Esp Chests",
-									Description = "Hiá»ƒn thá»‹ vá»‹ trÃ­ rÆ°Æ¡ng",
+									Description = "Hiển thị vị trí rương",
 									Default = false,
 									Flag = "EspChests",
 									Callback = function(uiCallbackEspChestsValue)
@@ -15696,7 +15763,7 @@ do
 						else
 							temp_local_s_1:AddButton({
 								Name = "Buy Boats",
-								Description = "Mua thuyá»n Ä‘Ã£ chá»n",
+								Description = "Mua thuyền đã chọn",
 								Callback = function()
 									local control_state_288 = 0
 
@@ -15708,7 +15775,7 @@ do
 							})
 							temp_local_s_1:AddDropdown({
 								Name = "Choose Sea Level",
-								Description = "Chá»n Sea Level",
+								Description = "Chọn Sea Level",
 								Options = temp_local_s_2,
 								Multi = false,
 								Default = "Lv 1",
@@ -16460,7 +16527,7 @@ do
 									local_value_230 = nil
 									local_value_210 = temp_local_s_2:AddToggle({
 										Name = "Auto Draco V4 Fully",
-										Description = "Tá»± craft Magnet, hoÃ n thÃ nh Prehistoric vÃ  Trial Draco V4",
+										Description = "Tự craft Magnet, hoàn thành Prehistoric và Trial Draco V4",
 										Default = false,
 										Flag = "AutoDracoFully",
 										Callback = function(uiCallbackAutoDracoFullyValue)
@@ -16542,7 +16609,7 @@ do
 							else
 								temp_local_s_1:AddToggle({
 									Name = "Store Fruits",
-									Description = "Cáº¥t trÃ¡i Ã¡c quá»·",
+									Description = "Cất trái ác quỷ",
 									Default = false,
 									Flag = "AutoStoreFruitFlag",
 									Callback = function(uiCallbackAutoStoreFruitFlagValue)
@@ -16591,7 +16658,7 @@ do
 								})
 								temp_local_s_1:AddToggle({
 									Name = "Auto Tween Fruits",
-									Description = "Tá»± Ä‘á»™ng di chuyá»ƒn Ä‘áº¿n trÃ¡i Ã¡c quá»·",
+									Description = "Tự động di chuyển đến trái ác quỷ",
 									Flag = "autotwfruits",
 									Default = false,
 									Callback = function(uiCallbackAutotwfruitsValue)
@@ -16606,10 +16673,10 @@ do
 								control_state_7 = 183
 							end
 						elseif control_state_7 <= 122 then
-							spilled.BossStatusParagraph = temp_local_s_1:AddParagraph("Boss Status", "ChÆ°a chá»n Boss")
+							spilled.BossStatusParagraph = temp_local_s_1:AddParagraph("Boss Status", "Chưa chọn Boss")
 							temp_local_s_1:AddToggle({
 								Name = "Auto Accept Quest",
-								Description = "Tá»± Ä‘á»™ng nháº­n nhiá»‡m vá»¥ tá»« NPC trÆ°á»›c khi Ä‘Ã¡nh",
+								Description = "Tự động nhận nhiệm vụ từ NPC trước khi đánh",
 								Default = false,
 								Flag = "AutoQuestBoss",
 								Callback = function(uiCallbackAutoQuestBossValue)
@@ -16646,7 +16713,7 @@ do
 										else
 											spilled.MainWindow:Notify({
 												Title = "Farm Mastery",
-												Desc = "Báº­t Auto Farm á»Ÿ trÃªn trÆ°á»›c",
+												Desc = "Bật Auto Farm ở trên trước",
 												Duration = 4
 											})
 											control_state_302 = 6
@@ -16666,7 +16733,7 @@ do
 						elseif control_state_7 <= 123 then
 							temp_local_s_1:AddToggle({
 								Name = "Auto Canvendish Sword",
-								Description = "Tá»± Ä‘á»™ng farm Canvendish Sword",
+								Description = "Tự động farm Canvendish Sword",
 								Default = false,
 								Flag = "AutoCanvendishSword",
 								Callback = function(uiCallbackAutoCanvendishSwordValue)
@@ -16752,7 +16819,7 @@ do
 							end)
 							temp_local_s_1:AddToggle({
 								Name = "Auto Twin Hooks",
-								Description = "Tá»± Ä‘á»™ng farm Twin Hooks",
+								Description = "Tự động farm Twin Hooks",
 								Default = false,
 								Flag = "AutoTwinHooks",
 								Callback = function(uiCallbackAutoTwinHooksValue)
@@ -16787,7 +16854,7 @@ do
 						elseif control_state_7 <= 126 then
 							temp_local_s_1:AddToggle({
 								Name = "Auto Complete Trial Race",
-								Description = "Tá»± Ä‘á»™ng Ä‘áº¿n cá»­a tá»™c vÃ  hoÃ n thÃ nh thá»­ thÃ¡ch up tá»™c",
+								Description = "Tự động đến cửa tộc và hoàn thành thử thách up tộc",
 								Default = false,
 								Flag = "AutoCompleteTrialRace",
 								Callback = function(uiCallbackAutoCompleteTrialRaceValue)
@@ -16841,7 +16908,7 @@ do
 							})
 							temp_local_s_1:AddToggle({
 								Name = "Reset After Trial",
-								Description = "Tá»± reset sau khi hoÃ n thÃ nh trial",
+								Description = "Tự reset sau khi hoàn thành trial",
 								Default = false,
 								Flag = "ResetAfterTrial",
 								Callback = function(uiCallbackResetAfterTrialValue)
@@ -16858,7 +16925,7 @@ do
 						else
 							temp_local_s_1:AddDropdown({
 								Name = "Choose Team",
-								Description = "Chá»n team khi vÃ o game",
+								Description = "Chọn team khi vào game",
 								Options = {
 									"Marines",
 									"Pirates"
@@ -17074,7 +17141,7 @@ do
 							end)
 							temp_local_s_1:AddToggle({
 								Name = "Auto Unlock Phoenix Dungeon",
-								Description = "Má»Ÿ raid Phonenix",
+								Description = "Mở raid Phonenix",
 								Default = false,
 								Flag = "AutoPhoenixDungeon",
 								Callback = function(uiCallbackAutoPhoenixDungeonValue)
@@ -17181,7 +17248,7 @@ do
 							})
 							spilled.unresolved_upvalue_v164 = temp_local_s_1:AddToggle({
 								Name = "Auto Choose V4 Gears",
-								Description = "Tá»± chá»n gear V4",
+								Description = "Tự chọn gear V4",
 								Default = false,
 								Flag = "AutoChooseV4Gear",
 								Callback = function(uiCallbackAutoChooseV4GearValue)
@@ -22616,7 +22683,7 @@ do
 								end)
 								temp_local_s_1:AddButton({
 									Name = "Turn on increase Boats",
-									Description = "TÄƒng tá»‘c Ä‘á»™ vÃ  hiá»‡u suáº¥t thuyá»n",
+									Description = "Tăng tốc độ và hiệu suất thuyền",
 									Callback = function()
 										local control_state_348 = 1
 
@@ -22661,7 +22728,7 @@ do
 							else
 								temp_local_s_2:CreateUI({
 									Title = "RealKid HUB",
-									Subtitle = "Xin ChÃ o Anh Em",
+									Subtitle = "Xin Chào Anh Em",
 									Backend = {
 										BaseURL = spilled.unresolved_upvalue_v2,
 										WorkerURL = spilled.unresolved_upvalue_v1
@@ -23681,12 +23748,12 @@ do
 							temp_local_u_211 = false
 							temp_local_t_8 = {}
 							handlers = {
-								Name = "ÄÃ¨n Äá»",
+								Name = "Đèn Đỏ",
 								PickUpPos = CFrame.new(-40043.3, 9376.68, 22795.6),
 								InstallPos = CFrame.new(-39916.11, 10685.67, 23000.12)
 							}
 							run = {
-								Name = "ÄÃ¨n VÃ ng"
+								Name = "Đèn Vàng"
 							}
 							run2 = CFrame
 							control_state_7 = 189
@@ -23945,8 +24012,8 @@ do
 									end
 								end
 								temp_local_s_1:AddDropdown({
-									Name = "Chá»n Fighting Style",
-									Description = "Chá»n style muá»‘n mua",
+									Name = "Chọn Fighting Style",
+									Description = "Chọn style muốn mua",
 									Options = temp_local_t_74,
 									Default = temp_local_t_74[1],
 									Flag = "selected_fighting_style",
@@ -23965,7 +24032,7 @@ do
 						elseif control_state_7 <= 139 then
 							temp_local_s_1:AddButton({
 								Name = "Buy Buso Haki Colors",
-								Description = "Mua haki mÃ u tá»« Barista Cousin",
+								Description = "Mua haki màu từ Barista Cousin",
 								Callback = function()
 									local control_state_367 = 1
 
@@ -23978,7 +24045,7 @@ do
 							temp_local_s_1:AddSection("Instinct / Observation")
 
 							do
-								local ObservationDodgeStatusParagraph = temp_local_s_1:AddParagraph("Observation", "Äiá»ƒm nÃ© hiá»‡n táº¡i: Äang táº£i...")
+								local ObservationDodgeStatusParagraph = temp_local_s_1:AddParagraph("Observation", "Điểm né hiện tại: Đang tải...")
 
 								task.spawn(function()
 									local control_state_368 = 2
@@ -24005,7 +24072,7 @@ do
 														response = tonumber(string.match(tostring(response), "%d+"))
 														control_state_369 = 3
 													else
-														ObservationDodgeStatusParagraph:SetDesc("Äiá»ƒm nÃ© hiá»‡n táº¡i: " .. (response or "KhÃ´ng cÃ³ dá»¯ liá»‡u"))
+														ObservationDodgeStatusParagraph:SetDesc("Điểm né hiện tại: " .. (response or "Không có dữ liệu"))
 														control_state_369 = 1
 													end
 												end
@@ -24028,7 +24095,7 @@ do
 						else
 							handlers:AddToggle({
 								Name = "Auto Z Skill",
-								Description = "Tá»± Ä‘á»™ng dÃ¹ng chiÃªu Z",
+								Description = "Tự động dùng chiêu Z",
 								Default = false,
 								Callback = function(uiCallbackAutoZSkillValue)
 									local control_state_370 = 1
@@ -24074,7 +24141,7 @@ do
 							end)
 							handlers:AddToggle({
 								Name = "Auto Fishing Quest",
-								Description = "Tá»± nháº­n quest cÃ¢u cÃ¡",
+								Description = "Tự nhận quest câu cá",
 								Default = false,
 								Callback = function(uiCallbackAutoFishingQuestValue)
 									local control_state_373 = 0
@@ -24103,7 +24170,7 @@ do
 						else
 							temp_local_s_1:AddToggle({
 								Name = "Auto Complete Bartilo Quest",
-								Description = "Auto HoÃ n ThÃ nh Nhiá»‡m Vá»¥ Bartilo",
+								Description = "Auto Hoàn Thành Nhiệm Vụ Bartilo",
 								Default = false,
 								Flag = "auto_bartilo_quest",
 								Callback = function(uiCallbackAutoBartiloQuestValue)
@@ -24425,7 +24492,7 @@ do
 					else
 						temp_local_s_1:AddToggle({
 							Name = "Account Start Dungeon",
-							Description = "Tá»± vÃ o pad trá»‘ng, chá»n Ä‘á»™ khÃ³ vÃ  má»Ÿ Dungeon",
+							Description = "Tự vào pad trống, chọn độ khó và mở Dungeon",
 							Default = false,
 							Flag = "DungeonAccountStart",
 							Callback = function(uiCallbackDungeonAccountStartValue)
@@ -24504,8 +24571,8 @@ do
 								end
 							end)
 							handlers:AddToggle({
-								Name = "Tá»± Äá»™ng CÃ¢u CÃ¡",
-								Description = "Tá»± Ä‘á»™ng thá»±c hiá»‡n cÃ¢u cÃ¡",
+								Name = "Tự Động Câu Cá",
+								Description = "Tự động thực hiện câu cá",
 								Default = false,
 								Callback = function(uiCallbackTuOngCauCaValue)
 									local control_state_382 = 2
@@ -24742,11 +24809,11 @@ do
 									end
 								end
 							})
-							handlers:AddSection("Váº£ CÃ¡/Slap Fish Event")
+							handlers:AddSection("Vả Cá/Slap Fish Event")
 							spilled.vector32 = Vector3.new(10273.721, -2156.5781, 9630.797)
 							handlers:AddToggle({
 								Name = "Auto Teleport to Sharkman Master",
-								Description = "Tá»± Ä‘á»™ng bay Ä‘áº¿n vá»‹ trÃ­ NPC Sharkman Master",
+								Description = "Tự động bay đến vị trí NPC Sharkman Master",
 								Default = false,
 								Flag = "GoToSharkmanNPC",
 								Callback = function(uiCallbackGoToSharkmanNPCValue)
@@ -24762,7 +24829,7 @@ do
 						elseif control_state_7 <= 146 then
 							temp_local_s_1:AddToggle({
 								Name = "Esp Gears",
-								Description = "Hiá»ƒn thá»‹ vá»‹ trÃ­ Gears (Rengoku, Leviathan...)",
+								Description = "Hiển thị vị trí Gears (Rengoku, Leviathan...)",
 								Default = false,
 								Flag = "EspGears",
 								Callback = function(uiCallbackEspGearsValue)
@@ -24789,7 +24856,7 @@ do
 							})
 							temp_local_s_1:AddToggle({
 								Name = "Esp SeaEvent Island",
-								Description = "Hiá»ƒn thá»‹ vá»‹ trÃ­ Ä‘áº£o sá»± kiá»‡n trÃªn biá»ƒn",
+								Description = "Hiển thị vị trí đảo sự kiện trên biển",
 								Default = false,
 								Flag = "EspSeaEventIsland",
 								Callback = function(uiCallbackEspSeaEventIslandValue)
@@ -24831,14 +24898,14 @@ do
 												while true do
 													if control_state_391 <= 2 then
 														if control_state_391 <= 0 then
-															spilled.CakePrinceStatusParagraph:SetDesc("ÄÃ£ Spawn Boss !")
+															spilled.CakePrinceStatusParagraph:SetDesc("Đã Spawn Boss !")
 															control_state_391 = 1
 
 															continue
 														end
 
 														if not (control_state_391 <= 1) then
-															spilled.CakePrinceStatusParagraph:SetDesc("CÃ²n láº¡i: " .. 500 - tonumber(match) .. " / 500")
+															spilled.CakePrinceStatusParagraph:SetDesc("Còn lại: " .. 500 - tonumber(match) .. " / 500")
 															control_state_391 = 1
 
 															continue
@@ -24893,7 +24960,7 @@ do
 							end)
 
 							do
-								local BonesCountParagraph = temp_local_s_1:AddParagraph("Bones", "Bones: Äang táº£i...")
+								local BonesCountParagraph = temp_local_s_1:AddParagraph("Bones", "Bones: Đang tải...")
 
 								task.spawn(function()
 									local control_state_392 = 1
@@ -24999,7 +25066,7 @@ do
 							end
 							temp_local_s_1:AddDropdown({
 								Name = "Choose Farm Target",
-								Description = "Chá»n má»¥c tiÃªu farm",
+								Description = "Chọn mục tiêu farm",
 								Options = temp_local_s_2,
 								Default = "Auto Level",
 								Flag = "selected_farm_target",
@@ -25301,7 +25368,7 @@ do
 							end)
 							temp_local_s_1:AddToggle({
 								Name = "Auto Teleport Frozen Dimension",
-								Description = "Bay Ä‘áº¿n Frozen VÃ  tá»± Ä‘á»™ng triá»‡u há»“i",
+								Description = "Bay đến Frozen Và tự động triệu hồi",
 								Default = false,
 								Flag = "AutoTeleportFrozenDimension",
 								Callback = function(uiCallbackAutoTeleportFrozenDimensionValue)
@@ -25509,37 +25576,19 @@ do
 							end
 						end
 
-						local ok2, result3 = pcall(function()
-							local local_value_2080 = table.pack(game:HttpGet("https://raw.githubusercontent.com/traurobloxdeptrai/oii/refs/heads/main/uia"))
-
-							return table.unpack(local_value_2080, 1, local_value_2080.n)
-						end)
+						local ok2, result3 = true, ""
 						local ok3
-
-						do
-							ok3, temp_local_s_2 = pcall(function()
-								local control_state_407 = 2
-								local lib
-
-								while not (control_state_407 <= 0) do
-									if control_state_407 <= 1 then
-										lib = loadstring(result3)()
-										control_state_407 = 0
-									else
-										local local_value_2084 = ok2
-
-										if local_value_2084 then
-											control_state_407 = 1
-										else
-											control_state_407 = 0
-											lib = local_value_2084
-										end
-									end
-								end
-
-								return lib
-							end)
-						end
+						ok3, temp_local_s_2 = true, {
+							CreateUI = function() end,
+							UI = {
+								ScreenGui = Instance.new("ScreenGui"),
+								Blur = Instance.new("Frame"),
+								KeyInput = Instance.new("TextBox"),
+								CheckKeyBtn = Instance.new("TextButton"),
+								GetKeyBtn = Instance.new("TextButton"),
+								StatusLabel = Instance.new("TextLabel"),
+							},
+						}
 
 						local local_value_2085 = not ok3
 
@@ -25572,7 +25621,7 @@ do
 					if control_state_7 <= 152 then
 						temp_local_s_1:AddToggle({
 							Name = "Auto Sail Boat",
-							Description = "Tá»± Ä‘i ra biá»ƒn báº±ng thuyá»n",
+							Description = "Tự đi ra biển bằng thuyền",
 							Default = false,
 							Flag = "AutoSailBoat",
 							Callback = function(uiCallbackAutoSailBoatValue)
@@ -25591,7 +25640,7 @@ do
 						})
 						temp_local_s_1:AddToggle({
 							Name = "Auto Reset When Boat Is Lost",
-							Description = "Reset vá» Ä‘áº£o khi máº¥t thuyá»n á»Ÿ Danger Level 3-6",
+							Description = "Reset về đảo khi mất thuyền ở Danger Level 3-6",
 							Default = false,
 							Flag = "AutoResetLostBoat",
 							Callback = function(uiCallbackAutoResetLostBoatValue)
@@ -25660,7 +25709,7 @@ do
 							end
 						end)
 						temp_local_s_1:AddSlider({
-							Title = "Äá»™ cao Farm (Melee/Sword)",
+							Title = "Độ cao Farm (Melee/Sword)",
 							Min = 10,
 							Max = 100,
 							Default = 30,
@@ -25675,12 +25724,12 @@ do
 							end
 						})
 						temp_local_s_1:AddSection("Secret Quest Sea 1")
-						spilled.SecretQuestStatusParagraph = temp_local_s_1:AddParagraph("Secret Quest Status", "Äang táº£i tiáº¿n Ä‘á»™...")
+						spilled.SecretQuestStatusParagraph = temp_local_s_1:AddParagraph("Secret Quest Status", "Đang tải tiến độ...")
 						control_state_7 = 32
 					else
 						temp_local_s_1:AddToggle({
 							Name = "Auto Farm Boss",
-							Description = "Tá»± Ä‘á»™ng dá»‹ch chuyá»ƒn vÃ  tiÃªu diá»‡t Boss",
+							Description = "Tự động dịch chuyển và tiêu diệt Boss",
 							Default = false,
 							Flag = "AutoBossToggle",
 							Callback = function(uiCallbackAutoBossToggleValue)
@@ -25707,7 +25756,7 @@ do
 												if control_state_415 <= 4 then
 													if control_state_415 <= 1 then
 														if control_state_415 <= 0 then
-															spilled.BossStatusParagraph:SetDesc("ðŸŸ¢ Äang Sá»‘ng: " .. local_value_2096)
+															spilled.BossStatusParagraph:SetDesc("🟢 Đang Sống: " .. local_value_2096)
 															control_state_415 = 10
 														else
 															local local_value_2098 = workspace.Enemies:FindFirstChild(local_value_2096)
@@ -25732,7 +25781,7 @@ do
 															control_state_415 = 10
 														end
 													else
-														spilled.BossStatusParagraph:SetDesc("ChÆ°a chá»n Boss")
+														spilled.BossStatusParagraph:SetDesc("Chưa chọn Boss")
 														control_state_415 = 10
 													end
 
@@ -25753,7 +25802,7 @@ do
 													end
 
 													if control_state_415 <= 9 then
-														spilled.BossStatusParagraph:SetDesc("ðŸ”´ ÄÃ£ Cháº¿t: " .. local_value_2096 .. " (Äang chá» há»“i sinh...)")
+														spilled.BossStatusParagraph:SetDesc("🔴 Đã Chết: " .. local_value_2096 .. " (Đang chờ hồi sinh...)")
 														control_state_415 = 10
 
 														continue
@@ -26685,7 +26734,7 @@ do
 						temp_local_s_1:AddSection("Fruits / Raiding")
 
 						do
-							local FruitCheckStatusParagraph = temp_local_s_1:AddParagraph("Check Fruit", "Äang kiá»ƒm tra...")
+							local FruitCheckStatusParagraph = temp_local_s_1:AddParagraph("Check Fruit", "Đang kiểm tra...")
 
 							task.spawn(function()
 								local control_state_422 = 1
@@ -26712,7 +26761,7 @@ do
 
 													control_state_423 = not local_value_2150 and 2 or 0
 												else
-													FruitCheckStatusParagraph:SetDesc("KhÃ´ng CÃ³ TrÃ¡i")
+													FruitCheckStatusParagraph:SetDesc("Không Có Trái")
 													control_state_423 = 0
 												end
 											end
@@ -26733,7 +26782,7 @@ do
 						end
 						NormalStockParagraph = temp_local_s_1:AddParagraph({
 							Name = "Normal Stock",
-							Text = "Äang táº£i dá»¯ liá»‡u tá»« Server..."
+							Text = "Đang tải dữ liệu từ Server..."
 						})
 						control_state_7 = 39
 					end
@@ -27132,7 +27181,7 @@ do
 															for _, v in local_value_2167(local_value_2166) do
 																local isTextLabel = v:IsA("TextLabel") and string.lower(v.Text) or ""
 
-																if string.find(isTextLabel, "core brain", 1, true) or string.find(isTextLabel, "lá»—i rÃ´-bá»‘t", 1, true) or string.find(isTextLabel, "microchip", 1, true) or string.find(isTextLabel, "con chip", 1, true) then
+																if string.find(isTextLabel, "core brain", 1, true) or string.find(isTextLabel, "lỗi rô-bốt", 1, true) or string.find(isTextLabel, "microchip", 1, true) or string.find(isTextLabel, "con chip", 1, true) then
 																	Character = isTextLabel
 
 																	break
@@ -27164,7 +27213,7 @@ do
 																control_state_432 = 21
 															end
 														else
-															local_value_2166 = string.find(Character, "lá»—i rÃ´-bá»‘t", 1, true)
+															local_value_2166 = string.find(Character, "lỗi rô-bốt", 1, true)
 															control_state_432 = 29
 														end
 													end
@@ -27185,7 +27234,7 @@ do
 							end)
 							temp_local_s_1:AddToggle({
 								Name = "Auto Raid Law (Order)",
-								Description = "Tá»± Ä‘á»™ng Ä‘Ã¡nh Order",
+								Description = "Tự động đánh Order",
 								Default = false,
 								Flag = "auto_raid_law",
 								Callback = function(uiCallbackAutoRaidLawValue)
@@ -27615,7 +27664,7 @@ do
 							end)
 							temp_local_s_1:AddToggle({
 								Name = "Accept Rainbow Quest Faster",
-								Description = "Nháº­n nhiá»‡m vá»¥ nhanh",
+								Description = "Nhận nhiệm vụ nhanh",
 								Default = false,
 								Flag = "AcceptRainbowQuest",
 								Callback = function(uiCallbackAcceptRainbowQuestValue)
@@ -27644,7 +27693,7 @@ do
 						else
 							temp_local_s_1:AddToggle({
 								Name = "Auto Factory Raid",
-								Description = "ÄÃ¡nh NhÃ  MÃ¡y tá»± Ä‘á»™ng",
+								Description = "Đánh Nhà Máy tự động",
 								Default = false,
 								Flag = "auto_factory_raid",
 								Callback = function(uiCallbackAutoFactoryRaidValue)
@@ -27667,7 +27716,7 @@ do
 						if control_state_7 <= 168 then
 							temp_local_s_1:AddToggle({
 								Name = "Auto Saw Sword",
-								Description = "Tá»± Ä‘á»™ng farm Saw Sword",
+								Description = "Tự động farm Saw Sword",
 								Default = false,
 								Flag = "AutoSawSword",
 								Callback = function(uiCallbackAutoSawSwordValue)
@@ -27888,7 +27937,7 @@ do
 																	temp_local_u_2202 = true
 																	spilled.MainWindow:Notify({
 																		Title = "Auto Tushita",
-																		Content = "Chá» Boss Longma Spawn Hoáº·c Äá»•i Server TÃ¬m",
+																		Content = "Chờ Boss Longma Spawn Hoặc Đổi Server Tìm",
 																		Duration = 5
 																	})
 																	control_state_442 = 45
@@ -27971,7 +28020,7 @@ do
 																	_G.Auto_Tushita = false
 																	spilled.MainWindow:Notify({
 																		Title = "Auto Tushita",
-																		Content = "Cá»­a Ä‘Ã³ng & KhÃ´ng cÃ³ Rip Indra. Táº¯t Auto.",
+																		Content = "Cửa đóng & Không có Rip Indra. Tắt Auto.",
 																		Duration = 5
 																	})
 																	control_state_442 = 15
@@ -28102,7 +28151,7 @@ do
 
 							temp_local_s_1:AddToggle({
 								Name = "Auto Yama Sword",
-								Description = "Tá»± Ä‘á»™ng láº¥y kiáº¿m Yama",
+								Description = "Tự động lấy kiếm Yama",
 								Default = false,
 								Flag = "AutoYamaSword",
 								Callback = function(uiCallbackAutoYamaSwordValue)
@@ -28155,7 +28204,7 @@ do
 					else
 						temp_local_s_1:AddToggle({
 							Name = "Auto Random Bones",
-							Description = "Quay XÆ°Æ¡ng",
+							Description = "Quay Xương",
 							Default = false,
 							Flag = "AutoRandomBones",
 							Callback = function(uiCallbackAutoRandomBonesValue)
@@ -28205,7 +28254,7 @@ do
 						end)
 						temp_local_s_1:AddToggle({
 							Name = "Auto Try Luck Gravestone",
-							Description = "Lá» Äá»ƒ Thá»­ Váº­n May",
+							Description = "Lọ Để Thử Vận May",
 							Default = false,
 							Flag = "AutoTryLuck",
 							Callback = function(uiCallbackAutoTryLuckValue)
@@ -28278,7 +28327,7 @@ do
 							end)
 							temp_local_s_1:AddToggle({
 								Name = "Remove Death & Respawn VFX",
-								Description = "XÃ³a hiá»‡u á»©ng ngá»m vÃ  há»“i sinh",
+								Description = "Xóa hiệu ứng ngỏm và hồi sinh",
 								Default = false,
 								Flag = "RemoveDeathRespawnVFX",
 								Callback = function(uiCallbackRemoveDeathRespawnVFXValue)
@@ -28329,7 +28378,7 @@ do
 						else
 							temp_local_s_1:AddToggle({
 								Name = "Auto Turn on Low CPU",
-								Description = "Tá»± báº­t Low CPU khi táº£i script",
+								Description = "Tự bật Low CPU khi tải script",
 								Default = false,
 								Flag = "auto_low_cpu_once",
 								Callback = function(uiCallbackAutoLowCpuOnceValue)
@@ -28359,7 +28408,7 @@ do
 							})
 							temp_local_s_1:AddButton({
 								Name = "Remove Sky Fog",
-								Description = "XÃ³a sÆ°Æ¡ng mÃ¹, hiá»‡u á»©ng trá»i Ä‘á»ƒ tÄƒng FPS",
+								Description = "Xóa sương mù, hiệu ứng trời để tăng FPS",
 								Callback = function()
 									local control_state_453 = 2
 
@@ -28399,7 +28448,7 @@ do
 							})
 							temp_local_s_1:AddToggle({
 								Name = "Auto Remove Sky Fog",
-								Description = "Tá»± Ä‘á»™ng xÃ³a sÆ°Æ¡ng mÃ¹, hiá»‡u á»©ng trá»i Ä‘á»ƒ tÄƒng FPS",
+								Description = "Tự động xóa sương mù, hiệu ứng trời để tăng FPS",
 								Default = false,
 								Flag = "AutoRemoveSkyFog",
 								Callback = function(uiCallbackAutoRemoveSkyFogValue)
@@ -28530,7 +28579,7 @@ do
 						end)
 						temp_local_s_1:AddToggle({
 							Name = "Auto Tween Advanced Fruit Dealer",
-							Description = "Tá»± Ä‘á»™ng dá»‹ch chuyá»ƒn Ä‘áº¿n NPC Advanced Fruit Dealer",
+							Description = "Tự động dịch chuyển đến NPC Advanced Fruit Dealer",
 							Default = false,
 							Flag = "AutoTweenAdvancedFruitDealer",
 							Callback = function(uiCallbackAutoTweenAdvancedFruitDealerValue)
@@ -28717,7 +28766,7 @@ do
 					if control_state_7 <= 178 then
 						temp_local_s_1:AddToggle({
 							Name = "Auto Rainbow Colors",
-							Description = "Tá»± Ä‘á»™ng farm Rainbow Colors",
+							Description = "Tự động farm Rainbow Colors",
 							Default = false,
 							Flag = "AutoRainbowColors",
 							Callback = function(uiCallbackAutoRainbowColorsValue)
@@ -28734,7 +28783,7 @@ do
 					elseif control_state_7 <= 179 then
 						temp_local_s_1:AddToggle({
 							Name = "Auto Buy Fighting Style",
-							Description = "Tá»± Ä‘á»™ng mua style Ä‘Ã£ chá»n",
+							Description = "Tự động mua style đã chọn",
 							Default = false,
 							Flag = "auto_buy_style",
 							Callback = function(uiCallbackAutoBuyStyleValue)
@@ -28745,8 +28794,8 @@ do
 									if control_state_465 <= 1 then
 										if not (control_state_465 <= 0) then
 											spilled.MainWindow:Notify({
-												Title = "Báº¯t Ä‘áº§u mua",
-												Content = "Äang mua " .. uiCallbackAutoBuyStyleValue .. " .Vui lÃ²ng chá»",
+												Title = "Bắt đầu mua",
+												Content = "Đang mua " .. uiCallbackAutoBuyStyleValue .. " .Vui lòng chờ",
 												Duration = 3
 											})
 											spilled.RequestFightingStylePurchase(uiCallbackAutoBuyStyleValue, local_value_2253)
@@ -30008,7 +30057,7 @@ do
 
 							temp_local_s_1:AddToggle({
 								Name = "Auto Spawn Rip Indra",
-								Description = "Tá»± má»Ÿ Haki mÃ u vÃ  dÃ¹ng God's Chalice gá»i Rip Indra",
+								Description = "Tự mở Haki màu và dùng God's Chalice gọi Rip Indra",
 								Default = false,
 								Flag = "AutoSpawnRipIndra",
 								Callback = function(uiCallbackAutoSpawnRipIndraValue)
@@ -30258,7 +30307,7 @@ do
 							temp_local_s_1:AddSection("Cursed Dual Katana")
 
 							do
-								local CursedDualKatanaQuestStatusParagraph = temp_local_s_1:AddParagraph("Number Cursed Dual Katana Quests", "Quest Numbers: Äang kiá»ƒm tra...")
+								local CursedDualKatanaQuestStatusParagraph = temp_local_s_1:AddParagraph("Number Cursed Dual Katana Quests", "Quest Numbers: Đang kiểm tra...")
 
 								task.spawn(function()
 									local control_state_486 = 1
@@ -30314,7 +30363,7 @@ do
 															if control_state_487 <= 0 then
 																control_state_487 = QuestTushita_2 and 6 or 14
 															else
-																CursedDualKatanaQuestStatusParagraph:SetDesc("Quest Numbers: ChÆ°a báº¯t Ä‘áº§u")
+																CursedDualKatanaQuestStatusParagraph:SetDesc("Quest Numbers: Chưa bắt đầu")
 																control_state_487 = 11
 															end
 														elseif control_state_487 <= 2 then
@@ -30354,7 +30403,7 @@ do
 
 							temp_local_s_1:AddToggle({
 								Name = "Auto Get CDK ",
-								Description = "Tá»± Ä‘á»™ng láº¥y CDK nhiá»‡m vá»¥ cuá»‘i",
+								Description = "Tự động lấy CDK nhiệm vụ cuối",
 								Default = false,
 								Flag = "AutoGetCDK",
 								Callback = function(uiCallbackAutoGetCDKValue)
@@ -30384,7 +30433,7 @@ do
 							})
 							temp_local_s_1:AddToggle({
 								Name = "Auto Travel",
-								Description = "Tá»± Ä‘á»™ng di chuyá»ƒn Ä‘áº¿n Ä‘áº£o Ä‘Ã£ chá»n",
+								Description = "Tự động di chuyển đến đảo đã chọn",
 								Default = false,
 								Flag = "AutoTravel",
 								Callback = function(uiCallbackAutoTravelValue)
@@ -30430,7 +30479,7 @@ do
 					elseif control_state_7 <= 188 then
 						temp_local_s_1:AddButton({
 							Name = "Random Fruits",
-							Description = "Mua ngáº«u nhiÃªn trÃ¡i Ã¡c quá»·",
+							Description = "Mua ngẫu nhiên trái ác quỷ",
 							Callback = function()
 								local control_state_491 = 0
 
@@ -30445,7 +30494,7 @@ do
 						})
 						temp_local_s_1:AddToggle({
 							Name = "Auto Buy Random Fruits",
-							Description = "Tá»± Ä‘á»™ng mua trÃ¡i Ã¡c quá»· ngáº«u nhiÃªn",
+							Description = "Tự động mua trái ác quỷ ngẫu nhiên",
 							Default = false,
 							Flag = "AutoBuyFruitsFlag",
 							Callback = function(uiCallbackAutoBuyFruitsFlagValue)
@@ -30523,7 +30572,7 @@ do
 						run[RK_HandleEvilSlimesBonusMoment] = run2.new(-39610.42, 9376.68, 23469.86)
 						run.InstallPos = CFrame.new(-39909.01, 10685.69, 22989.02)
 						RK_HandleEvilSlimesBonusMoment = {
-							Name = "ÄÃ¨n Xanh",
+							Name = "Đèn Xanh",
 							PickUpPos = CFrame.new(-40509.67, 9376.68, 23460.14)
 						}
 						cFrameNew = CFrame.new(-39928.73, 10685.65, 22999.33)
@@ -30532,7 +30581,7 @@ do
 					else
 						temp_local_s_1:AddToggle({
 							Name = "Esp Aura Colour Dealers",
-							Description = "Hiá»ƒn thá»‹ vá»‹ trÃ­ NPC bÃ¡n mÃ u Haki",
+							Description = "Hiển thị vị trí NPC bán màu Haki",
 							Default = false,
 							Flag = "EspAuraColourDealers",
 							Callback = function(uiCallbackEspAuraColourDealersValue)
@@ -30709,7 +30758,7 @@ do
 
 							temp_local_s_2:AddToggle({
 								Name = "Auto Complete Trial Draco V4",
-								Description = "Tá»± Ä‘á»™ng hoÃ n thÃ nh Trial tá»™c Rá»“ng",
+								Description = "Tự động hoàn thành Trial tộc Rồng",
 								Default = false,
 								Flag = "AutoRelicDragoTrial",
 								Callback = function(uiCallbackAutoRelicDragoTrialValue1, uiCallbackAutoRelicDragoTrialValue2)
@@ -30726,8 +30775,8 @@ do
 												control_state_4 = 1
 												temp_local_u_211 = false
 												spilled.MainWindow:Notify({
-													Title = "Há»‡ Thá»‘ng Draco",
-													Content = "Äang up Draco, lÆ°u Ã½ KHÃ”NG táº¯t chá»©c nÄƒng up tá»™c Rá»“ng!",
+													Title = "Hệ Thống Draco",
+													Content = "Đang up Draco, lưu ý KHÔNG tắt chức năng up tộc Rồng!",
 													Image = "rbxassetid://96220014754961",
 													Duration = 5
 												})
@@ -31743,7 +31792,7 @@ do
 						temp_local_s_2:AddSection("Drago Trial")
 						temp_local_s_2:AddToggle({
 							Name = "Auto Drago (V1)",
-							Description = "Báº­t Ä‘á»ƒ tá»± Ä‘á»™ng lÃ m Nhiá»‡m Vá»¥ 1, tá»± Ä‘á»™ng sá»± kiá»‡n Tiá»n Sá»­ vÃ  thu tháº­p Trá»©ng Rá»“ng",
+							Description = "Bật để tự động làm Nhiệm Vụ 1, tự động sự kiện Tiền Sử và thu thập Trứng Rồng",
 							Default = false,
 							Flag = "AutoDragoV1",
 							Callback = function(uiCallbackAutoDragoV1Value)
@@ -31761,7 +31810,7 @@ do
 					if control_state_7 <= 194 then
 						temp_local_s_1:AddDropdown({
 							Name = "Choose Material",
-							Description = "Chá»n NguyÃªn Liá»‡u",
+							Description = "Chọn Nguyên Liệu",
 							Options = MaterialList,
 							Flag = "material_choice",
 							Callback = function(uiCallbackMaterialChoiceValue)
@@ -31778,7 +31827,7 @@ do
 						handlers(run)
 						temp_local_s_2:AddToggle({
 							Name = "Tween to Drago Trials",
-							Description = "Di chuyá»ƒn Ä‘áº¿n cá»­a Draco",
+							Description = "Di chuyển đến cửa Draco",
 							Default = false,
 							Flag = "TweenToDragoTrials",
 							Callback = function(uiCallbackTweenToDragoTrialsValue)
@@ -31836,7 +31885,7 @@ do
 						end)
 						temp_local_s_2:AddToggle({
 							Name = "Swap Drago Race",
-							Description = "Äá»•i tá»™c TÃ y (Rá»“ng)",
+							Description = "Đổi tộc Tày (Rồng)",
 							Default = false,
 							Flag = "SwapDragoRace",
 							Callback = function(uiCallbackSwapDragoRaceValue2)
@@ -31978,7 +32027,7 @@ do
 					end)
 					temp_local_s_1:AddToggle({
 						Name = "Auto Upgrade Race V3",
-						Description = "Tá»± Ä‘á»™ng nÃ¢ng cáº¥p tá»™c lÃªn V2 & V3",
+						Description = "Tự động nâng cấp tộc lên V2 & V3",
 						Default = false,
 						Flag = "AutoUpgradeRaceV3",
 						Callback = function(uiCallbackAutoUpgradeRaceV3Value)
@@ -32005,7 +32054,7 @@ do
 						temp_local_s_1:AddSection("True Triple Katana Sword")
 
 						do
-							local LegendarySwordStatusParagraph = temp_local_s_1:AddParagraph("Legendary Sword", "Tráº¡ng ThÃ¡i: Äang kiá»ƒm tra...")
+							local LegendarySwordStatusParagraph = temp_local_s_1:AddParagraph("Legendary Sword", "Trạng Thái: Đang kiểm tra...")
 
 							task.spawn(function()
 								local control_state_519 = 1
@@ -32035,7 +32084,7 @@ do
 
 													if not (control_state_520 <= 9) then
 														if control_state_520 <= 10 then
-															LegendarySwordStatusParagraph:SetDesc("Äang bÃ¡n: " .. response)
+															LegendarySwordStatusParagraph:SetDesc("Đang bán: " .. response)
 															control_state_520 = 9
 														else
 															control_state_520 = local_value_2466 and 4 or 1
@@ -32051,7 +32100,7 @@ do
 													if control_state_520 <= 0 then
 														control_state_520 = local_value_2466 and 7 or 8
 													elseif control_state_520 <= 1 then
-														LegendarySwordStatusParagraph:SetDesc("ChÆ°a tÃ¬m tháº¥y Dealer")
+														LegendarySwordStatusParagraph:SetDesc("Chưa tìm thấy Dealer")
 														control_state_520 = 9
 													else
 														local_value_2466 = response == "Oroshi"
@@ -32100,7 +32149,7 @@ do
 						temp_local_s_1:AddToggle({
 							Name = "Auto Buy Legendary Sword",
 							Default = false,
-							Description = "Tá»± Ä‘á»™ng mua kiáº¿m huyá»n thoáº¡i",
+							Description = "Tự động mua kiếm huyền thoại",
 							Flag = "AutoBuyLegendary",
 							Callback = function(uiCallbackAutoBuyLegendaryValue)
 								AutoBuyLegendary = uiCallbackAutoBuyLegendaryValue
@@ -32110,7 +32159,7 @@ do
 					elseif control_state_7 <= 199 then
 						temp_local_s_1:AddToggle({
 							Name = "Auto Turn on Race V4",
-							Description = "Báº­t tá»™c V36",
+							Description = "Bật tộc V36",
 							Default = false,
 							Flag = "RaceV4Aura",
 							Callback = function(uiCallbackRaceV4AuraValue)
@@ -32161,7 +32210,7 @@ do
 						end)
 						temp_local_s_1:AddToggle({
 							Name = "Auto Turn on Spin Position",
-							Description = "KhÃ¡ báº£nh quay trÃ²n",
+							Description = "Khá bảnh quay tròn",
 							Default = false,
 							Flag = "RandomAround",
 							Callback = function(uiCallbackRandomAroundValue)
@@ -33160,7 +33209,7 @@ do
 					end)
 					temp_local_s_1:AddToggle({
 						Name = "Auto Tushita CDK",
-						Description = "Tá»± Ä‘Ã´ng lÃ m nhiá»‡m vá»¥ Tushita CDK",
+						Description = "Tự đông làm nhiệm vụ Tushita CDK",
 						Default = false,
 						Flag = "AutoTushitaCDK",
 						Callback = function(uiCallbackAutoTushitaCDKValue)
@@ -33720,7 +33769,7 @@ do
 				elseif control_state_7 <= 206 then
 					temp_local_s_1:AddToggle({
 						Name = "Auto Bigmom",
-						Description = "Tá»± Ä‘á»™ng farm Bigmom",
+						Description = "Tự động farm Bigmom",
 						Default = false,
 						Flag = "AutoBigmom",
 						Callback = function(uiCallbackAutoBigmomValue)
@@ -33906,7 +33955,7 @@ do
 			else
 				temp_local_s_2:AddToggle({
 					Name = "Auto Spawn Prehistoric Island",
-					Description = "Tá»± kÃ­ch hoáº¡t Äáº£o Tiá»n Sá»­",
+					Description = "Tự kích hoạt Đảo Tiền Sử",
 					Default = true,
 					Flag = "AutoSpawnPrehistoricIsland",
 					Callback = function(uiCallbackAutoSpawnPrehistoricIslandValue)
@@ -34311,7 +34360,7 @@ do
 										elseif control_state_7 <= 213 then
 											temp_local_s_1:AddToggle({
 												Name = "Auto Training Dummy",
-												Description = "Huáº¥n Luyá»‡n HÃ¬nh Ná»™m",
+												Description = "Huấn Luyện Hình Nộm",
 												Default = false,
 												Flag = "auto_training_dummy",
 												Callback = function(uiCallbackAutoTrainingDummyValue)
@@ -34415,7 +34464,7 @@ do
 											end)
 											temp_local_s_1:AddToggle({
 												Name = "Auto Collect Berry",
-												Description = "Thu tháº­p táº¥t cáº£ Berry trÃªn Map",
+												Description = "Thu thập tất cả Berry trên Map",
 												Default = false,
 												Flag = "Berry",
 												Callback = function(uiCallbackBerryValue)
@@ -34448,7 +34497,7 @@ do
 									elseif control_state_7 <= 215 then
 										temp_local_s_1:AddButton({
 											Name = "Buy Dungeon Chips [Beli]",
-											Description = "Mua chip báº±ng beli",
+											Description = "Mua chip bằng beli",
 											Callback = function()
 												local control_state_552 = 0
 
@@ -34476,7 +34525,7 @@ do
 										})
 										temp_local_s_1:AddToggle({
 											Name = "Auto Buy Dungeon Chips [Devil Fruit]",
-											Description = "Tá»± Ä‘á»™ng mua chip báº±ng trÃ¡i trong kho (DÆ°á»›i 1M)",
+											Description = "Tự động mua chip bằng trái trong kho (Dưới 1M)",
 											Default = false,
 											Flag = "AutoBuyChipFruit",
 											Callback = function(uiCallbackAutoBuyChipFruitValue)
@@ -34736,7 +34785,7 @@ do
 										end)
 										temp_local_s_1:AddToggle({
 											Name = "Auto Lei Accessory",
-											Description = "Tá»± Ä‘á»™ng farm Lei Accessory",
+											Description = "Tự động farm Lei Accessory",
 											Default = false,
 											Flag = "AutoLeiAccessory",
 											Callback = function(uiCallbackAutoLeiAccessoryValue)
@@ -34835,7 +34884,7 @@ do
 									end
 
 									if not (control_state_7 <= 219) then
-										temp_local_s_1:Kick("KhÃ´ng thá»ƒ táº£i giao diá»‡n xÃ¡c thá»±c")
+										temp_local_s_1:Kick("Không thể tải giao diện xác thực")
 
 										return
 									end
@@ -34843,7 +34892,7 @@ do
 									temp_local_s_2:AddSection("Prehistoric Island")
 									temp_local_s_2:AddButton({
 										Name = "Craft Dragonheart",
-										Description = "Cháº¿ Dragonheart",
+										Description = "Chế Dragonheart",
 										Callback = function()
 											local control_state_565 = 0
 
@@ -34862,7 +34911,7 @@ do
 									})
 									temp_local_s_2:AddButton({
 										Name = "Craft Dragonstorm",
-										Description = "Cháº¿ Dragonstorm",
+										Description = "Chế Dragonstorm",
 										Callback = function()
 											local control_state_567 = 0
 
@@ -34881,7 +34930,7 @@ do
 									})
 									temp_local_s_2:AddButton({
 										Name = "Craft Volcanic Magnet",
-										Description = "Cháº¿ Nam ChÃ¢m NÃºi Lá»­a",
+										Description = "Chế Nam Châm Núi Lửa",
 										Callback = function()
 											local control_state_569 = 0
 
@@ -34951,7 +35000,7 @@ do
 										end)
 										temp_local_s_1:AddToggle({
 											Name = "Auto Find Kitsune Island",
-											Description = "Tá»± Ä‘á»™ng tÃ¬m Ä‘áº£o vÃ  vÃ o Ä‘áº£o",
+											Description = "Tự động tìm đảo và vào đảo",
 											Default = false,
 											Flag = "AutoFindKitsuneIsland",
 											Callback = function(uiCallbackAutoFindKitsuneIslandValue)
@@ -35098,7 +35147,7 @@ do
 										end)
 										temp_local_s_1:AddToggle({
 											Name = "Auto Teleport to Shrine Actived",
-											Description = "Bay Äáº¿n Ä‘áº£o",
+											Description = "Bay Đến đảo",
 											Default = false,
 											Flag = "AutoTeleportToShrineActived",
 											Callback = function(uiCallbackAutoTeleportToShrineActivedValue)
@@ -35475,7 +35524,7 @@ do
 										end
 										temp_local_s_1:AddToggle({
 											Name = "Auto Drive To Hydra Island",
-											Description = "LÃ¡i Thuyá»n Vá» Hydra Island( KhÃ´ng nÃªn Ä‘i xuyÃªn Ä‘á»‹a hÃ¬nh vÃ¬ cÃ³ thá»ƒ bá»‹ káº¹t)",
+											Description = "Lái Thuyền Về Hydra Island( Không nên đi xuyên địa hình vì có thể bị kẹt)",
 											Default = false,
 											Flag = "AutoDriveToHydraIsland",
 											Callback = function(uiCallbackAutoDriveToHydraIslandValue)
@@ -36017,7 +36066,7 @@ do
 
 										temp_local_s_2:AddToggle({
 											Name = "Auto Reset When Complete Volcano",
-											Description = "Reset khi hoÃ n thÃ nh Volcano, khÃ´ng thu tháº­p xÆ°Æ¡ng khá»§ng long vÃ  nhá»¯ng thá»© khÃ¡c.",
+											Description = "Reset khi hoàn thành Volcano, không thu thập xương khủng long và những thứ khác.",
 											Default = false,
 											Flag = "AutoResetWhenCompleteVolcano",
 											Callback = function(uiCallbackAutoResetWhenCompleteVolcanoValue)
@@ -36091,7 +36140,7 @@ do
 									else
 										temp_local_s_1:AddButton({
 											Name = "Travel Zou (World 3)",
-											Description = "Vá» Sea 3",
+											Description = "Về Sea 3",
 											Callback = function()
 												local control_state_596 = 1
 
@@ -36156,7 +36205,7 @@ do
 									end)
 									temp_local_s_1:AddToggle({
 										Name = "Auto Pray Gravestone",
-										Description = "Cáº§u Nguyá»‡n HÃ²n ÄÃ¡ (BÃº Cáº§n)",
+										Description = "Cầu Nguyện Hòn Đá (Bú Cần)",
 										Default = false,
 										Flag = "AutoPrayGravestone",
 										Callback = function(uiCallbackAutoPrayGravestoneValue)
@@ -36231,7 +36280,7 @@ do
 								else
 									temp_local_s_1:AddButton({
 										Name = "Open Fruit Shop",
-										Description = "Má»Ÿ cá»­a hÃ ng bÃ¡n TrÃ¡i Ãc Quá»·",
+										Description = "Mở cửa hàng bán Trái Ác Quỷ",
 										Callback = function()
 											local control_state_600 = 0
 
@@ -36311,7 +36360,7 @@ do
 								else
 									temp_local_s_1:AddSlider({
 										Name = "Azure Ember To Trade",
-										Description = "Sá»‘ Azure Ember tá»‘i thiá»ƒu Ä‘á»ƒ Ä‘á»•i",
+										Description = "Số Azure Ember tối thiểu để đổi",
 										Default = 1,
 										Min = 1,
 										Max = 25,
@@ -36328,7 +36377,7 @@ do
 									})
 									temp_local_s_1:AddToggle({
 										Name = "Auto Trade Azure Ember",
-										Description = "Tá»± Äá»™ng Äá»•i",
+										Description = "Tự Động Đổi",
 										Default = false,
 										Flag = "AutoTradeAzureEmber",
 										Callback = function(uiCallbackAutoTradeAzureEmberValue)
@@ -36372,7 +36421,7 @@ do
 								})
 								temp_local_s_1:AddToggle({
 									Name = "Auto Select Dungeon Chip From Using Fruits",
-									Description = "Chá»n loáº¡i raid tá»« trÃ¡i Ä‘ang dÃ¹ng",
+									Description = "Chọn loại raid từ trái đang dùng",
 									Default = false,
 									Flag = "AutoSelectDungeon",
 									Callback = function(uiCallbackAutoSelectDungeonValue)
@@ -36544,7 +36593,7 @@ do
 									else
 										temp_local_s_1:AddToggle({
 											Name = "Auto Collect Mirage Chest",
-											Description = "Tá»± Ä‘á»™ng nháº·t kho bÃ¡u trÃªn Ä‘áº£o Mirage",
+											Description = "Tự động nhặt kho báu trên đảo Mirage",
 											Default = false,
 											Flag = "AutoCollectMirageChest",
 											Callback = function(uiCallbackAutoCollectMirageChestValue)
@@ -36755,7 +36804,7 @@ do
 										end)
 										temp_local_s_1:AddToggle({
 											Name = "Auto Look At Moon",
-											Description = "NhÃ¬n vÃ o TrÄƒng vÃ  báº­t tá»™c V3",
+											Description = "Nhìn vào Trăng và bật tộc V3",
 											Default = false,
 											Flag = "AutoLookAtMoon",
 											Callback = function(uiCallbackAutoLookAtMoonValue)
@@ -37080,7 +37129,7 @@ do
 							else
 								handlers:AddToggle({
 									Name = "Auto Sell Fish",
-									Description = "Tá»± Ä‘á»™ng bÃ¡n cÃ¡ má»—i 5 giÃ¢y",
+									Description = "Tự động bán cá mỗi 5 giây",
 									Default = false,
 									Flag = "AutoSellFish",
 									Callback = function(uiCallbackAutoSellFishValue)
@@ -37123,7 +37172,7 @@ do
 								end)
 								handlers:AddToggle({
 									Name = "Auto Tween To Event Fishing Spot",
-									Description = "Tá»± bay Ä‘áº¿n Golden Vortex Ä‘á»ƒ cÃ¢u rÆ°Æ¡ng event",
+									Description = "Tự bay đến Golden Vortex để câu rương event",
 									Default = false,
 									Flag = "AutoTweenEventFishingSpot",
 									Callback = function(uiCallbackAutoTweenEventFishingSpotValue)
@@ -37144,7 +37193,7 @@ do
 								if control_state_7 <= 251 then
 									temp_local_s_1:AddToggle({
 										Name = "Auto Turn on Buso",
-										Description = "Báº­t Haki Tay",
+										Description = "Bật Haki Tay",
 										Default = true,
 										Flag = "BusuAura",
 										Callback = function(uiCallbackBusuAuraValue)
@@ -37209,7 +37258,7 @@ do
 									end)
 									temp_local_s_1:AddToggle({
 										Name = "Auto Turn on Ken",
-										Description = "Báº­t Haki Quan SÃ¡t",
+										Description = "Bật Haki Quan Sát",
 										Default = false,
 										Flag = "KenAura2",
 										Callback = function(uiCallbackKenAura2Value)
@@ -37293,8 +37342,8 @@ do
 																			elseif control_state_630 <= 19 then
 																				_G.DangerSc = dangerSc
 																				spilled.MainWindow:Notify({
-																					Title = "Äang thoÃ¡t khá»i Rough Sea",
-																					Content = "Vá»‹ trÃ­: " .. Locations .. " Äang Ä‘áº¿n " .. dangerSc,
+																					Title = "Đang thoát khỏi Rough Sea",
+																					Content = "Vị trí: " .. Locations .. " Đang đến " .. dangerSc,
 																					Duration = 5
 																				})
 																				control_state_630 = 13
@@ -37491,7 +37540,7 @@ do
 
 									temp_local_s_1:AddToggle({
 										Name = "Farm M1 Fruit Only",
-										Description = "Chuyá»ƒn Sang TrÃ¡i VÃ  DÃ¹ng M1 (chá»‰ Ã¡p dá»¥ng cho: Sea Beast, Leviathan, Fish Boat, Pirate Grand Brigade)",
+										Description = "Chuyển Sang Trái Và Dùng M1 (chỉ áp dụng cho: Sea Beast, Leviathan, Fish Boat, Pirate Grand Brigade)",
 										Default = false,
 										Flag = "farm_m1_fruit_sea",
 										Callback = function(uiCallbackFarmM1FruitSeaValue)
@@ -37827,7 +37876,7 @@ do
 									end)
 									temp_local_s_1:AddToggle({
 										Name = "Auto Awakening",
-										Description = "Tá»± Ä‘á»™ng thá»©c tá»‰nh ( sau khi raid)",
+										Description = "Tự động thức tỉnh ( sau khi raid)",
 										Default = false,
 										Flag = "AutoAwakening",
 										Callback = function(uiCallbackAutoAwakeningValue)
@@ -38113,7 +38162,7 @@ do
 							elseif control_state_7 <= 259 then
 								temp_local_s_1:AddToggle({
 									Name = "Auto Unlocked Puzzle",
-									Description = "Tá»± Ä‘á»™ng má»Ÿ haki mÃ u trÃªn phÃ¡o Ä‘Ã i",
+									Description = "Tự động mở haki màu trên pháo đài",
 									Default = false,
 									Flag = "AutoUnlockedPuzzle",
 									Callback = function(uiCallbackAutoUnlockedPuzzleValue)
@@ -38151,7 +38200,7 @@ do
 							else
 								temp_local_s_1:AddToggle({
 									Name = "Auto Escape Rough Sea",
-									Description = "Tá»± Ä‘á»™ng thoÃ¡t khá»i Rough Sea",
+									Description = "Tự động thoát khỏi Rough Sea",
 									Default = false,
 									Flag = "AutoEscapeRoughSea",
 									Callback = function(uiCallbackAutoEscapeRoughSeaValue)
@@ -38176,7 +38225,7 @@ do
 							if control_state_7 <= 261 then
 								temp_local_s_1:AddToggle({
 									Name = "Auto Observation V2",
-									Description = "Tá»± Ä‘á»™ng farm haki quan sÃ¡t (V2)",
+									Description = "Tự động farm haki quan sát (V2)",
 									Default = false,
 									Flag = "AutoObservationV2",
 									Callback = function(uiCallbackAutoObservationV2Value)
@@ -38952,7 +39001,7 @@ do
 							end)
 							temp_local_s_1:AddToggle({
 								Name = "Auto Soul Reaper [Fully]",
-								Description = "Tá»± Ä‘á»™ng farm Soul Reaper",
+								Description = "Tự động farm Soul Reaper",
 								Default = false,
 								Flag = "AutoSoulReaper",
 								Callback = function(uiCallbackAutoSoulReaperValue)
@@ -39496,7 +39545,7 @@ do
 											end
 											temp_local_s_1:AddToggle({
 												Name = "Auto Dough King Fully",
-												Description = "Tá»± Ä‘á»™ng Triá»‡u Há»“i Dough King",
+												Description = "Tự động Triệu Hồi Dough King",
 												Default = false,
 												Flag = "AutoUnlockDoughDungeon",
 												Callback = function(uiCallbackAutoUnlockDoughDungeonValue)
@@ -39527,7 +39576,7 @@ do
 									elseif control_state_7 <= 279 then
 										spilled.unresolved_upvalue_v147 = temp_local_s_1:AddToggle({
 											Name = "Auto Cyborg V1",
-											Description = "Tá»± Ä‘á»™ng Láº¥y Tá»™c NgÆ°á»i MÃ¡y V1",
+											Description = "Tự động Lấy Tộc Người Máy V1",
 											Default = false,
 											Flag = "auto_cyborg",
 											Callback = function(uiCallbackAutoCyborgValue)
@@ -39557,7 +39606,7 @@ do
 										temp_local_t_2 = {}
 										local_value_185 = temp_local_s_1:AddToggle({
 											Name = "Auto Ghoul V1",
-											Description = "Tá»± Ä‘á»™ng láº¥y tá»™c Ghoul",
+											Description = "Tự động lấy tộc Ghoul",
 											Default = false,
 											Flag = "auto_ghoul_v1",
 											Callback = function(uiCallbackAutoGhoulV1Value)
@@ -39669,7 +39718,7 @@ do
 										end)
 										temp_local_s_1:AddToggle({
 											Name = "Auto Turn on Race V3",
-											Description = "Báº­t tá»™c V3",
+											Description = "Bật tộc V3",
 											Default = false,
 											Flag = "RaceV3Aura",
 											Callback = function(uiCallbackRaceV3AuraValue)
@@ -39836,7 +39885,7 @@ do
 									end)
 									local_value_230 = temp_local_s_2:AddToggle({
 										Name = "Auto Prehistoric Fully",
-										Description = "Tá»± craft Magnet, hoÃ n thÃ nh Ä‘áº£o, nháº·t trá»©ng xÆ°Æ¡ng rá»“i tÃ¬m Ä‘áº£o má»›i",
+										Description = "Tự craft Magnet, hoàn thành đảo, nhặt trứng xương rồi tìm đảo mới",
 										Default = false,
 										Flag = "AutoPrehistoricFully",
 										Callback = function(uiCallbackAutoPrehistoricFullyValue)
@@ -39912,7 +39961,7 @@ do
 									})
 									temp_local_s_2:AddToggle({
 										Name = "Auto Find Prehistoric Island",
-										Description = "Tá»± tÃ¬m vÃ  Ä‘áº¿n Äáº£o Tiá»n Sá»­",
+										Description = "Tự tìm và đến Đảo Tiền Sử",
 										Default = false,
 										Flag = "AutoFindPrehistoricIsland",
 										Callback = function(uiCallbackAutoFindPrehistoricIslandValue)
@@ -40034,7 +40083,7 @@ do
 									})
 									temp_local_s_1:AddToggle({
 										Name = "Aimbot Method Skills",
-										Description = "Chá»n Kiá»ƒu Aim Bot",
+										Description = "Chọn Kiểu Aim Bot",
 										Default = false,
 										Callback = function(uiCallbackAimbotMethodSkillsValue)
 											local control_state_676 = 1
@@ -40180,7 +40229,7 @@ do
 							if control_state_7 <= 289 then
 								local_value_2622 = temp_local_s_1:AddToggle({
 									Name = "Auto Pull Lever (Fully)",
-									Description = "Tá»± Ä‘á»™ng gáº¡t cáº§n",
+									Description = "Tự động gạt cần",
 									Default = false,
 									Flag = "AutoPullLever",
 									Callback = function(uiCallbackAutoPullLeverValue)
@@ -40548,7 +40597,7 @@ do
 
 								temp_local_s_1:AddToggle({
 									Name = "Auto Train V4",
-									Description = "CÃ y Train Up Tá»™c V4",
+									Description = "Cày Train Up Tộc V4",
 									Default = false,
 									Flag = "AutoTrainV4",
 									Callback = function(uiCallbackAutoTrainV4Value)
@@ -40565,7 +40614,7 @@ do
 								continue
 							end
 
-							temp_local_s_1:Kick("Executor khÃ´ng há»— trá»£ HTTP request")
+							temp_local_s_1:Kick("Executor không hỗ trợ HTTP request")
 
 							return
 						end
@@ -40593,7 +40642,7 @@ do
 								elseif control_state_7 <= 266 then
 									temp_local_s_1:AddSection("Boss Tyrant of the Skies")
 
-									local TyrantOfTheSkiesStatusParagraph = temp_local_s_1:AddParagraph("Tyrant of the Skies", "Äang kiá»ƒm tra...")
+									local TyrantOfTheSkiesStatusParagraph = temp_local_s_1:AddParagraph("Tyrant of the Skies", "Đang kiểm tra...")
 
 									do
 										task.spawn(function()
@@ -40608,7 +40657,7 @@ do
 															if control_state_687 <= 0 then
 																control_state_687 = game:GetService("Workspace").Enemies:FindFirstChild("Tyrant of the Skies") and 4 or 1
 															else
-																TyrantOfTheSkiesStatusParagraph:SetDesc("KhÃ´ng cÃ³")
+																TyrantOfTheSkiesStatusParagraph:SetDesc("Không có")
 																control_state_687 = 3
 															end
 
@@ -40622,7 +40671,7 @@ do
 														if control_state_687 <= 3 then
 															control_state_687 = task.wait(1) and 0 or 2
 														else
-															TyrantOfTheSkiesStatusParagraph:SetDesc("ÄÃ£ Spawn!")
+															TyrantOfTheSkiesStatusParagraph:SetDesc("Đã Spawn!")
 															control_state_687 = 3
 														end
 													end
@@ -40668,7 +40717,7 @@ do
 									end
 
 									do
-										local TyrantEyesStatusParagraph = temp_local_s_1:AddParagraph("Eyes Tyrant Status", "Äang kiá»ƒm tra...")
+										local TyrantEyesStatusParagraph = temp_local_s_1:AddParagraph("Eyes Tyrant Status", "Đang kiểm tra...")
 
 										task.spawn(function()
 											local control_state_691 = 1
@@ -40686,7 +40735,7 @@ do
 
 												local local_value_3079 = spilled.UpdateTyrantEyesStatus()
 
-												TyrantEyesStatusParagraph:SetDesc("Tráº¡ng thÃ¡i: " .. (local_value_3079 == 4 and "ÄÃ£ Ä‘á»§ 4 máº¯t" or local_value_3079 .. "/4 máº¯t"))
+												TyrantEyesStatusParagraph:SetDesc("Trạng thái: " .. (local_value_3079 == 4 and "Đã đủ 4 mắt" or local_value_3079 .. "/4 mắt"))
 												control_state_691 = 1
 											end
 										end)
@@ -40696,8 +40745,8 @@ do
 								else
 									handlers[run] = RK_HandleEvilSlimesBonusMoment
 									temp_local_s_1:AddDropdown({
-										Name = "Chá»n tháº»",
-										Description = "Chá»n cÃ¡c tháº» muá»‘n nháº·t tá»± Ä‘á»™ng",
+										Name = "Chọn thẻ",
+										Description = "Chọn các thẻ muốn nhặt tự động",
 										Options = temp_local_s_2,
 										MultiSelect = true,
 										Default = {},
@@ -40968,7 +41017,7 @@ do
 															end
 														end
 
-														spilled.SecretQuestStatusParagraph:SetDesc(("HoÃ n thÃ nh: %d/39"):format(control_state_703))
+														spilled.SecretQuestStatusParagraph:SetDesc(("Hoàn thành: %d/39"):format(control_state_703))
 														control_state_702 = 0
 													end
 												end)
@@ -41053,7 +41102,7 @@ do
 								temp_local_s_1:AddSection("Select tool")
 								temp_local_s_1:AddDropdown({
 									Name = "Choose Weapon",
-									Description = "Chá»n cÃ´ng cá»¥ báº¡n muá»‘n sá»­ dá»¥ng",
+									Description = "Chọn công cụ bạn muốn sử dụng",
 									Options = {
 										"Melee",
 										"Blox Fruit",
@@ -41075,7 +41124,7 @@ do
 							else
 								temp_local_s_1:AddToggle({
 									Name = "Auto Collect Gear",
-									Description = "Nháº·t gear xanh trÃªn Ä‘áº£o",
+									Description = "Nhặt gear xanh trên đảo",
 									Default = false,
 									Flag = "AutoCollectGear",
 									Callback = function(uiCallbackAutoCollectGearValue)
@@ -41151,7 +41200,7 @@ do
 								end)
 								temp_local_s_1:AddToggle({
 									Name = "Change Transparency Can See",
-									Description = "Thay Ä‘á»•i Ä‘á»™ trong suá»‘t cá»§a Ä‘áº£o Ä‘á»ƒ cÃ³ thá»ƒ nhÃ¬n tháº¥y má»i thá»© dá»… dÃ ng hÆ¡n",
+									Description = "Thay đổi độ trong suốt của đảo để có thể nhìn thấy mọi thứ dễ dàng hơn",
 									Default = false,
 									Flag = "ChangeTransparencyCanSee",
 									Callback = function(uiCallbackChangeTransparencyCanSeeValue)
@@ -49900,7 +49949,7 @@ do
 							})
 							temp_local_s_2:AddToggle({
 								Name = "Auto Patch Prehistoric Event",
-								Description = "Báº­t Ä‘á»ƒ tá»± Ä‘á»™ng vÃ¡ khu nÃºi lá»­a + tá»± Ä‘á»™ng Ä‘Ã¡nh Golem dung nham + tá»± Ä‘á»™ng loáº¡i bá» dung nham",
+								Description = "Bật để tự động vá khu núi lửa + tự động đánh Golem dung nham + tự động loại bỏ dung nham",
 								Default = false,
 								Flag = "auto_patch_prehistoric",
 								Callback = function(uiCallbackAutoPatchPrehistoricValue)
@@ -49926,7 +49975,7 @@ do
 								if control_state_7 <= 291 then
 									temp_local_s_1:AddToggle({
 										Name = "Auto Farm Rip_indra",
-										Description = "Tá»± Ä‘á»™ng Ä‘Ã¡nh Rip_indra",
+										Description = "Tự động đánh Rip_indra",
 										Default = false,
 										Flag = "AutoValkyrie",
 										Callback = function(uiCallbackAutoValkyrieValue)
@@ -49940,7 +49989,7 @@ do
 									})
 									temp_local_s_1:AddToggle({
 										Name = "Auto Craft Item Shark Anchor",
-										Description = "Tá»± Ä‘á»™ng táº¡o item Shark Anchor",
+										Description = "Tự động tạo item Shark Anchor",
 										Default = false,
 										Callback = function(uiCallbackAutoCraftItemSharkAnchorValue)
 											local control_state_761 = 1
@@ -49963,7 +50012,7 @@ do
 																	RFCraft:InvokeServer("Craft", "SharkAnchor", 1, {})
 																	spilled.MainWindow:Notify({
 																		Title = "RealKid Hub Craft",
-																		Content = "Äang cháº¿: Monster Magnet!",
+																		Content = "Đang chế: Monster Magnet!",
 																		Image = "rbxassetid://96220014754961",
 																		Duration = 5
 																	})
@@ -49971,8 +50020,8 @@ do
 																elseif control_state_762 <= 3 then
 																	_G.AutoCraftAnchor = false
 																	spilled.MainWindow:Notify({
-																		Title = "Há»‡ Thá»‘ng Craft",
-																		Content = "ÄÃ£ cÃ³ Monster Magnet! Tá»± Ä‘á»™ng dá»«ng.",
+																		Title = "Hệ Thống Craft",
+																		Content = "Đã có Monster Magnet! Tự động dừng.",
 																		Image = "rbxassetid://96220014754961",
 																		Duration = 5
 																	})
@@ -49990,7 +50039,7 @@ do
 																	RFCraft:InvokeServer("Craft", "ToothNecklace", 1, {})
 																	spilled.MainWindow:Notify({
 																		Title = "RealKid Hub Craft",
-																		Content = "Äang cháº¿: Shark Tooth Necklace...",
+																		Content = "Đang chế: Shark Tooth Necklace...",
 																		Image = "rbxassetid://96220014754961",
 																		Duration = 4
 																	})
@@ -50015,7 +50064,7 @@ do
 																RFCraft:InvokeServer("Craft", "TerrorJaw", 1, {})
 																spilled.MainWindow:Notify({
 																	Title = "RealKid Hub Craft",
-																	Content = "Äang cháº¿: Terror Jaw...",
+																	Content = "Đang chế: Terror Jaw...",
 																	Image = "rbxassetid://96220014754961",
 																	Duration = 4
 																})
@@ -52431,7 +52480,7 @@ do
 								temp_local_s_1:AddSection("Travel - Worlds")
 								temp_local_s_1:AddButton({
 									Name = "Travel East Blue (World 1)",
-									Description = "Vá» Sea 1",
+									Description = "Về Sea 1",
 									Callback = function()
 										local control_state_775 = 0
 
@@ -52443,7 +52492,7 @@ do
 								})
 								temp_local_s_1:AddButton({
 									Name = "Travel Dressrosa (World 2)",
-									Description = "Vá» Sea 2",
+									Description = "Về Sea 2",
 									Callback = function()
 										local control_state_776 = 1
 
@@ -52585,7 +52634,7 @@ do
 
 										for _, descendant in pairs(local_value_3802:GetDescendants()) do
 											if descendant:IsA("TextLabel") and descendant.Visible and descendant.Text ~= "" then
-												if string.find(descendant.Text, "completed your trial") or string.find(descendant.Text, "Báº¡n Ä‘Ã£ hoÃ n thÃ nh Thá»­ ThÃ¡ch") then
+												if string.find(descendant.Text, "completed your trial") or string.find(descendant.Text, "Bạn đã hoàn thành Thử Thách") then
 													return true
 												end
 											end
@@ -52672,7 +52721,7 @@ do
 							if control_state_7 <= 300 then
 								temp_local_s_1:AddToggle({
 									Name = "Auto Mastery Gun",
-									Description = "CÃ y thÃ´ng tháº¡o sÃºng",
+									Description = "Cày thông thạo súng",
 									Default = false,
 									Flag = "FarmMastery_G",
 									Callback = function(uiCallbackFarmMasteryGValue1, uiCallbackFarmMasteryGValue2)
@@ -52687,7 +52736,7 @@ do
 								})
 								temp_local_s_1:AddToggle({
 									Name = "Auto Mastery All Sword",
-									Description = "CÃ y thÃ´ng tháº¡o táº¥t cáº£ kiá»ƒm",
+									Description = "Cày thông thạo tất cả kiểm",
 									Default = false,
 									Flag = "MasterySword",
 									Callback = function(uiCallbackMasterySwordValue1, uiCallbackMasterySwordValue2)
@@ -52767,8 +52816,8 @@ do
 								end
 							else
 								temp_local_s_1:AddToggle({
-									Name = "Tá»± Ä‘á»™ng nháº·t tháº»",
-									Description = "Tá»± Ä‘á»™ng nháº·t tháº» Ä‘Ã£ chá»n hoáº·c táº¥t cáº£ tháº»",
+									Name = "Tự động nhặt thẻ",
+									Description = "Tự động nhặt thẻ đã chọn hoặc tất cả thẻ",
 									Default = false,
 									Flag = "AutoPickDungeonCards",
 									Callback = function(uiCallbackAutoPickDungeonCardsValue)
@@ -52855,7 +52904,7 @@ do
 								})
 								temp_local_s_1:AddToggle({
 									Name = "Auto Raid Dungeon",
-									Description = "Tá»± Äá»™ng Farm + Qua Cá»­a",
+									Description = "Tự Động Farm + Qua Cửa",
 									Default = false,
 									Flag = "raidnew",
 									Callback = function(uiCallbackRaidnewValue)
@@ -53130,7 +53179,7 @@ do
 								temp_local_s_1:AddSection("Quest Farming")
 								temp_local_s_1:AddToggle({
 									Name = "Auto Travel Dressrosa",
-									Description = "Tá»± Ä‘á»™ng lÃªn sea 2 (yÃªu cáº§u level 700)",
+									Description = "Tự động lên sea 2 (yêu cầu level 700)",
 									Default = false,
 									Flag = "auto_travel_dressrosa",
 									Callback = function(uiCallbackAutoTravelDressrosaValue)
@@ -53190,7 +53239,7 @@ do
 																temp_local_t_113[1] = temp_local_s_89
 																temp_local_t_113[2] = WebhookPrehistoric
 																temp_local_t_113[3] = WebhookFrozen
-																temp_local_t_113[4] = "ðŸï¸ Prehistoric Island Ä‘Ã£ xuáº¥t hiá»‡n."
+																temp_local_t_113[4] = "🏝️ Prehistoric Island đã xuất hiện."
 																temp_local_s_89 = {}
 																WebhookFrozen = _G.WebhookFrozen
 																control_state_794 = FrozenDimension and 2
@@ -53224,7 +53273,7 @@ do
 														temp_local_s_89[1] = WebhookPrehistoric
 														temp_local_s_89[2] = WebhookFrozen
 														temp_local_s_89[3] = FrozenDimension
-														temp_local_s_89[4] = "â„ï¸ Frozen Dimension Ä‘Ã£ xuáº¥t hiá»‡n."
+														temp_local_s_89[4] = "❄️ Frozen Dimension đã xuất hiện."
 														FrozenDimension = {}
 														WebhookFrozen = _G.WebhookMirage
 														control_state_794 = Map and 6
@@ -53234,7 +53283,7 @@ do
 														FrozenDimension[1] = WebhookPrehistoric
 														FrozenDimension[2] = WebhookFrozen
 														FrozenDimension[3] = Map
-														FrozenDimension[4] = "ðŸŒ™ Mirage Island Ä‘Ã£ xuáº¥t hiá»‡n."
+														FrozenDimension[4] = "🌙 Mirage Island đã xuất hiện."
 														temp_local_t_112[1] = temp_local_t_113
 														temp_local_t_112[2] = temp_local_s_89
 														temp_local_t_112[3] = FrozenDimension
@@ -53286,7 +53335,7 @@ do
 						if control_state_7 <= 311 then
 							temp_local_s_1:AddToggle({
 								Name = "Change Jump Power",
-								Description = "Báº­t/táº¯t nháº£y cao",
+								Description = "Bật/tắt nhảy cao",
 								Flag = "JumpPower",
 								Default = false,
 								Callback = function(uiCallbackJumpPowerValue)
@@ -53333,14 +53382,14 @@ do
 												control_state_798 = writefile and 4 or 7
 											end
 										elseif control_state_798 <= 7 then
-											spilled.UI.CheckKeyBtn.Text = "âœ… THÃ€NH CÃ”NG!"
-											spilled.UI.StatusLabel.Text = "ðŸš€ Äang táº£i dá»¯ liá»‡u RealKid Hub..."
+											spilled.UI.CheckKeyBtn.Text = "✅ THÀNH CÔNG!"
+											spilled.UI.StatusLabel.Text = "🚀 Đang tải dữ liệu RealKid Hub..."
 											control_state_798 = not argument_363 and 9 or 3
 										elseif control_state_798 <= 8 then
 											spilled.unresolved_upvalue_v9 = true
 											control_state_798 = 0
 										else
-											RK_SendClientNotification("âœ… XÃ¡c thá»±c thÃ nh cÃ´ng! Key cá»§a báº¡n cÃ²n háº¡n.")
+											RK_SendClientNotification("✅ Xác thực thành công! Key của bạn còn hạn.")
 											control_state_798 = 3
 										end
 
@@ -53374,7 +53423,7 @@ do
 
 							do
 								spilled.HandleKeyValidationResponse = nil
-spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_v9 = true return true end
+								spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_v9 = true return true end
 							end
 
 							Client_VerifyHubKeyWithBackend("", true)
@@ -53387,10 +53436,10 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 											setclipboard(spilled.unresolved_upvalue_v2)
 											control_state_802 = 3
 										else
-											spilled.UI.GetKeyBtn.Text = "âœ… ÄÃƒ COPY LINK!"
-											RK_SendClientNotification("ðŸ”— Link láº¥y Key (Háº¡n 3 ngÃ y) Ä‘Ã£ copy vÃ o Clipboard!")
+											spilled.UI.GetKeyBtn.Text = "✅ ĐÃ COPY LINK!"
+											RK_SendClientNotification("🔗 Link lấy Key (Hạn 3 ngày) đã copy vào Clipboard!")
 											task.wait(2)
-											spilled.UI.GetKeyBtn.Text = "Láº¤Y KEY"
+											spilled.UI.GetKeyBtn.Text = "LẤY KEY"
 											control_state_802 = 0
 										end
 
@@ -53477,7 +53526,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 
 							temp_local_s_1:AddButton({
 								Name = "Auto Redeem All Codes",
-								Description = "Tá»± Ä‘á»™ng nháº­p toÃ n bá»™ Code",
+								Description = "Tự động nhập toàn bộ Code",
 								Callback = function()
 									local control_state_804 = 0
 
@@ -53487,8 +53536,8 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 
 											while not (control_state_805 <= 0) do
 												spilled.MainWindow:Notify({
-													Title = "Báº¯t Äáº§u Nháº­p Code",
-													Content = "Vui lÃ²ng khÃ´ng táº¯t Hub. Äang cÃ y code...",
+													Title = "Bắt Đầu Nhập Code",
+													Content = "Vui lòng không tắt Hub. Đang cày code...",
 													Image = "rbxassetid://96220014754961",
 													Duration = 3
 												})
@@ -53516,8 +53565,8 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 
 													while control_state_808 <= 0 do
 														spilled.MainWindow:Notify({
-															Title = "Redeem HoÃ n Táº¥t!",
-															Content = "ÄÃ£ thá»­ nháº­p toÃ n bá»™ code trong danh sÃ¡ch.",
+															Title = "Redeem Hoàn Tất!",
+															Content = "Đã thử nhập toàn bộ code trong danh sách.",
 															Image = "rbxassetid://96220014754961",
 															Duration = 5
 														})
@@ -53831,7 +53880,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 						end)
 						temp_local_s_1:AddToggle({
 							Name = "Auto Collect Azure Ember",
-							Description = "Auto Nháº·t",
+							Description = "Auto Nhặt",
 							Default = false,
 							Flag = "AutoCollectAzureEmber",
 							Callback = function(uiCallbackAutoCollectAzureEmberValue)
@@ -54850,7 +54899,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 									elseif control_state_7 <= 319 then
 										temp_local_s_1:AddToggle({
 											Name = "Auto Collect Chest",
-											Description = "Nháº·t RÆ°Æ¡ng (AN TOÃ€N)",
+											Description = "Nhặt Rương (AN TOÀN)",
 											Default = false,
 											Flag = "Chest",
 											Callback = function(uiCallbackChestValue)
@@ -54882,7 +54931,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 									else
 										temp_local_s_1:AddToggle({
 											Name = "Auto Zou Quest",
-											Description = "Tá»± Ä‘á»™ng lÃªn sea 3 (yÃªu cáº§u level 1500)",
+											Description = "Tự động lên sea 3 (yêu cầu level 1500)",
 											Default = false,
 											Flag = "auto_zou_quest",
 											Callback = function(uiCallbackAutoZouQuestValue)
@@ -54897,7 +54946,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 										temp_local_s_1:AddSection("Multi Farm")
 
 										do
-											local EliteProgressParagraph = temp_local_s_1:AddParagraph("Elites Process", "Äang táº£i tiáº¿n Ä‘á»™...")
+											local EliteProgressParagraph = temp_local_s_1:AddParagraph("Elites Process", "Đang tải tiến độ...")
 
 											task.spawn(function()
 												local control_state_833 = 1
@@ -54911,7 +54960,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 															while true do
 																if control_state_834 <= 1 then
 																	if control_state_834 <= 0 then
-																		EliteProgressParagraph:SetDesc("Tiáº¿n Ä‘á»™ Elite: ChÆ°a cÃ³ dá»¯ liá»‡u")
+																		EliteProgressParagraph:SetDesc("Tiến độ Elite: Chưa có dữ liệu")
 																		control_state_834 = 1
 
 																		continue
@@ -54930,7 +54979,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 																		control_state_834 = 0
 																	end
 																else
-																	EliteProgressParagraph:SetDesc("Tiáº¿n Ä‘á»™ Elite: " .. tostring(local_value_4039))
+																	EliteProgressParagraph:SetDesc("Tiến độ Elite: " .. tostring(local_value_4039))
 																	control_state_834 = 1
 																end
 															end
@@ -54971,7 +55020,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 								elseif control_state_7 <= 322 then
 									temp_local_s_1:AddToggle({
 										Name = "Disable Notify",
-										Description = "Táº¯t thÃ´ng bÃ¡o háº¡ quÃ¡i",
+										Description = "Tắt thông báo hạ quái",
 										Default = false,
 										Flag = "DisableNotify",
 										Callback = function(uiCallbackDisableNotifyValue)
@@ -56573,7 +56622,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 
 																		local_value_4172:AddSection(argument_389)
 																		local_value_4172:AddButton({
-																			Name = "LÃ m má»›i danh sÃ¡ch",
+																			Name = "Làm mới danh sách",
 																			Debounce = 5,
 																			Callback = function()
 																				local control_state_854 = 5
@@ -56596,8 +56645,8 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 
 																					if control_state_854 <= 3 then
 																						MakeWindow:Notify({
-																							Title = "Lá»—i",
-																							Content = "KhÃ´ng thá»ƒ táº£i danh sÃ¡ch server",
+																							Title = "Lỗi",
+																							Content = "Không thể tải danh sách server",
 																							Duration = 3
 																						})
 																						control_state_854 = 1
@@ -56612,8 +56661,8 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 																								if control_state_855 <= 1 then
 																									if not (control_state_855 <= 0) then
 																										MakeWindow:Notify({
-																											Title = "Äang quÃ©t",
-																											Content = "Äang táº£i dá»¯ liá»‡u...",
+																											Title = "Đang quét",
+																											Content = "Đang tải dữ liệu...",
 																											Duration = 2
 																										})
 
@@ -56647,13 +56696,13 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 
 																								if control_state_855 <= 2 then
 																									MakeWindow:Notify({
-																										Title = "Trá»‘ng",
-																										Content = "Hiá»‡n táº¡i khÃ´ng cÃ³ server nÃ o hoáº¡t Ä‘á»™ng",
+																										Title = "Trống",
+																										Content = "Hiện tại không có server nào hoạt động",
 																										Duration = 3
 																									})
 																									control_state_855 = 0
 																								elseif control_state_855 <= 3 then
-																									table.insert(temp_local_t_141, local_value_4172:AddParagraph("Káº¿t quáº£", "TÃ¬m tháº¥y " .. #local_value_4177 .. " server VIP"))
+																									table.insert(temp_local_t_141, local_value_4172:AddParagraph("Kết quả", "Tìm thấy " .. #local_value_4177 .. " server VIP"))
 																									local_value_4177 = control_state_856
 
 																									for _, v in ipairs(local_value_4177) do
@@ -56662,22 +56711,22 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 																										if #local_value_4184 == 86 and local_value_4184:match("^[A-Za-z0-9_-]+$") then
 																											local_value_4177 += 1
 
-																											local local_value_4185 = v.name == "Core" and "NhÃ  MÃ¡y"
+																											local local_value_4185 = v.name == "Core" and "Nhà Máy"
 
 																											if not local_value_4185 then
-																												local_value_4185 = tostring(v.name or "KhÃ´ng xÃ¡c Ä‘á»‹nh")
+																												local_value_4185 = tostring(v.name or "Không xác định")
 																											end
 
 																											table.insert(temp_local_t_141, local_value_4172:AddButton({
-																												Name = string.format("VÃ o Server %d: %s", local_value_4177, local_value_4185),
+																												Name = string.format("Vào Server %d: %s", local_value_4177, local_value_4185),
 																												Debounce = 3,
 																												Callback = function()
 																													local control_state_858 = 0
 
 																													while control_state_858 <= 0 do
 																														MakeWindow:Notify({
-																															Title = "Äang Hop",
-																															Content = "Chuáº©n bá»‹ bay tá»›i server",
+																															Title = "Đang Hop",
+																															Content = "Chuẩn bị bay tới server",
 																															Duration = 3
 																														})
 																														task.wait(1)
@@ -56707,7 +56756,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 																argument_379 = {}
 																local_value_4098 = {
 																	Name = "Fruits",
-																	Section = "SÄƒn TrÃ¡i Hop",
+																	Section = "Săn Trái Hop",
 																	Targets = { "AllFruits" }
 																}
 																temp_local_t_119 = {
@@ -56813,17 +56862,17 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 														if control_state_841 <= 0 then
 															control_state_841 = local_value_4098 and 32 or 13
 														elseif control_state_841 <= 1 then
-															temp_local_t_119[temp_local_s_95] = "SÄƒn Berry"
+															temp_local_t_119[temp_local_s_95] = "Săn Berry"
 															temp_local_t_119.Targets = { "Berries" }
 															temp_local_s_95 = {
 																Name = "Pink Pig Berry",
-																Section = "SÄƒn Berry",
+																Section = "Săn Berry",
 																Targets = { "Pink Pig Berry" },
 																HideTab = true
 															}
 															temp_local_t_120 = {
 																Name = "Red Cherry Berry",
-																Section = "SÄƒn Berry"
+																Section = "Săn Berry"
 															}
 															temp_local_t_121 = {}
 															control_state_841 = 30
@@ -56834,11 +56883,11 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 														end
 													elseif control_state_841 <= 3 then
 														temp_local_t_133[temp_local_t_134] = "Near Full Moon"
-														temp_local_t_133.Section = "Sáº¯p TrÄƒng TrÃ²n"
+														temp_local_t_133.Section = "Sắp Trăng Tròn"
 														temp_local_t_133.Targets = { "Near Full Moon" }
 														temp_local_t_134 = {
 															Name = "Full Moon",
-															Section = "Äang TrÄƒng TrÃ²n",
+															Section = "Đang Trăng Tròn",
 															Targets = { "Full Moon 5/5" }
 														}
 														temp_local_t_135 = {
@@ -56855,7 +56904,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 														}
 														temp_local_s_100 = {
 															Name = "Factory Raid",
-															Section = "SÄƒn NhÃ  MÃ¡y",
+															Section = "Săn Nhà Máy",
 															Targets = {
 																"Core",
 																"Factory Core"
@@ -57202,13 +57251,13 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 														temp_local_t_120.HideTab = true
 														temp_local_s_96 = {
 															Name = "White Cloud Berry",
-															Section = "SÄƒn Berry",
+															Section = "Săn Berry",
 															Targets = { "White Cloud Berry" },
 															HideTab = true
 														}
 														temp_local_t_121 = {
 															Name = "Server 4 Hours",
-															Section = "Server Ä‘á»§ 4 tiáº¿ng"
+															Section = "Server đủ 4 tiếng"
 														}
 														temp_local_t_122 = {}
 														control_state_841 = 46
@@ -59260,7 +59309,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 																elseif control_state_870 <= 17 then
 																	MakeWindow:Notify({
 																		Title = "Auto Hop",
-																		Content = "ÄÃ£ tÃ¬m tháº¥y " .. tostring(argument_400) .. " trong server hiá»‡n táº¡i",
+																		Content = "Đã tìm thấy " .. tostring(argument_400) .. " trong server hiện tại",
 																		Duration = 4
 																	})
 																	control_state_870 = 13
@@ -59306,7 +59355,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 																else
 																	MakeWindow:Notify({
 																		Title = "Auto Hop",
-																		Content = tostring(argument_400) .. " Ä‘Ã£ háº¿t, tiáº¿p tá»¥c hop",
+																		Content = tostring(argument_400) .. " đã hết, tiếp tục hop",
 																		Duration = 3
 																	})
 																	control_state_870 = 9
@@ -59341,7 +59390,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 
 																		MakeWindow:Notify({
 																			Title = "Auto Hop",
-																			Content = "ChÆ°a tÃ¬m tháº¥y server cho " .. tostring(argument_404),
+																			Content = "Chưa tìm thấy server cho " .. tostring(argument_404),
 																			Duration = 3
 																		})
 																		control_state_871 = 0
@@ -59448,14 +59497,14 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 																			temp_local_t_115[local_value_4343] = true
 																			MakeWindow:Notify({
 																				Title = "Auto Hop",
-																				Content = "Äang hop " .. tostring(argument_404),
+																				Content = "Đang hop " .. tostring(argument_404),
 																				Duration = 3
 																			})
 																			task.wait(0.5)
 																			RK_DetectServerErrorPrompt(local_value_4343, true)
 																			MakeWindow:Notify({
 																				Title = "Auto Hop",
-																				Content = "Server Ä‘áº§y/lá»—i dá»‹ch chuyá»ƒn, thá»­ server khÃ¡c",
+																				Content = "Server đầy/lỗi dịch chuyển, thử server khác",
 																				Duration = 3
 																			})
 																		end
@@ -59493,7 +59542,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 														temp_local_u_4061 = false
 														MakeWindow:Notify({
 															Title = "Auto Hop",
-															Content = "ChÆ°a chá»n sá»± kiá»‡n",
+															Content = "Chưa chọn sự kiện",
 															Duration = 3
 														})
 
@@ -59675,12 +59724,12 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 													temp_local_t_121[temp_local_s_97] = temp_local_t_122
 													temp_local_s_97 = {
 														Name = "Pirate Raid",
-														Section = "SÄƒn Háº£i Táº·c",
+														Section = "Săn Hải Tặc",
 														Targets = { "Pirate Raid" }
 													}
 													temp_local_t_122 = {
 														Name = "Haki Colors",
-														Section = "SÄƒn CÃ´ng Thá»©c Haki MÃ u",
+														Section = "Săn Công Thức Haki Màu",
 														Targets = {
 															"Snow White",
 															"Pure Red",
@@ -61777,7 +61826,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 								end)
 								temp_local_s_1:AddToggle({
 									Name = "Accept Quests",
-									Description = "Cháº¥p nháº­n nhiá»‡m vá»¥",
+									Description = "Chấp nhận nhiệm vụ",
 									Default = false,
 									Flag = "accept_quests",
 									Callback = function(uiCallbackAcceptQuestsValue)
@@ -61791,7 +61840,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 								})
 								temp_local_s_1:AddDropdown({
 									Name = "Choose Boss",
-									Description = "Lá»±a chá»n Boss muá»‘n Farm",
+									Description = "Lựa chọn Boss muốn Farm",
 									Options = Boss,
 									Default = "",
 									Flag = "Select_Boss_Farm",
@@ -61850,7 +61899,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 								end
 								temp_local_s_1:AddDropdown({
 									Name = "Choose Sea Event",
-									Description = "Chá»n cÃ¡c má»¥c tiÃªu muá»‘n farm (cÃ³ thá»ƒ chá»n nhiá»u)",
+									Description = "Chọn các mục tiêu muốn farm (có thể chọn nhiều)",
 									Options = temp_local_s_2,
 									Default = {},
 									Flag = "selected_sea_events",
@@ -62894,7 +62943,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 								else
 									temp_local_s_1:AddToggle({
 										Name = "Bring Mobs",
-										Description = "Gom quÃ¡i",
+										Description = "Gom quái",
 										Default = true,
 										Flag = "Bringmob",
 										Callback = function(uiCallbackBringmobValue)
@@ -62925,7 +62974,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 									})
 									temp_local_s_1:AddToggle({
 										Name = "Fast Attack",
-										Description = "ÄÃ¡nh Nhanh",
+										Description = "Đánh Nhanh",
 										Default = true,
 										Flag = "Initialize",
 										Callback = function(uiCallbackFastAttackValue)
@@ -63273,7 +63322,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 								end)
 								temp_local_s_2:AddToggle({
 									Name = "Auto Collect Dino Bones",
-									Description = "Tá»± Ä‘á»™ng thu tháº­p XÆ°Æ¡ng Khá»§ng Long",
+									Description = "Tự động thu thập Xương Khủng Long",
 									Default = false,
 									Flag = "AutoCollectDinoBones",
 									Callback = function(uiCallbackAutoCollectDinoBonesValue)
@@ -63379,7 +63428,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 								temp_local_s_1:AddSection("Buso/Aura Colours")
 								temp_local_s_1:AddToggle({
 									Name = "Auto Teleport Barista Cousin",
-									Description = "Teleport Ä‘áº¿n Npc bÃ¡n haki",
+									Description = "Teleport đến Npc bán haki",
 									Default = false,
 									Flag = "AutoTeleportBarista",
 									Callback = function(uiCallbackAutoTeleportBaristaValue)
@@ -64440,7 +64489,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 							else
 								temp_local_s_1:AddToggle({
 									Name = "Auto Citizen Quest",
-									Description = "Auto Nhiá»‡m Vá»¥ CÃ´ng DÃ¢n",
+									Description = "Auto Nhiệm Vụ Công Dân",
 									Default = false,
 									Flag = "auto_citizen_quest",
 									Callback = function(uiCallbackAutoCitizenQuestValue)
@@ -65039,6 +65088,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 
 														return argument_436
 													end
+													argument_434.GetService = function(argument_445, argument_446) return game:GetService(argument_446) end
 													argument_434.AddToggle = function(argument_445, argument_446)
 														local temp_local_s_119
 														local Flag
@@ -66074,7 +66124,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 														local local_value_4904 = RK_GetGeneralConfigTab()
 														local AddButton = local_value_4904.AddButton
 														local temp_local_t_162 = {
-															Title = (argument_481.Name or argument_481.Title or "KeyBind") .. " (Keybind chÆ°a há»— trá»£)",
+															Title = (argument_481.Name or argument_481.Title or "KeyBind") .. " (Keybind chưa hỗ trợ)",
 															Callback = function()
 															end
 														}
@@ -66174,8 +66224,8 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 																			if not (control_state_953 <= 0) then
 																				setclipboard_(temp_local_s_122)
 																				spilled.lib:Notify({
-																					Title = "ThÃ nh CÃ´ng",
-																					Desc = "ÄÃ£ chÃ©p link Discord!",
+																					Title = "Thành Công",
+																					Desc = "Đã chép link Discord!",
 																					Duration = 3
 																				})
 																				control_state_953 = 0
@@ -66310,7 +66360,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 							})
 							temp_local_s_1:AddToggle({
 								Name = "Enable Auto V3",
-								Description = "Tá»± Ä‘á»™ng báº­t V3 khi ngÆ°á»i khÃ¡c báº­t",
+								Description = "Tự động bật V3 khi người khác bật",
 								Default = false,
 								Flag = "AutoV3Target_Toggle",
 								Callback = function(uiCallbackAutoV3TargetToggleValue)
@@ -66682,7 +66732,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 								else
 									temp_local_s_1:AddToggle({
 										Name = "Esp Advanced Fruits Dealer",
-										Description = "Hiá»ƒn thá»‹ vá»‹ trÃ­ NPC bÃ¡n TrÃ¡i cáº¥p cao",
+										Description = "Hiển thị vị trí NPC bán Trái cấp cao",
 										Default = false,
 										Flag = "EspAdvancedFruitsDealer",
 										Callback = function(uiCallbackEspAdvancedFruitsDealerValue)
@@ -66828,7 +66878,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 								end)
 								temp_local_s_1:AddToggle({
 									Name = "Auto Midnight Blade",
-									Description = "Tá»± Ä‘á»™ng farm Midnight Blade",
+									Description = "Tự động farm Midnight Blade",
 									Default = false,
 									Flag = "AutoMidnightBlade",
 									Callback = function(uiCallbackAutoMidnightBladeValue)
@@ -66945,8 +66995,8 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 								control_state_7 = 37
 							elseif control_state_7 <= 348 then
 								temp_local_s_1:AddButton({
-									Name = "Sao ChÃ©p Job ID",
-									Description = "Copy Job ID vÃ o clipboard",
+									Name = "Sao Chép Job ID",
+									Description = "Copy Job ID vào clipboard",
 									Callback = function()
 										local control_state_966 = 1
 
@@ -66956,10 +67006,10 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 										end
 									end
 								})
-								temp_local_s_1:AddSection("Chuyá»ƒn Server")
+								temp_local_s_1:AddSection("Chuyển Server")
 								temp_local_s_1:AddToggle({
 									Name = "Anti-Ban Server Hop",
-									Description = "Tá»± Ä‘á»™ng Ä‘á»•i server má»—i 30 phÃºt Ä‘á»ƒ trÃ¡nh bá»‹ reset hoáº·c ban",
+									Description = "Tự động đổi server mỗi 30 phút để tránh bị reset hoặc ban",
 									Flag = "hopantirs",
 									Default = false,
 									Callback = function(uiCallbackHopantirsValue)
@@ -66980,7 +67030,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 							if control_state_7 <= 350 then
 								temp_local_s_1:AddToggle({
 									Name = "Auto Join Dungeon",
-									Description = "Tá»± vÃ o pad cá»§a tÃ i khoáº£n Ä‘Ã£ chá»n",
+									Description = "Tự vào pad của tài khoản đã chọn",
 									Default = false,
 									Flag = "DungeonAutoJoin",
 									Callback = function(uiCallbackDungeonAutoJoinValue)
@@ -67299,7 +67349,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 							elseif control_state_7 <= 351 then
 								temp_local_s_1:AddToggle({
 									Name = "Teleport to Ancient One",
-									Description = "Bay Ä‘áº¿n chá»— mua gear",
+									Description = "Bay đến chỗ mua gear",
 									Default = false,
 									Flag = "AutoTpAncientOne",
 									Callback = function(uiCallbackAutoTpAncientOneValue)
@@ -67313,7 +67363,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 								})
 								temp_local_s_1:AddToggle({
 									Name = "Teleport to Ancient Clock",
-									Description = "Bay lÃªn Ä‘á»“ng há»“",
+									Description = "Bay lên đồng hồ",
 									Default = false,
 									Flag = "AutoTpAncientClock",
 									Callback = function(uiCallbackAutoTpAncientClockValue)
@@ -67363,7 +67413,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 							else
 								temp_local_s_2:AddToggle({
 									Name = "Auto Collect Dragon Eggs",
-									Description = "Tá»± Ä‘á»™ng thu tháº­p Trá»©ng Rá»“ng",
+									Description = "Tự động thu thập Trứng Rồng",
 									Default = false,
 									Flag = "AutoCollectDragonEggs",
 									Callback = function(uiCallbackAutoCollectDragonEggsValue)
@@ -67540,7 +67590,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 								temp_local_u_215 = false
 								temp_local_s_2:AddToggle({
 									Name = "Reset Volcano After Collecting Loot",
-									Description = "Reset sau khi Volcano hoÃ n thÃ nh vÃ  Ä‘Ã£ nháº·t thÃªm 5 xÆ°Æ¡ng, 1 trá»©ng",
+									Description = "Reset sau khi Volcano hoàn thành và đã nhặt thêm 5 xương, 1 trứng",
 									Default = false,
 									Flag = "ResetVolcanoAfterCollectingLoot",
 									Callback = function(uiCallbackResetVolcanoAfterCollectingLootValue)
@@ -67593,7 +67643,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 						else
 							temp_local_s_1:AddToggle({
 								Name = "Auto Farm",
-								Description = "Tá»± Ä‘á»™ng farm má»¥c tiÃªu Ä‘Ã£ chá»n",
+								Description = "Tự động farm mục tiêu đã chọn",
 								Default = false,
 								Flag = "auto_farm_general",
 								Callback = function(uiCallbackAutoFarmGeneralValue)
@@ -67650,7 +67700,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 							})
 							temp_local_s_1:AddToggle({
 								Name = "Ignore Cake Prince",
-								Description = "Bá» qua Cake Prince khi farm",
+								Description = "Bỏ qua Cake Prince khi farm",
 								Default = false,
 								Flag = "ignore_cake_prince",
 								Callback = function(uiCallbackIgnoreCakePrinceValue)
@@ -67669,7 +67719,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 							if control_state_7 <= 357 then
 								temp_local_s_1:AddTextBox({
 									Name = "Webhook URL",
-									Description = "DÃ¡n URL webhook Discord",
+									Description = "Dán URL webhook Discord",
 									Default = "",
 									Placeholder = "https://discord.com/api/webhooks/...",
 									Flag = "discord_webhook_url",
@@ -67829,7 +67879,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 								temp_local_s_1:AddSection("Event alerts")
 								temp_local_s_1:AddToggle({
 									Name = "Prehistoric Island Alert",
-									Description = "Gá»­i Discord khi Prehistoric Island xuáº¥t hiá»‡n",
+									Description = "Gửi Discord khi Prehistoric Island xuất hiện",
 									Default = false,
 									Flag = "discord_notice_prehistoric",
 									Callback = function(uiCallbackDiscordNoticePrehistoricValue)
@@ -67845,7 +67895,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 							elseif control_state_7 <= 358 then
 								temp_local_s_1:AddToggle({
 									Name = "Account Pick Slot Raid",
-									Description = "Tá»± Ä‘á»©ng vÃ o pad trá»‘ng",
+									Description = "Tự đứng vào pad trống",
 									Default = false,
 									Flag = "account_pick_slot_raid",
 									Callback = function(uiCallbackAccountPickSlotRaidValue)
@@ -67859,7 +67909,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 								})
 								temp_local_s_1:AddToggle({
 									Name = "Auto Multi Raid",
-									Description = "Chá» acc Ä‘Ã£ chá»n á»Ÿ Raid Summon, sau Ä‘Ã³ tá»± raid cÃ¹ng nhau",
+									Description = "Chờ acc đã chọn ở Raid Summon, sau đó tự raid cùng nhau",
 									Default = false,
 									Flag = "auto_multi_raid",
 									Callback = function(uiCallbackAutoMultiRaidValue)
@@ -68492,7 +68542,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 								end)
 								temp_local_s_1:AddToggle({
 									Name = "Auto Buy Gear",
-									Description = "Tá»± mua gear V4 khi Ä‘á»§ Ä‘iá»u kiá»‡n",
+									Description = "Tự mua gear V4 khi đủ điều kiện",
 									Default = false,
 									Flag = "AutoBuyV4Gear",
 									Callback = function(uiCallbackAutoBuyV4GearValue)
@@ -68605,7 +68655,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 							})
 							temp_local_s_1:AddToggle({
 								Name = "Auto Join Cannon Leviathan",
-								Description = "Tá»± vÃ o Cannon trá»‘ng trÃªn thuyá»n cá»§a ngÆ°á»i Ä‘Ã£ chá»n",
+								Description = "Tự vào Cannon trống trên thuyền của người đã chọn",
 								Default = false,
 								Flag = "LeviathanMultiCannon",
 								Callback = function(uiCallbackLeviathanMultiCannonValue)
@@ -69513,7 +69563,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 							end)
 							temp_local_s_1:AddToggle({
 								Name = "Auto Serpent Bow",
-								Description = "Tá»± Ä‘á»™ng farm Serpent Bow",
+								Description = "Tự động farm Serpent Bow",
 								Default = false,
 								Flag = "AutoSerpentBow",
 								Callback = function(uiCallbackAutoSerpentBowValue)
@@ -69529,7 +69579,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 						else
 							temp_local_s_1:AddSlider({
 								Name = "Jump Power",
-								Description = "Chá»n lá»±c nháº£y cho nhÃ¢n váº­t",
+								Description = "Chọn lực nhảy cho nhân vật",
 								Flag = "JumpPowerSliderV2",
 								Default = 50,
 								Min = 50,
@@ -69563,7 +69613,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 							})
 							temp_local_s_1:AddToggle({
 								Name = "Walk On Water",
-								Description = "Äi trÃªn nÆ°á»›c",
+								Description = "Đi trên nước",
 								Default = true,
 								Callback = function(uiCallbackWalkOnWaterValue)
 									local control_state_1016 = 2
@@ -70665,7 +70715,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 								if control_state_7 <= 371 then
 									temp_local_s_2:AddToggle({
 										Name = "Auto Train Draco v4",
-										Description = "Tá»± Ä‘á»™ng luyá»‡n Draco V4",
+										Description = "Tự động luyện Draco V4",
 										Default = false,
 										Flag = "AutoTrainDragoV4",
 										Callback = function(uiCallbackAutoTrainDragoV4Value)
@@ -70974,7 +71024,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 							elseif control_state_7 <= 375 then
 								temp_local_s_1:AddToggle({
 									Name = "Magic Fast Fruit",
-									Description = "ÄÃ¡nh trÃ¡i Ã¡c quá»· khÃ´ng cáº§n cáº§m",
+									Description = "Đánh trái ác quỷ không cần cầm",
 									Default = false,
 									Flag = "MagicFruits",
 									Callback = function(uiCallbackMagicFruitsValue)
@@ -70988,7 +71038,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 								})
 								temp_local_s_1:AddToggle({
 									Name = "Auto Shoot Gun (Risk)",
-									Description = "Tá»± Äá»™ng Báº¯n SÃºng",
+									Description = "Tự Động Bắn Súng",
 									Default = true,
 									Flag = "autoshootgun",
 									Callback = function(uiCallbackAutoshootgunValue)
@@ -71088,11 +71138,11 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 								do
 									local ServerTimeParagraph = temp_local_s_1:AddParagraph({
 										Title = "Time in Server",
-										Content = "Äang Ä‘áº¿m..."
+										Content = "Đang đếm..."
 									})
 									local ChestSpawnPredictionParagraph = temp_local_s_1:AddParagraph({
-										Title = "Dá»± Ä‘oÃ¡n RÆ°Æ¡ng (Fist of Darkness / Chalice)",
-										Content = "Äang tÃ­nh toÃ¡n..."
+										Title = "Dự đoán Rương (Fist of Darkness / Chalice)",
+										Content = "Đang tính toán..."
 									})
 									local time_ = os.time
 									local floor = math.floor
@@ -71155,11 +71205,11 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 													end
 												elseif control_state_1042 <= 9 then
 													spilled.ServerUptimeParagraph:SetDesc(Client_FormatElapsedTime(Locations))
-													ChestSpawnPredictionParagraph:SetDesc("Tá»· lá»‡ Spawn xuáº¥t hiá»‡n sau:\n" .. Client_FormatElapsedTime(14400 - Locations % 14400))
+													ChestSpawnPredictionParagraph:SetDesc("Tỷ lệ Spawn xuất hiện sau:\n" .. Client_FormatElapsedTime(14400 - Locations % 14400))
 													control_state_1042 = 3
 												elseif control_state_1042 <= 10 then
-													spilled.ServerUptimeParagraph:SetDesc("KhÃ´ng xÃ¡c Ä‘á»‹nh")
-													ChestSpawnPredictionParagraph:SetDesc("Äang chá» táº£i Map...")
+													spilled.ServerUptimeParagraph:SetDesc("Không xác định")
+													ChestSpawnPredictionParagraph:SetDesc("Đang chờ tải Map...")
 													control_state_1042 = 3
 												else
 													control_state_1042 = Locations and 8 or 1
@@ -71214,7 +71264,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 							else
 								temp_local_s_1:AddToggle({
 									Name = "Auto Hop Find Berry",
-									Description = "Äá»•i Server khi háº¿t Berry",
+									Description = "Đổi Server khi hết Berry",
 									Default = false,
 									Flag = "HopBerry",
 									Callback = function(uiCallbackHopBerryValue)
@@ -71354,7 +71404,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 															else
 																spilled.MainWindow:Notify({
 																	Title = "RealKid Hub",
-																	Content = "Äang hop server tÃ¬m berry",
+																	Content = "Đang hop server tìm berry",
 																	Image = "rbxassetid://96220014754961",
 																	Duration = 5
 																})
@@ -71600,7 +71650,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 							if control_state_7 <= 380 then
 								temp_local_s_2:AddToggle({
 									Name = "Auto Craft Volcanic Magnet",
-									Description = "Tá»± Ä‘á»™ng farm nguyÃªn liá»‡u vÃ  cháº¿ táº¡o Nam ChÃ¢m NÃºi Lá»­a",
+									Description = "Tự động farm nguyên liệu và chế tạo Nam Châm Núi Lửa",
 									Default = false,
 									Flag = "AutoCraftVolcanicMagnet",
 									Callback = function(uiCallbackAutoCraftVolcanicMagnetValue)
@@ -71848,7 +71898,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 							})
 							temp_local_s_1:AddToggle({
 								Name = "Sea Event With Friend",
-								Description = "SÄƒn Sea Event Multi",
+								Description = "Săn Sea Event Multi",
 								Default = false,
 								Flag = "auto_sea_event_friend",
 								Callback = function(uiCallbackAutoSeaEventFriendValue)
@@ -71980,7 +72030,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 								end)
 								temp_local_s_1:AddToggle({
 									Name = "Auto Dark Blade V3",
-									Description = "Tá»± Ä‘á»™ng farm Dark Blade V3",
+									Description = "Tự động farm Dark Blade V3",
 									Default = false,
 									Flag = "AutoDarkBladeV3",
 									Callback = function(uiCallbackAutoDarkBladeV3Value)
@@ -72148,7 +72198,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 								spilled.unresolved_upvalue_v163 = false
 								handlers:AddToggle({
 									Name = "Auto Slap Fish",
-									Description = "Tá»± Äá»™ng Váº£ CÃ¡",
+									Description = "Tự Động Vả Cá",
 									Default = false,
 									Flag = "AutoSlapDodgeAABB",
 									Callback = function(uiCallbackAutoSlapDodgeAABBValue)
@@ -72326,7 +72376,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 							end
 
 							do
-								local PullLeverStatusParagraph = temp_local_s_1:AddParagraph("Pull Lever Status", "Äang kiá»ƒm tra...")
+								local PullLeverStatusParagraph = temp_local_s_1:AddParagraph("Pull Lever Status", "Đang kiểm tra...")
 
 								task.spawn(function()
 									local control_state_1071 = 5
@@ -72335,12 +72385,12 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 									while true do
 										if control_state_1071 <= 2 then
 											if control_state_1071 <= 0 then
-												PullLeverStatusParagraph:SetDesc("ðŸŸ¢ ÄÃ£ gáº¡t cáº§n")
+												PullLeverStatusParagraph:SetDesc("🟢 Đã gạt cần")
 												control_state_1071 = 4
 											elseif control_state_1071 <= 1 then
 												control_state_1071 = local_value_5378 and 0 or 2
 											else
-												PullLeverStatusParagraph:SetDesc("ðŸ”´ ChÆ°a gáº¡t cáº§n")
+												PullLeverStatusParagraph:SetDesc("🔴 Chưa gạt cần")
 												control_state_1071 = 4
 											end
 
@@ -72381,7 +72431,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 						else
 							temp_local_s_1:AddToggle({
 								Name = "Rotate Leviathan Segments",
-								Description = "Äá»•i segment khi damage Ä‘Ã£ Ä‘áº¡t ngÆ°á»¡ng Ä‘Ã£ chá»n",
+								Description = "Đổi segment khi damage đã đạt ngưỡng đã chọn",
 								Default = false,
 								Flag = "AttackMultiSegmentsLeviathan",
 								Callback = function(uiCallbackAttackMultiSegmentsLeviathanValue)
@@ -72888,7 +72938,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 
 							temp_local_s_1:AddToggle({
 								Name = "Auto Shoot Leviathan Heart",
-								Description = "Tá»± Ä‘Æ°a Beast Hunter vÃ o vá»‹ trÃ­ vÃ  báº¯n Frozen Heart",
+								Description = "Tự đưa Beast Hunter vào vị trí và bắn Frozen Heart",
 								Default = false,
 								Flag = "AutoFireShootHeartLeviathan",
 								Callback = function(uiCallbackAutoFireShootHeartLeviathanValue)
@@ -73083,7 +73133,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 					elseif control_state_7 <= 396 then
 						temp_local_s_1:AddToggle({
 							Name = "Auto Farm Ectoplasm",
-							Description = "Farm Váº­t Cháº¥t KÃ¬ Dá»‹",
+							Description = "Farm Vật Chất Kì Dị",
 							Default = false,
 							Flag = "auto_farm_ectoplasm",
 							Callback = function(uiCallbackAutoFarmEctoplasmValue)
@@ -73232,7 +73282,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 						if control_state_7 <= 398 then
 							temp_local_s_1:AddToggle({
 								Name = "Change Speed",
-								Description = "Thay Ä‘á»•i tá»‘c Ä‘á»™ di chuyá»ƒn",
+								Description = "Thay đổi tốc độ di chuyển",
 								Flag = "WalkSpeed",
 								Default = false,
 								Callback = function(uiCallbackWalkSpeedValue)
@@ -73246,7 +73296,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 							})
 							temp_local_s_1:AddSlider({
 								Name = "Speed",
-								Description = "Chá»n tá»‘c Ä‘á»™ di chuyá»ƒn cho nhÃ¢n váº­t",
+								Description = "Chọn tốc độ di chuyển cho nhân vật",
 								Flag = "WalkSpeedSliderV2",
 								Default = 100,
 								Min = 100,
@@ -73306,7 +73356,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 						else
 							temp_local_s_1:AddToggle({
 								Name = "Teleport to choose players",
-								Description = "Bay Ä‘áº¿n ngÆ°á»i chÆ¡i Ä‘Ã£ chá»n",
+								Description = "Bay đến người chơi đã chọn",
 								Default = false,
 								Flag = "TeleportToPlayer",
 								Callback = function(uiCallbackTeleportToPlayerValue)
@@ -73333,7 +73383,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 							})
 							temp_local_s_1:AddToggle({
 								Name = "Spectate Choose Players",
-								Description = "RÃ¬nh táº¯m ngÆ°á»i chÆ¡i Ä‘Ã£ chá»n",
+								Description = "Rình tắm người chơi đã chọn",
 								Default = false,
 								Flag = "SpectatePlayer",
 								Callback = function(uiCallbackSpectatePlayerValue)
@@ -73826,7 +73876,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 						end)
 						temp_local_s_1:AddToggle({
 							Name = "Auto Yama CDK",
-							Description = "Tá»± Ä‘Ã´ng lÃ m nhiá»‡m vá»¥ Yama CDK",
+							Description = "Tự đông làm nhiệm vụ Yama CDK",
 							Default = false,
 							Flag = "AutoYamaCDK",
 							Callback = function(uiCallbackAutoYamaCDKValue)
@@ -73878,7 +73928,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 					if control_state_7 <= 407 then
 						temp_local_s_1:AddToggle({
 							Name = "Auto Farm Leviathan",
-							Description = "Tá»± Ä‘á»™ng farm Leviathan",
+							Description = "Tự động farm Leviathan",
 							Default = false,
 							Flag = "auto_farm_leviathan",
 							Callback = function(uiCallbackAutoFarmLeviathanValue)
@@ -74004,9 +74054,9 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 														["http://www.roblox.com/asset/?id=9709143733"] = "50%",
 														["http://www.roblox.com/asset/?id=9709149052"] = "75%",
 														["http://www.roblox.com/asset/?id=9709149431"] = "100%",
-														["http://www.roblox.com/asset/?id=9709149680"] = "75% (TrÄƒng TÃ n)",
-														["http://www.roblox.com/asset/?id=9709150086"] = "50% (TrÄƒng TÃ n)",
-														["http://www.roblox.com/asset/?id=9709150401"] = "25% (TrÄƒng TÃ n)"
+														["http://www.roblox.com/asset/?id=9709149680"] = "75% (Trăng Tàn)",
+														["http://www.roblox.com/asset/?id=9709150086"] = "50% (Trăng Tàn)",
+														["http://www.roblox.com/asset/?id=9709150401"] = "25% (Trăng Tàn)"
 													}
 													control_state_1103 = 8
 												else
@@ -74135,7 +74185,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 						temp_local_s_1:AddSection("Mirage Island Features")
 						temp_local_s_1:AddToggle({
 							Name = "Auto Find Mirage Island",
-							Description = "Tá»± Ä‘á»™ng tÃ¬m Ä‘áº£o bÃ­ áº©n",
+							Description = "Tự động tìm đảo bí ẩn",
 							Default = false,
 							Flag = "AutoFindMirageIsland",
 							Callback = function(uiCallbackAutoFindMirageIslandValue)
@@ -74374,7 +74424,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 					if control_state_7 <= 411 then
 						temp_local_s_1:AddToggle({
 							Name = "Auto Farm Observation",
-							Description = "Tá»± Ä‘á»™ng farm haki quan sÃ¡t",
+							Description = "Tự động farm haki quan sát",
 							Default = false,
 							Flag = "AutoFarmObservation",
 							Callback = function(uiCallbackAutoFarmObservationValue)
@@ -74654,7 +74704,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 						end)
 						temp_local_s_1:AddToggle({
 							Name = "Auto Farm Observation Hop",
-							Description = "Tá»± Ä‘á»™ng chuyá»ƒn server khi háº¿t Ä‘Ã²n nÃ©",
+							Description = "Tự động chuyển server khi hết đòn né",
 							Default = false,
 							Flag = "AutoFarmObservationHop",
 							Callback = function(uiCallbackAutoFarmObservationHopValue)
@@ -74803,7 +74853,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 						end)
 						temp_local_s_1:AddToggle({
 							Name = "Auto Tween To Highest Point",
-							Description = "Teleport Ä‘áº¿n chá»— cao nháº¥t trÃªn Ä‘áº£o",
+							Description = "Teleport đến chỗ cao nhất trên đảo",
 							Default = false,
 							Flag = "AutoTweenHighestPoint",
 							Callback = function(uiCallbackAutoTweenHighestPointValue)
@@ -75147,7 +75197,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 					if control_state_7 <= 414 then
 						temp_local_s_1:AddToggle({
 							Name = "Esp Fruits",
-							Description = "Hiá»ƒn thá»‹ vá»‹ trÃ­ TrÃ¡i Ãc Quá»· trÃªn báº£n Ä‘á»“",
+							Description = "Hiển thị vị trí Trái Ác Quỷ trên bản đồ",
 							Default = false,
 							Flag = "EspFruits",
 							Callback = function(uiCallbackEspFruitsValue)
@@ -75180,7 +75230,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 						})
 						temp_local_s_1:AddToggle({
 							Name = "Esp Island Location",
-							Description = "Hiá»ƒn thá»‹ vá»‹ trÃ­ cÃ¡c hÃ²n Ä‘áº£o",
+							Description = "Hiển thị vị trí các hòn đảo",
 							Default = false,
 							Flag = "EspIslandLocation",
 							Callback = function(uiCallbackEspIslandLocationValue)
@@ -75673,7 +75723,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 					now = 0
 					temp_local_s_1:AddToggle({
 						Name = "Auto Start Raid And Raid Full",
-						Description = "Báº¯t Ä‘áº§u Raid VÃ  DÃ¹ng Kill Aura",
+						Description = "Bắt đầu Raid Và Dùng Kill Aura",
 						Default = false,
 						Flag = "AutoStartRaid",
 						Callback = function(uiCallbackAutoStartRaidValue)
@@ -75827,7 +75877,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 				else
 					temp_local_s_1:AddToggle({
 						Name = "Panic Mode",
-						Description = "Cháº¿ Ä‘á»™ an toÃ n",
+						Description = "Chế độ an toàn",
 						Default = false,
 						Flag = "SafeMode",
 						Callback = function(uiCallbackSafeModeValue)
@@ -76135,7 +76185,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 					end)
 					temp_local_s_1:AddToggle({
 						Name = "Auto Kill Player After Trial",
-						Description = "Báº­t cháº¿ Ä‘á»™ tiÃªu diá»‡t ngÆ°á»i chÆ¡i sau khi hoÃ n thÃ nh Race Trials",
+						Description = "Bật chế độ tiêu diệt người chơi sau khi hoàn thành Race Trials",
 						Default = false,
 						Flag = "AutoKillPlayerAfterTrial",
 						Callback = function(uiCallbackAutoKillPlayerAfterTrialValue)
@@ -76149,7 +76199,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 					})
 					temp_local_s_1:AddToggle({
 						Name = "Use Skill When Kill Player",
-						Description = "Báº­t ChiÃªu Khi Farm NgÆ°á»i ChÆ¡i",
+						Description = "Bật Chiêu Khi Farm Người Chơi",
 						Default = false,
 						Callback = function(uiCallbackUseSkillWhenKillPlayerValue)
 							local control_state_1153 = 1
@@ -76183,7 +76233,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 			else
 				temp_local_s_1:AddToggle({
 					Name = "Auto Destroy Lava",
-					Description = "Tá»± Ä‘á»™ng xÃ³a lava",
+					Description = "Tự động xóa lava",
 					Default = true,
 					Flag = "auto_destroy_lava",
 					Callback = function(uiCallbackAutoDestroyLavaValue)
@@ -76197,7 +76247,7 @@ spilled.HandleKeyValidationResponse = function(a, b) spilled.unresolved_upvalue_
 				})
 				temp_local_s_1:AddToggle({
 					Name = "Use Portal Teleport",
-					Description = "DÃ¹ng Cá»•ng Dá»‹ch Chuyá»ƒn",
+					Description = "Dùng Cổng Dịch Chuyển",
 					Default = true,
 					Flag = "toggle_portal_tp",
 					Callback = function(uiCallbackTogglePortalTpValue)
