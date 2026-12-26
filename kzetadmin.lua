@@ -13636,12 +13636,21 @@ do
 						local __RKRealLib
 						do
 							local __rkLoad = function(__rkUrl)
-								local __rkOk, __rkRes = pcall(function()
-									return loadstring(game:HttpGet(__rkUrl))()
-								end)
+								local __rkSrc = game:HttpGet(__rkUrl)
+								if type(__rkSrc) ~= "string" or #__rkSrc == 0 or __rkSrc:sub(1, 1) == "<" then
+									warn("[RK] UI url did not return Lua:", __rkUrl, type(__rkSrc) == "string" and __rkSrc:sub(1, 60) or __rkSrc)
+									return nil
+								end
+								local __rkFn, __rkErr = loadstring(__rkSrc)
+								if not __rkFn then
+									warn("[RK] loadstring UI fail:", __rkUrl, tostring(__rkErr))
+									return nil
+								end
+								local __rkOk, __rkRes = pcall(__rkFn)
 								if __rkOk and type(__rkRes) == "table" and __rkRes.CreateWindow then
 									return __rkRes
 								end
+								warn("[RK] UI lib bad return:", __rkUrl, tostring(__rkRes))
 								return nil
 							end
 							__RKRealLib = __rkLoad("https://raw.githubusercontent.com/SiriusSoftwareLtd/Rayfield/main/source.lua")
