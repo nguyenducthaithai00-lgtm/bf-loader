@@ -13833,9 +13833,11 @@ do
 								local __rkTabName = type(__rkName) == "table" and (__rkName.Title or __rkName.Name) or __rkName
 								local __rkIcon = type(__rkName) == "table" and __rkName.Icon or nil
 								if type(__rkIcon) ~= "string" or __rkIcon == "" then
-									__rkIcon = "rbxassetid://4483345998"
+									__rkIcon = nil
 								end
 								local __rkTab = __rkWin:CreateTab(tostring(__rkTabName or "Tab"), __rkIcon)
+								pcall(function() if __rkTab.Select then __rkTab:Select() end end)
+								if not __rkWin.SelectedTab then __rkWin.SelectedTab = __rkTab end
 								return __rkWrapAny(__rkTab)
 							end
 							__rkWinProxy.AddTab = __rkMakeTab
