@@ -1,4 +1,4 @@
-﻿local __bypass_key = true
+local __bypass_key = true
 -- Readability pass: renamed numbered obfuscation identifiers in code.
 -- pNN -> argument_NN; vNN -> local_value_NN; nNN -> state_NN;
 -- other one-letter numeric temporaries -> temporary_<letter>_NN.
