@@ -22891,7 +22891,7 @@ do
 									}
 								})
 								spilled.UI = temp_local_s_2.UI
-								spilled.unresolved_upvalue_v9 = false
+								spilled.unresolved_upvalue_v9 = true
 								spilled.unresolved_upvalue_v10 = false
 								RK_SendClientNotification = nil
 								control_state_7 = 312
